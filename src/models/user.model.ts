@@ -4,34 +4,38 @@ import { auditColumns } from '../shared/utils/sequelize-model-helper';
 /* eslint @typescript-eslint/no-unused-vars: "off" */
 const UserModel = (sequelize: Sequelize, _Sequelize: any) => {
     const User = sequelize.define(
-        'Users',
+        'user',
         {
             id: {
-                type: DataTypes.INTEGER,
+                type: DataTypes.UUID,
                 autoIncrement: true,
                 primaryKey: true,
             },
+            first_name: {
+                type: DataTypes.STRING, 
+            },
+            middle_name: {
+                type: DataTypes.STRING,
+            },
+            last_name: {
+                type: DataTypes.STRING,
+            },
+            phone_number: {
+                type: DataTypes.STRING, 
+            },
             email: {
                 type: DataTypes.STRING,
-                unique: true,
-                allowNull: true,
-            },
-            phoneNumber: {
-                type: DataTypes.STRING,
-                unique: true,
-                allowNull: true,
             },
             password: {
                 type: DataTypes.STRING,
             },
-            RoleId: {
-                type: DataTypes.INTEGER,
-                allowNull: true,
-                references: {
-                    model: 'Roles',
-                    key: 'id',
-                },
+            role_id: {
+                type: DataTypes.STRING, 
             },
+            active: {
+                type: DataTypes.STRING,
+            },
+          
             ...auditColumns,
         },
         {

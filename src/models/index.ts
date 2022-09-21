@@ -1,5 +1,6 @@
 import { Sequelize } from 'sequelize';
 import config from '../config/db.config';
+import DoctorModel from './doctor.model';
 import PermissionModel from './permission.model';
 import RolePermissionModel from './role-permission.model';
 import RoleModel from './role.model';
@@ -23,6 +24,7 @@ const db = {
     user: UserModel(sequelize, Sequelize),
     userOTP: UserOTPModel(sequelize, Sequelize),
     role: RoleModel(sequelize, Sequelize),
+    doctor : DoctorModel(sequelize, Sequelize),
     permission: PermissionModel(sequelize, Sequelize),
     rolePermission: RolePermissionModel(sequelize, Sequelize),
 };
