@@ -1,4 +1,4 @@
-//export const EMPTY_ROUTE = '/';
+export const EMPTY_ROUTE = '/';
 export const BASE_URL = '/v1/'; 
 
 export const BASE_ROUTES = {
@@ -16,12 +16,12 @@ export const ROUTES = {
     TOKEN_REFRESH: '/token/refresh',
 };
 
-export const EMPTY_ROUTE = {
-    CREATEUSER:'/create-user',
-    GETALLUSER:'/get-all-user',
-    GETUSER:'/get-user',
-    GETUSERBYEMAILID:'/get-user-by-email-id',
-    FINDORCREATEUSER:'/find-or-create-user',
+export const USER_ROUTE = {
+    CREATEUSER:'/users',
+    GETALLUSER:'/users',
+    GETUSER:'/users/:id',
+    GETUSERBYEMAILID:'/users/:emailId',
+    FINDORCREATEUSER:'/users/find/:id',
 
     //Doctors
 
