@@ -29,25 +29,25 @@ export const handleAuthOTPInit = async (
     next: NextFunction
 ) => {
     try {
-        const {phone_number } = req.body;
+        const {phoneNumber } = req.body;
 
-        if (!phone_number) {
+        if (!phoneNumber) {
             throw new BadRequestError('phoneNumber is required');
         }
 
-        await findOrCreateUser({ phone_number });
+        await findOrCreateUser({ phoneNumber });
 
         const { otp, expiry } = generateOTP();
         const userOTPRecord = await createUserOTP(otp, expiry);
 
         const details = {
             timestamp: new Date(),
-            key: phone_number,
+            key: phoneNumber,
             id: userOTPRecord.id,
         };
         const encoded = encode(JSON.stringify(details));
 
-        await sendAuthInitOTPSMS(phone_number, otp);
+        await sendAuthInitOTPSMS(phoneNumber, otp);
 
         res.status(200).json({ data: encoded });
     } catch (ex) {
@@ -63,9 +63,9 @@ export const handleAuthOTPVerify = async (
     next: NextFunction
 ) => {
     try {
-        const { phone_number, verificationKey, otp } = req.body;
+        const { phoneNumber, verificationKey, otp } = req.body;
 
-        if (!phone_number) {
+        if (!phoneNumber) {
             throw new BadRequestError('phoneNumber is required');
         }
 
@@ -85,7 +85,7 @@ export const handleAuthOTPVerify = async (
             throw new BadRequestError('Bad verificationKey');
         }
 
-        if (decoded.key !== phone_number) {
+        if (decoded.key !== phoneNumber) {
             throw new BadRequestError('OTP was not sent to given phoneNumber');
         }
 
@@ -97,7 +97,7 @@ export const handleAuthOTPVerify = async (
             } else if (new Date() < otpRecord.expirationTime) {
                 if (otp === otpRecord.otp) {
                     await markUserOTPAsVerified(otpRecord);
-                    const user = await getUser({ phone_number });
+                    const user = await getUser({ phoneNumber });
                     if (user && user.id) {
                         const accessToken = generateAccessToken(user);
                         const refreshToken = generateRefreshToken(user);

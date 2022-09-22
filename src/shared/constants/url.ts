@@ -1,4 +1,4 @@
-//export const EMPTY_ROUTE = '/';
+
 export const BASE_URL = '/v1/'; 
 
 export const BASE_ROUTES = {
@@ -22,9 +22,6 @@ export const EMPTY_ROUTE = {
     GETUSER:'/get-user',
     GETUSERBYEMAILID:'/get-user-by-email-id',
     FINDORCREATEUSER:'/find-or-create-user',
-
-    //Doctors
-
     CREATEDOCTOR:'/create-doctor'
 
 }
