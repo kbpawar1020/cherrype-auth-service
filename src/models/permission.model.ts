@@ -6,7 +6,6 @@ const PermissionModel = (sequelize: Sequelize, _Sequelize: any) => {
     const Permission = sequelize.define('permission', {
         id: {
             type: DataTypes.INTEGER,
-            autoIncrement: true,
             primaryKey: true,
         },
         value: {

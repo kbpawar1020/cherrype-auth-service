@@ -6,7 +6,6 @@ const RoleModel = (sequelize: Sequelize, _Sequelize: any) => {
     const Role = sequelize.define('role', {
         id: {
             type: DataTypes.INTEGER,
-            autoIncrement: true,
             primaryKey: true,
         },
         name: {

@@ -8,7 +8,6 @@ const DoctorModel = (sequelize: Sequelize, _Sequelize: any) => {
         {
             id: {
                 type: DataTypes.UUID,
-                autoIncrement: true,
                 primaryKey: true,
             },
             userId: {

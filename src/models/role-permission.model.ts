@@ -9,17 +9,17 @@ const RolePermissionModel = (sequelize: Sequelize, _Sequelize: any) => {
             type: DataTypes.INTEGER,
             primaryKey: true,
         },
-        RoleId: {
+        roleId: {
             type: DataTypes.INTEGER,
             references: {
-                model: 'roles',
+                model: 'role',
                 key: 'id',
             },
         },
-        PermissionId: {
+        permissionId: {
             type: DataTypes.INTEGER,
             references: {
-                model: 'permissions',
+                model: 'permission',
                 key: 'id',
             },
         },

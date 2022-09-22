@@ -8,7 +8,6 @@ const UserModel = (sequelize: Sequelize, _Sequelize: any) => {
         {
             id: {
                 type: DataTypes.UUID,
-                autoIncrement: true,
                 primaryKey: true,
             },
             firstName: {
@@ -30,7 +29,7 @@ const UserModel = (sequelize: Sequelize, _Sequelize: any) => {
                 type: DataTypes.STRING,
             },
             roleId: {
-                type: DataTypes.STRING, 
+                type: DataTypes.INTEGER, 
             },
             active: {
                 type: DataTypes.STRING,
