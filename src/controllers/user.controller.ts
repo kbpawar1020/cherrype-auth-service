@@ -6,9 +6,9 @@ export const handleCreateUser = async (
     res: Response,
     next: NextFunction
 ) => {
-    const { email, password, roleId } = req.body;
+    const {first_name,middle_name,last_name, phone_number, email, password, role_id,active } = req.body;
     try {
-        const user = await createUser(email, password, roleId);
+        const user = await createUser(first_name,middle_name,last_name, phone_number, email, password, role_id,active);
         res.status(200).json(user);
     } catch (ex) {
         next(ex);
@@ -52,7 +52,7 @@ export const findOrCreateUsers = async (req: Request,
     res: Response,
     next: NextFunction) => {
     try {
-        const User = await findOrCreateUser(req.body.user_id);
+        const User = await findOrCreateUser(req.body.id);
         res.status(200).json(User)
     } catch (ex) {
         next(ex);

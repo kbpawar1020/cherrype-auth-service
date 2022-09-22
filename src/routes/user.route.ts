@@ -5,7 +5,7 @@ import { EMPTY_ROUTE } from '../shared/constants/url';
 const userRouter = express.Router();
 
 userRouter.post(EMPTY_ROUTE.CREATEUSER, handleCreateUser);
-userRouter.post(EMPTY_ROUTE.GETALLUSER, handleGetAllUsers);
+userRouter.get(EMPTY_ROUTE.GETALLUSER, handleGetAllUsers);
 userRouter.post(EMPTY_ROUTE.GETUSER, handleGetUsers);
 userRouter.post(EMPTY_ROUTE.GETUSERBYEMAILID, getUserByEmailIds);
 userRouter.post(EMPTY_ROUTE.FINDORCREATEUSER, findOrCreateUsers);
