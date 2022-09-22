@@ -1,9 +1,13 @@
 import { Sequelize } from 'sequelize';
 import config from '../config/db.config';
+import AppointmentModel from './appointment.model';
+import DoctorTimeSlotModel from './doctor-time-slot.model';
 import DoctorModel from './doctor.model';
+import PatientsModel from './patients.model';
 import PermissionModel from './permission.model';
 import RolePermissionModel from './role-permission.model';
 import RoleModel from './role.model';
+import StatusModel from './status.model';
 import UserOTPModel from './user-otp.model';
 import UserModel from './user.model';
 
@@ -27,6 +31,10 @@ const db = {
     doctor : DoctorModel(sequelize, Sequelize),
     permission: PermissionModel(sequelize, Sequelize),
     rolePermission: RolePermissionModel(sequelize, Sequelize),
+    patients:PatientsModel(sequelize, Sequelize),
+    appointments:AppointmentModel(sequelize, Sequelize),
+    doctorTimeSlots:DoctorTimeSlotModel(sequelize, Sequelize),
+    status:StatusModel(sequelize,Sequelize)
 };
 
 db.role.belongsToMany(db.permission, { through: db.rolePermission });
@@ -34,5 +42,6 @@ db.permission.belongsToMany(db.role, { through: db.rolePermission });
 
 db.role.hasMany(db.user);
 db.user.belongsTo(db.role);
+
 
 export default db;

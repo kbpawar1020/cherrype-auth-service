@@ -29,28 +29,30 @@ export const handleAuthOTPInit = async (
     next: NextFunction
 ) => {
     try {
-        const { phoneNumber } = req.body;
+        const {phone_number } = req.body;
 
-        if (!phoneNumber) {
+        if (!phone_number) {
             throw new BadRequestError('phoneNumber is required');
         }
 
-        await findOrCreateUser({ phoneNumber });
+        await findOrCreateUser({ phone_number });
 
         const { otp, expiry } = generateOTP();
         const userOTPRecord = await createUserOTP(otp, expiry);
 
         const details = {
             timestamp: new Date(),
-            key: phoneNumber,
+            key: phone_number,
             id: userOTPRecord.id,
         };
         const encoded = encode(JSON.stringify(details));
 
-        await sendAuthInitOTPSMS(phoneNumber, otp);
+        await sendAuthInitOTPSMS(phone_number, otp);
 
         res.status(200).json({ data: encoded });
     } catch (ex) {
+        console.log("error is : - ",ex);
+        
         next(ex);
     }
 };
@@ -61,9 +63,9 @@ export const handleAuthOTPVerify = async (
     next: NextFunction
 ) => {
     try {
-        const { phoneNumber, verificationKey, otp } = req.body;
+        const { phone_number, verificationKey, otp } = req.body;
 
-        if (!phoneNumber) {
+        if (!phone_number) {
             throw new BadRequestError('phoneNumber is required');
         }
 
@@ -83,7 +85,7 @@ export const handleAuthOTPVerify = async (
             throw new BadRequestError('Bad verificationKey');
         }
 
-        if (decoded.key !== phoneNumber) {
+        if (decoded.key !== phone_number) {
             throw new BadRequestError('OTP was not sent to given phoneNumber');
         }
 
@@ -95,7 +97,7 @@ export const handleAuthOTPVerify = async (
             } else if (new Date() < otpRecord.expirationTime) {
                 if (otp === otpRecord.otp) {
                     await markUserOTPAsVerified(otpRecord);
-                    const user = await getUser({ phoneNumber });
+                    const user = await getUser({ phone_number });
                     if (user && user.id) {
                         const accessToken = generateAccessToken(user);
                         const refreshToken = generateRefreshToken(user);
