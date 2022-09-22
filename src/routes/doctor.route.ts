@@ -4,6 +4,6 @@ import { EMPTY_ROUTE } from '../shared/constants/url';
 
 const doctorRouter = express.Router();
 
-doctorRouter.post(EMPTY_ROUTE, handleCreateDoctor);
+doctorRouter.post(EMPTY_ROUTE.CREATEDOCTOR, handleCreateDoctor);
 
 export default doctorRouter;
