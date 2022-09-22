@@ -11,16 +11,16 @@ const UserModel = (sequelize: Sequelize, _Sequelize: any) => {
                 autoIncrement: true,
                 primaryKey: true,
             },
-            first_name: {
+            firstName: {
                 type: DataTypes.STRING, 
             },
-            middle_name: {
+            middleName: {
                 type: DataTypes.STRING,
             },
-            last_name: {
+            lastName: {
                 type: DataTypes.STRING,
             },
-            phone_number: {
+            phoneNumber: {
                 type: DataTypes.STRING, 
             },
             email: {
@@ -29,7 +29,7 @@ const UserModel = (sequelize: Sequelize, _Sequelize: any) => {
             password: {
                 type: DataTypes.STRING,
             },
-            role_id: {
+            roleId: {
                 type: DataTypes.STRING, 
             },
             active: {

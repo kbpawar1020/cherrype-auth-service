@@ -3,7 +3,7 @@ import { auditColumns } from '../shared/utils/sequelize-model-helper';
 
 /* eslint @typescript-eslint/no-unused-vars: "off" */
 const StatusModel = (sequelize: Sequelize, _Sequelize: any) => {
-    const Status = sequelize.define('statuses',{
+    const Status = sequelize.define('status',{
         id: {
             type: DataTypes.UUID,
             primaryKey: true
@@ -11,7 +11,7 @@ const StatusModel = (sequelize: Sequelize, _Sequelize: any) => {
         name:{
             type:DataTypes.STRING
         },
-        is_active:{
+        isActive:{
             type:DataTypes.BOOLEAN
         },
         ...auditColumns,
