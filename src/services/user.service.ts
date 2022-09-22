@@ -30,4 +30,4 @@ export const getUserByEmailId = async (email: string) =>
     await User.scope('withPassword').findOne({ where: { email } });
 
 export const findOrCreateUser = async (filter: WhereOptions) =>
-      await User.findOrCreate({ where: filter });
+    await User.findOrCreate({ where: filter });
