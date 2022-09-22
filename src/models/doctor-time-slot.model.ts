@@ -6,6 +6,7 @@ const DoctorTimeSlotModel = (sequelize: Sequelize, _Sequelize: any) => {
     const DoctorTimeSlot = sequelize.define('doctorTimeSlot', {
         id: {
             type: DataTypes.UUID,
+            defaultValue: DataTypes.UUIDV4,
             primaryKey: true
         },
         doctorId:{

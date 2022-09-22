@@ -6,6 +6,7 @@ const AppointmentModel = (sequelize: Sequelize, _Sequelize: any) => {
     const Appointments = sequelize.define('appointments', {
         id: {
             type: DataTypes.UUID,
+            defaultValue: DataTypes.UUIDV4,
             primaryKey: true
         },
         userId:{

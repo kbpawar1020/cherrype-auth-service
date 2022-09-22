@@ -6,6 +6,7 @@ const PatientModel = (sequelize: Sequelize, _Sequelize: any) => {
     const Patient = sequelize.define('patient', {
         id: {
             type: DataTypes.UUID,
+            defaultValue: DataTypes.UUIDV4,
             primaryKey: true,
         },
         userId:{

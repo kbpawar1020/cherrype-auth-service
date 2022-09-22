@@ -1,5 +1,8 @@
 import { NextFunction, Request, Response } from 'express';
 import HTTPResponse from '../interfaces/http-response.success';
+import db from '../models';
+const User: any = db.user;
+
 import { sendAuthInitOTPSMS } from '../services/sms.service';
 import {
     createUserOTP,

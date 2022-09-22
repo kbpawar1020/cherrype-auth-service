@@ -5,7 +5,7 @@ import { auditColumns } from '../shared/utils/sequelize-model-helper';
 const StatusModel = (sequelize: Sequelize, _Sequelize: any) => {
     const Status = sequelize.define('status',{
         id: {
-            type: DataTypes.UUID,
+            type: DataTypes.INTEGER,
             primaryKey: true
         },
         name:{

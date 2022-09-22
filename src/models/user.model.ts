@@ -8,6 +8,7 @@ const UserModel = (sequelize: Sequelize, _Sequelize: any) => {
         {
             id: {
                 type: DataTypes.UUID,
+                defaultValue: DataTypes.UUIDV4,
                 primaryKey: true,
             },
             firstName: {
