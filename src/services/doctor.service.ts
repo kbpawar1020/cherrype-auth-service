@@ -2,14 +2,12 @@ import db from '../models';
 const Doctor: any = db.doctor;
 
 export const createDoctor = async (
-    user_id: any,
-    specialization: any,
-    years_of_experience: any
+body: any
 ) => {
- 
+    const {userId , specialization , yearsOfExperience } = body
     return await Doctor.create({
-        user_id,
+        userId,
         specialization,
-        years_of_experience
+        yearsOfExperience
     });
 };
