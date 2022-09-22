@@ -3,7 +3,7 @@ import { auditColumns } from '../shared/utils/sequelize-model-helper';
 
 /* eslint @typescript-eslint/no-unused-vars: "off" */
 const PermissionModel = (sequelize: Sequelize, _Sequelize: any) => {
-    const Permission = sequelize.define('permissions', {
+    const Permission = sequelize.define('permission', {
         id: {
             type: DataTypes.INTEGER,
             autoIncrement: true,

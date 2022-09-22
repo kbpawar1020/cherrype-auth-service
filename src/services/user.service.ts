@@ -5,25 +5,19 @@ import { getPasswordHash } from '../shared/utils/auth-utils';
 const User: any = db.user;
 
 export const createUser = async (
-    first_name: string,
-    middle_name: string,
-    last_name: string,
-    phone_number: string,
-    email: string,
-    password: string,
-    role_id: number,
-    active: string
+   body:any
 ) => {
+    const {firstName,middleName,lastName, phoneNumber, email, password, roleId,active } = body;
     const hashedPassword = await getPasswordHash(password);
     return await User.create({
-        first_name:first_name ,
-        middle_name:middle_name,
-        last_name:last_name,
-        phone_number:phone_number,
-        email:email,
-        password: hashedPassword,
-        RoleId: role_id,
-        active:active
+        firstName ,
+        middleName,
+        lastName,
+        phoneNumber,
+        email,
+        password,
+        roleId,
+        active
     });
 };
 

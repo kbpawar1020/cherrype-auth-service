@@ -8,10 +8,10 @@ const AppointmentModel = (sequelize: Sequelize, _Sequelize: any) => {
             type: DataTypes.UUID,
             primaryKey: true
         },
-        user_id:{
+        userId:{
             type: DataTypes.UUID,
         },
-        doctor_id:{
+        doctorId:{
             type: DataTypes.UUID,
         },
         status:{

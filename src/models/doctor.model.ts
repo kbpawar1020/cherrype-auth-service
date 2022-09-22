@@ -3,28 +3,28 @@ import { auditColumns } from '../shared/utils/sequelize-model-helper';
 
 /* eslint @typescript-eslint/no-unused-vars: "off" */
 const DoctorModel = (sequelize: Sequelize, _Sequelize: any) => {
-    const User = sequelize.define(
-        'doctor_details',
+    const DoctorDetails = sequelize.define(
+        'doctorDetails',
         {
             id: {
                 type: DataTypes.UUID,
                 autoIncrement: true,
                 primaryKey: true,
             },
-            user_id: {
+            userId: {
                 type: DataTypes.UUID, 
             },
             specialization: {
                 type: DataTypes.STRING,
             },
-            years_of_experience: {
+            yearsOfExperience: {
                 type: DataTypes.STRING,
             },
             ...auditColumns,
         },
        
     );
-    return User;
+    return DoctorDetails;
 };
 
 export default DoctorModel;

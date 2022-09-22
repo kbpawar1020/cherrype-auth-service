@@ -3,15 +3,15 @@ import { auditColumns } from '../shared/utils/sequelize-model-helper';
 
 /* eslint @typescript-eslint/no-unused-vars: "off" */
 const DoctorTimeSlotModel = (sequelize: Sequelize, _Sequelize: any) => {
-    const DoctorTimeSlot = sequelize.define('doctorTimeSlots', {
+    const DoctorTimeSlot = sequelize.define('doctorTimeSlot', {
         id: {
             type: DataTypes.UUID,
             primaryKey: true
         },
-        doctor_id:{
+        doctorId:{
             type: DataTypes.UUID,
         },
-        time_slot_data:{
+        timeSlotData:{
             type:DataTypes.TEXT
         },
         differ:{

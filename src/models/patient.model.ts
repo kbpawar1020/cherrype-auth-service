@@ -2,25 +2,25 @@ import { DataTypes, Sequelize } from 'sequelize';
 import { auditColumns } from '../shared/utils/sequelize-model-helper';
 
 /* eslint @typescript-eslint/no-unused-vars: "off" */
-const PatientsModel = (sequelize: Sequelize, _Sequelize: any) => {
-    const Patients = sequelize.define('patients', {
+const PatientModel = (sequelize: Sequelize, _Sequelize: any) => {
+    const Patient = sequelize.define('patient', {
         id: {
             type: DataTypes.UUID,
             primaryKey: true,
         },
-        user_id:{
+        userId:{
             type: DataTypes.UUID,
         },
         gender:{
             type: DataTypes.STRING, 
         },
-        profile_picture:{
+        profilePicture:{
             type: DataTypes.STRING, 
         },
-        address_line1:{
+        addressLine1:{
             type: DataTypes.STRING, 
         },
-        address_line2:{
+        addressLine2:{
             type: DataTypes.STRING, 
         },
         city:{
@@ -35,10 +35,10 @@ const PatientsModel = (sequelize: Sequelize, _Sequelize: any) => {
         dob:{
             type: DataTypes.STRING, 
         },
-        blood_group:{
+        bloodGroup:{
             type: DataTypes.STRING, 
         },
-        marital_status:{
+        maritalStatus:{
             type: DataTypes.STRING,
         },
         height:{
@@ -47,12 +47,12 @@ const PatientsModel = (sequelize: Sequelize, _Sequelize: any) => {
         weight:{
             type: DataTypes.STRING,
         },
-        emergency_contact:{
+        emergencyContact:{
             type: DataTypes.STRING,
         },
         ...auditColumns,
     });
-    return Patients;
+    return Patient;
 };
 
-export default PatientsModel;
+export default PatientModel;

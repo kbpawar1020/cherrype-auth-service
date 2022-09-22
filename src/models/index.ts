@@ -3,7 +3,7 @@ import config from '../config/db.config';
 import AppointmentModel from './appointment.model';
 import DoctorTimeSlotModel from './doctor-time-slot.model';
 import DoctorModel from './doctor.model';
-import PatientsModel from './patients.model';
+import PatientModel from './patient.model';
 import PermissionModel from './permission.model';
 import RolePermissionModel from './role-permission.model';
 import RoleModel from './role.model';
@@ -31,7 +31,7 @@ const db = {
     doctor : DoctorModel(sequelize, Sequelize),
     permission: PermissionModel(sequelize, Sequelize),
     rolePermission: RolePermissionModel(sequelize, Sequelize),
-    patients:PatientsModel(sequelize, Sequelize),
+    patients:PatientModel(sequelize, Sequelize),
     appointments:AppointmentModel(sequelize, Sequelize),
     doctorTimeSlots:DoctorTimeSlotModel(sequelize, Sequelize),
     status:StatusModel(sequelize,Sequelize)
