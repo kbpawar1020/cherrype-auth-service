@@ -37,7 +37,7 @@ export const handleAuthOTPInit = async (
             throw new BadRequestError('phoneNumber is required');
         }
 
-        await findOrCreateUser({ phoneNumber });
+        await findOrCreateUser({ phoneNumber: phoneNumber.slice(4,15) });
 
         const { otp, expiry } = generateOTP();
         const userOTPRecord = await createUserOTP(otp, expiry);
