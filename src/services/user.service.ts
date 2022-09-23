@@ -7,16 +7,37 @@ const User: any = db.user;
 export const createUser = async (body: any) => {
     const { firstName, middleName, lastName, phoneNumber, email, password, roleId, active } = body;
     const hashedPassword = await getPasswordHash(password);
-    return await User.create({
-        firstName,
-        middleName,
-        lastName,
-        phoneNumber,
-        email,
-        password: hashedPassword,
-        roleId,
-        active
-    });
+
+    const user = await User.findOne({ where: { phoneNumber } })
+
+    if (!user) {
+        await User.create({
+            firstName,
+            middleName,
+            lastName,
+            phoneNumber,
+            email,
+            password: hashedPassword,
+            roleId,
+            active
+        });
+    } else {
+        await User.update({
+            firstName,
+            middleName,
+            lastName,
+            phoneNumber,
+            email,
+            password: hashedPassword,
+            roleId,
+            active
+        }, {
+            where: {
+                phoneNumber
+            }
+        });
+    }
+
 };
 
 export const getAllUsers = async () => await User.findAll();
