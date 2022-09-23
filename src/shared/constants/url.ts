@@ -1,10 +1,12 @@
 export const EMPTY_ROUTE = '/';
+export const ID_ROUTE = '/:id';
 export const BASE_URL = '/v1/';
 
 export const BASE_ROUTES = {
-    HEALTH_CHECK: `${BASE_URL  }healthcheck`,
-    AUTH: `${BASE_URL  }auth`,
-    USERS: `${BASE_URL  }users`,
+    HEALTH_CHECK: `${BASE_URL}healthcheck`,
+    AUTH: `${BASE_URL}auth`,
+    USERS: `${BASE_URL}users`,
+    DOCTOR: `${BASE_URL}doctors`
 };
 
 export const ROUTES = {

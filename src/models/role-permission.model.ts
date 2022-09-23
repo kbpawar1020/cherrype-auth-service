@@ -4,23 +4,22 @@ import RoleModel from './role.model';
 
 /* eslint @typescript-eslint/no-unused-vars: "off" */
 const RolePermissionModel = (sequelize: Sequelize, _Sequelize: any) => {
-    const RolePermission = sequelize.define('RolePermissions', {
+    const RolePermission = sequelize.define('rolePermission', {
         id: {
             type: DataTypes.INTEGER,
-            autoIncrement: true,
             primaryKey: true,
         },
-        RoleId: {
+        roleId: {
             type: DataTypes.INTEGER,
             references: {
-                model: 'Roles',
+                model: 'role',
                 key: 'id',
             },
         },
-        PermissionId: {
+        permissionId: {
             type: DataTypes.INTEGER,
             references: {
-                model: 'Permissions',
+                model: 'permission',
                 key: 'id',
             },
         },

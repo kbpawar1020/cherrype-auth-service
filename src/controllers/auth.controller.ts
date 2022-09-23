@@ -1,6 +1,7 @@
 import { NextFunction, Request, Response } from 'express';
 import HTTPResponse from '../interfaces/http-response.success';
 import { sendAuthInitOTPSMS } from '../services/sms.service';
+
 import {
     createUserOTP,
     findUserOTP,
@@ -46,9 +47,7 @@ export const handleAuthOTPInit = async (
             id: userOTPRecord.id,
         };
         const encoded = encode(JSON.stringify(details));
-
         await sendAuthInitOTPSMS(phoneNumber, otp);
-
         res.status(200).json({ data: encoded });
     } catch (ex) {
         next(ex);
@@ -62,7 +61,6 @@ export const handleAuthOTPVerify = async (
 ) => {
     try {
         const { phoneNumber, verificationKey, otp } = req.body;
-
         if (!phoneNumber) {
             throw new BadRequestError('phoneNumber is required');
         }
@@ -95,7 +93,7 @@ export const handleAuthOTPVerify = async (
             } else if (new Date() < otpRecord.expirationTime) {
                 if (otp === otpRecord.otp) {
                     await markUserOTPAsVerified(otpRecord);
-                    const user = await getUser({ phoneNumber });
+                    const user = await getUser({ phoneNumber: phoneNumber.slice(4, 15) });
                     if (user && user.id) {
                         const accessToken = generateAccessToken(user);
                         const refreshToken = generateRefreshToken(user);
@@ -130,7 +128,7 @@ export const handleSignInViaEmailIdPassword = async (
     next: NextFunction
 ) => {
     try {
-        const user = await getUserByEmailId(req.body.email);
+        const user = await getUserByEmailId({ email: req.body.email });
 
         if (!user) {
             throw new InvalidCredentialsError('Invalid email or password');

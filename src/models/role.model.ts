@@ -3,10 +3,9 @@ import { auditColumns } from '../shared/utils/sequelize-model-helper';
 
 /* eslint @typescript-eslint/no-unused-vars: "off" */
 const RoleModel = (sequelize: Sequelize, _Sequelize: any) => {
-    const Role = sequelize.define('Roles', {
+    const Role = sequelize.define('role', {
         id: {
             type: DataTypes.INTEGER,
-            autoIncrement: true,
             primaryKey: true,
         },
         name: {

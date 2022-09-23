@@ -1,16 +1,37 @@
 import { NextFunction, Request, Response } from 'express';
-import { createUser } from '../services/user.service';
+import { createUser, getAllUsers, getUser } from '../services/user.service';
 
 export const handleCreateUser = async (
     req: Request,
     res: Response,
     next: NextFunction
 ) => {
-    const { email, password, roleId } = req.body;
     try {
-        const user = await createUser(email, password, roleId);
-        res.status(200).json(user);
+        await createUser(req.body);
+        res.status(200).json({ message: "User created successfully" });
     } catch (ex) {
         next(ex);
     }
 };
+
+export const handleGetAllUsers = async (req: Request,
+    res: Response,
+    next: NextFunction) => {
+    try {
+        const allUser = await getAllUsers();
+        res.status(200).json(allUser)
+    } catch (ex) {
+        next(ex);
+    }
+}
+
+export const handleGetUser = async (req: Request,
+    res: Response,
+    next: NextFunction) => {
+    try {
+        const User = await getUser({ id: req.params.id });
+        res.status(200).json(User)
+    } catch (ex) {
+        next(ex);
+    }
+}

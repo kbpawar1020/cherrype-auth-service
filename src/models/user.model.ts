@@ -1,37 +1,45 @@
 import { DataTypes, Sequelize } from 'sequelize';
 import { auditColumns } from '../shared/utils/sequelize-model-helper';
+import { STAFF, PATIENT } from '../shared/constants/common-constants';
 
 /* eslint @typescript-eslint/no-unused-vars: "off" */
 const UserModel = (sequelize: Sequelize, _Sequelize: any) => {
     const User = sequelize.define(
-        'Users',
+        'user',
         {
             id: {
-                type: DataTypes.INTEGER,
-                autoIncrement: true,
+                type: DataTypes.UUID,
+                defaultValue: DataTypes.UUIDV4,
                 primaryKey: true,
             },
-            email: {
+            typeOfUser: {
+                type: DataTypes.ENUM(STAFF, PATIENT)
+            },
+            firstName: {
                 type: DataTypes.STRING,
-                unique: true,
-                allowNull: true,
+            },
+            middleName: {
+                type: DataTypes.STRING,
+            },
+            lastName: {
+                type: DataTypes.STRING,
             },
             phoneNumber: {
                 type: DataTypes.STRING,
-                unique: true,
-                allowNull: true,
+            },
+            email: {
+                type: DataTypes.STRING,
             },
             password: {
                 type: DataTypes.STRING,
             },
-            RoleId: {
+            roleId: {
                 type: DataTypes.INTEGER,
-                allowNull: true,
-                references: {
-                    model: 'Roles',
-                    key: 'id',
-                },
             },
+            active: {
+                type: DataTypes.STRING,
+            },
+
             ...auditColumns,
         },
         {

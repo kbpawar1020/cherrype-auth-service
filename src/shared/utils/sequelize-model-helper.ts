@@ -1,17 +1,17 @@
 import { DataTypes } from 'sequelize';
 
 export const auditColumns = {
-    createdAt: {
+    createdOn: {
         type: DataTypes.DATE,
     },
     createdBy: {
-        type: DataTypes.INTEGER,
+        type: DataTypes.STRING,
     },
-    updatedAt: {
+    updatedOn: {
         type: DataTypes.DATE,
     },
     updatedBy: {
-        type: DataTypes.INTEGER,
+        type: DataTypes.STRING,
     },
     deleted: {
         type: DataTypes.BOOLEAN,

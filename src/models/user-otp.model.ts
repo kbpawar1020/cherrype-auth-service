@@ -3,7 +3,7 @@ import { auditColumns } from '../shared/utils/sequelize-model-helper';
 
 /* eslint @typescript-eslint/no-unused-vars: "off" */
 const UserOTPModel = (sequelize: Sequelize, _Sequelize: any) => {
-    const UserOTP = sequelize.define('UserOTPs', {
+    const UserOTP = sequelize.define('userOtp', {
         id: {
             type: DataTypes.UUID,
             primaryKey: true,
