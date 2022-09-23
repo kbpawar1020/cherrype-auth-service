@@ -5,14 +5,14 @@ import { getPasswordHash } from '../shared/utils/auth-utils';
 const User: any = db.user;
 const UserDetails: any = db.userDetails;
 const Patient: any = db.patient;
-const staff: any = db.staff;
+const Staff: any = db.staff;
 
 export const createUser = async (body: any) => {
     const { firstName, middleName, lastName, phoneNumber, email, password, active, gender,
         profilePicture, addressLine1, addressLine2, city, state, country, dob, maritalStatus, emergencyContact,
         bloodGroup, height, weight, specialization, yearsOfExperience, typeOfUser } = body;
     const hashedPassword = await getPasswordHash(password);
-    let returnMsg 
+    let returnMsg
     const user = await User.findOne({ where: { phoneNumber } })
 
     if (!user) {
@@ -48,14 +48,14 @@ export const createUser = async (body: any) => {
             });
         }
         if (typeOfUser === "staff") {
-            await staff.create({
+            await Staff.create({
                 userId: data.id,
                 specialization,
                 yearsOfExperience
             })
         }
 
-        returnMsg =  { message: "user added successfull" }
+        returnMsg = { message: "user added successfull" }
     }
     if (user) {
         await User.update({
@@ -103,7 +103,7 @@ export const createUser = async (body: any) => {
             });
         }
         if (typeOfUser === "staff") {
-            await staff.update({
+            await Staff.update({
                 userId: user.id,
                 specialization,
                 yearsOfExperience
@@ -116,7 +116,7 @@ export const createUser = async (body: any) => {
 
         returnMsg = { message: "user updated successfull" }
     }
-   return returnMsg 
+    return returnMsg
 
 };
 
