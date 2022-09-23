@@ -1,4 +1,4 @@
-import {  WhereOptions } from 'sequelize/types';
+import { WhereOptions } from 'sequelize/types';
 import db from '../models';
 import { getPasswordHash } from '../shared/utils/auth-utils';
 
@@ -11,7 +11,7 @@ export const createUser = async (body: any) => {
     const user = await User.findOne({ where: { phoneNumber } })
 
     if (!user) {
-         await User.create({
+        await User.create({
             firstName,
             middleName,
             lastName,
@@ -22,7 +22,7 @@ export const createUser = async (body: any) => {
             active
         });
     } else {
-         await User.update({
+        await User.update({
             firstName,
             middleName,
             lastName,
