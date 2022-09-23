@@ -5,7 +5,7 @@ import { getPasswordHash } from '../shared/utils/auth-utils';
 const User: any = db.user;
 const UserDetails: any = db.userDetails;
 const Patient: any = db.patient;
-const staff: any = db.staff
+const staff: any = db.staff;
 
 export const createUser = async (body: any) => {
     const { firstName, middleName, lastName, phoneNumber, email, password, active, gender,
@@ -56,7 +56,8 @@ export const createUser = async (body: any) => {
         }
 
         return { message: "user added successfull" }
-    } else {
+    }
+    if (user) {
         await User.update({
             firstName,
             middleName,
