@@ -55,7 +55,7 @@ export const createUser = async (body: any) => {
             })
         }
 
-        returnMsg = { message: "user added successfull" }
+        returnMsg = { message: "User added successfully" }
     }
     if (user) {
         await User.update({
@@ -114,7 +114,7 @@ export const createUser = async (body: any) => {
             })
         }
 
-        returnMsg = { message: "user updated successfull" }
+        returnMsg = { message: "User updated successfully" }
     }
     return returnMsg
 

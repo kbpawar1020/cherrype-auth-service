@@ -11,11 +11,11 @@ const UserModel = (sequelize: Sequelize, _Sequelize: any) => {
                 defaultValue: DataTypes.UUIDV4,
                 primaryKey: true,
             },
-            typeOfUser:{
-                type:DataTypes.ENUM("staff", "patient")
+            typeOfUser: {
+                type: DataTypes.ENUM("STAFF", "PATIENT")
             },
             firstName: {
-                type: DataTypes.STRING, 
+                type: DataTypes.STRING,
             },
             middleName: {
                 type: DataTypes.STRING,
@@ -24,7 +24,7 @@ const UserModel = (sequelize: Sequelize, _Sequelize: any) => {
                 type: DataTypes.STRING,
             },
             phoneNumber: {
-                type: DataTypes.STRING, 
+                type: DataTypes.STRING,
             },
             email: {
                 type: DataTypes.STRING,
@@ -33,12 +33,12 @@ const UserModel = (sequelize: Sequelize, _Sequelize: any) => {
                 type: DataTypes.STRING,
             },
             roleId: {
-                type: DataTypes.INTEGER, 
+                type: DataTypes.INTEGER,
             },
             active: {
                 type: DataTypes.STRING,
             },
-          
+
             ...auditColumns,
         },
         {

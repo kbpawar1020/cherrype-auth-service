@@ -1,11 +1,11 @@
 import express from 'express';
-import {handleCreateUser, handleGetAllUsers, handleGetUsers } from '../controllers/user.controller';
-import { USER_ROUTE } from '../shared/constants/url';
+import { handleCreateUser, handleGetAllUsers, handleGetUsers } from '../controllers/user.controller';
+import { EMPTY_ROUTE, ID_ROUTE } from '../shared/constants/url';
 
 const userRouter = express.Router();
 
-userRouter.post(USER_ROUTE.CREATEUSER, handleCreateUser);
-userRouter.get(USER_ROUTE.GETALLUSER, handleGetAllUsers);
-userRouter.get(USER_ROUTE.GETUSER, handleGetUsers);
+userRouter.post(EMPTY_ROUTE, handleCreateUser);
+userRouter.get(EMPTY_ROUTE, handleGetAllUsers);
+userRouter.get(ID_ROUTE, handleGetUsers);
 
 export default userRouter;

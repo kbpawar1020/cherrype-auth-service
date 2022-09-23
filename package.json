@@ -1,7 +1,7 @@
 {
-    "name": "node-typescript-api",
+    "name": "auth-service",
     "version": "0.0.1",
-    "description": "Node-Express Starter Kit with TypeScript",
+    "description": "auth-service for project health ok",
     "main": "index.js",
     "scripts": {
         "dev": "ts-node-dev -r dotenv/config src/index.ts",

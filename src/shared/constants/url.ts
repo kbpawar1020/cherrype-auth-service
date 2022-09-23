@@ -1,4 +1,5 @@
 export const EMPTY_ROUTE = '/';
+export const ID_ROUTE = '/:id';
 export const BASE_URL = '/v1/';
 
 export const BASE_ROUTES = {
@@ -14,10 +15,4 @@ export const ROUTES = {
     OTP_INIT: '/otp/init',
     OTP_VERIFY: '/otp/verify',
     TOKEN_REFRESH: '/token/refresh',
-};
-
-export const USER_ROUTE = {
-    CREATEUSER: '/users',
-    GETALLUSER: '/users',
-    GETUSER: '/users/:id',
 };
