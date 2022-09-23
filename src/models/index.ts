@@ -6,7 +6,7 @@ import RolePermissionModel from './role-permission.model';
 import RoleModel from './role.model';
 import UserOTPModel from './user-otp.model';
 import UserModel from './user.model';
-import UserDetailsModel from './user-details.model';
+import UserDetailModel from './user-details.model';
 import PatientModel from './patients.model';
 
 const sequelize = new Sequelize(config.DB, config.USER, config.PASSWORD, {
@@ -29,7 +29,7 @@ const db = {
     staff: StaffModel(sequelize, Sequelize),
     permission: PermissionModel(sequelize, Sequelize),
     rolePermission: RolePermissionModel(sequelize, Sequelize),
-    userDetails: UserDetailsModel(sequelize, Sequelize),
+    userDetail: UserDetailModel(sequelize, Sequelize),
     patient: PatientModel(sequelize, Sequelize)
 };
 

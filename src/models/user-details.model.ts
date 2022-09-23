@@ -2,7 +2,7 @@ import { DataTypes, Sequelize } from 'sequelize';
 import { auditColumns } from '../shared/utils/sequelize-model-helper';
 
 /* eslint @typescript-eslint/no-unused-vars: "off" */
-const UserDetailsModel = (sequelize: Sequelize, _Sequelize: any) => {
+const UserDetailModel = (sequelize: Sequelize, _Sequelize: any) => {
     const UserDetails = sequelize.define('userDetails', {
         id: {
             type: DataTypes.UUID,
@@ -47,4 +47,4 @@ const UserDetailsModel = (sequelize: Sequelize, _Sequelize: any) => {
     return UserDetails;
 };
 
-export default UserDetailsModel;
+export default UserDetailModel;

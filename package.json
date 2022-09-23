@@ -1,7 +1,7 @@
 {
     "name": "auth-service",
     "version": "0.0.1",
-    "description": "auth-service for project health ok",
+    "description": "auth-service for project HealthOK",
     "main": "index.js",
     "scripts": {
         "dev": "ts-node-dev -r dotenv/config src/index.ts",

@@ -1,9 +1,10 @@
 import { WhereOptions } from 'sequelize/types';
 import db from '../models';
 import { getPasswordHash } from '../shared/utils/auth-utils';
+import { STAFF, PATIENT } from '../shared/constants/common-constants';
 
 const User: any = db.user;
-const UserDetails: any = db.userDetails;
+const UserDetail: any = db.userDetail;
 const Patient: any = db.patient;
 const Staff: any = db.staff;
 
@@ -12,9 +13,8 @@ export const createUser = async (body: any) => {
         profilePicture, addressLine1, addressLine2, city, state, country, dob, maritalStatus, emergencyContact,
         bloodGroup, height, weight, specialization, yearsOfExperience, typeOfUser } = body;
     const hashedPassword = await getPasswordHash(password);
-    let returnMsg
+    let message
     const user = await User.findOne({ where: { phoneNumber } })
-
     if (!user) {
         const data = await User.create({
             firstName,
@@ -25,7 +25,7 @@ export const createUser = async (body: any) => {
             password: hashedPassword,
             active
         });
-        await UserDetails.create({
+        await UserDetail.create({
             userId: data.id,
             gender,
             profilePicture,
@@ -39,7 +39,7 @@ export const createUser = async (body: any) => {
             emergencyContact
         });
 
-        if (typeOfUser === "patient") {
+        if (PATIENT) {
             return await Patient.create({
                 userId: data.id,
                 bloodGroup,
@@ -47,7 +47,7 @@ export const createUser = async (body: any) => {
                 weight
             });
         }
-        if (typeOfUser === "staff") {
+        if (STAFF) {
             await Staff.create({
                 userId: data.id,
                 specialization,
@@ -55,7 +55,7 @@ export const createUser = async (body: any) => {
             })
         }
 
-        returnMsg = { message: "User added successfully" }
+        message = { message: "User added successfully" }
     }
     if (user) {
         await User.update({
@@ -72,7 +72,7 @@ export const createUser = async (body: any) => {
             }
         });
 
-        await UserDetails.update({
+        await UserDetail.update({
             userId: user.userId,
             gender,
             profilePicture,
@@ -90,7 +90,7 @@ export const createUser = async (body: any) => {
             }
         });
 
-        if (typeOfUser === "patient") {
+        if (PATIENT) {
             return await Patient.update({
                 userId: user.id,
                 bloodGroup,
@@ -102,7 +102,7 @@ export const createUser = async (body: any) => {
                 }
             });
         }
-        if (typeOfUser === "staff") {
+        if (STAFF) {
             await Staff.update({
                 userId: user.id,
                 specialization,
@@ -113,11 +113,9 @@ export const createUser = async (body: any) => {
                 }
             })
         }
-
-        returnMsg = { message: "User updated successfully" }
+        message = { message: "User Updated Successfully" }
     }
-    return returnMsg
-
+    return message
 };
 
 export const getAllUsers = async () => await User.findAll();

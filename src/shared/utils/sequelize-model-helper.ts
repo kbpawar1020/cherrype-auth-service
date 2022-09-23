@@ -2,13 +2,13 @@ import { DataTypes } from 'sequelize';
 
 export const auditColumns = {
     createdOn: {
-        type: DataTypes.STRING,
+        type: DataTypes.DATE,
     },
     createdBy: {
         type: DataTypes.STRING,
     },
     updatedOn: {
-        type: DataTypes.STRING,
+        type: DataTypes.DATE,
     },
     updatedBy: {
         type: DataTypes.STRING,

@@ -2,7 +2,6 @@ import { NextFunction, Request, Response } from 'express';
 import HTTPResponse from '../interfaces/http-response.success';
 import { sendAuthInitOTPSMS } from '../services/sms.service';
 
-
 import {
     createUserOTP,
     findUserOTP,
@@ -37,7 +36,7 @@ export const handleAuthOTPInit = async (
             throw new BadRequestError('phoneNumber is required');
         }
 
-        await findOrCreateUser({ phoneNumber: phoneNumber.slice(4, 15) });
+        await findOrCreateUser({ phoneNumber });
 
         const { otp, expiry } = generateOTP();
         const userOTPRecord = await createUserOTP(otp, expiry);
