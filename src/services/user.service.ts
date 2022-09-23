@@ -39,7 +39,7 @@ export const createUser = async (body: any) => {
             emergencyContact
         });
 
-        if (PATIENT) {
+        if (typeOfUser === PATIENT) {
             return await Patient.create({
                 userId: data.id,
                 bloodGroup,
@@ -47,7 +47,7 @@ export const createUser = async (body: any) => {
                 weight
             });
         }
-        if (STAFF) {
+        if (typeOfUser === STAFF) {
             await Staff.create({
                 userId: data.id,
                 specialization,
@@ -90,7 +90,7 @@ export const createUser = async (body: any) => {
             }
         });
 
-        if (PATIENT) {
+        if (typeOfUser === PATIENT) {
             return await Patient.update({
                 userId: user.id,
                 bloodGroup,
@@ -102,7 +102,7 @@ export const createUser = async (body: any) => {
                 }
             });
         }
-        if (STAFF) {
+        if (typeOfUser === STAFF) {
             await Staff.update({
                 userId: user.id,
                 specialization,
