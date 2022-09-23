@@ -6,16 +6,17 @@ const User: any = db.user;
 const UserDetails: any = db.userDetails;
 const Patient:any = db.patient;
 const staff:any=db.staff
+
 export const createUser = async (body: any) => {
-    const { firstName, middleName, lastName, phoneNumber, email, password, roleId, active, gender, profilePicture, addressLine1, addressLine2, city, state, country, dob, maritalStatus, emergencyContact, bloodGroup, height,weight,specialization,yearsOfExperience, typeOfUser } = body;
+    const { firstName, middleName, lastName, phoneNumber, email, password, active, gender,
+         profilePicture, addressLine1, addressLine2, city, state, country, dob, maritalStatus, emergencyContact,
+          bloodGroup, height,weight,specialization,yearsOfExperience, typeOfUser } = body;
     const hashedPassword = await getPasswordHash(password);
 
     const user = await User.findOne({ where: { phoneNumber } })
-
-    console.log("typeOfUser",typeOfUser);
-    
+   
     if (!user) {
-        const user = await User.create({
+        const data = await User.create({
             firstName,
             middleName,
             lastName,
@@ -25,7 +26,7 @@ export const createUser = async (body: any) => {
             active
         });
         await UserDetails.create({
-            userId:user.id,
+            userId:data.id,
             gender,
             profilePicture,
             addressLine1,
@@ -38,21 +39,23 @@ export const createUser = async (body: any) => {
             emergencyContact
         });
 
-        if(typeOfUser == "patient"){
+        if(typeOfUser === "patient"){
             return await Patient.create({
-                userId : user.id,
+                userId : data.id,
                 bloodGroup,
                 height,
                 weight
             });
         }
-        if(typeOfUser == "staff" ){
+        if(typeOfUser === "staff" ){
             await staff.create({
-                userId:user.id,
+                userId:data.id,
                 specialization,
                 yearsOfExperience
             })
         }
+
+        return { message: "user added successfull"}
     } else {
         await User.update({
             firstName,
@@ -86,7 +89,7 @@ export const createUser = async (body: any) => {
             }
         });
 
-        if(typeOfUser == "patient"){
+        if(typeOfUser === "patient"){
             return await Patient.update({
                 userId : user.id,
                 bloodGroup,
@@ -98,7 +101,7 @@ export const createUser = async (body: any) => {
                 }
             });
         }
-        if(typeOfUser == "staff" ){
+        if(typeOfUser === "staff" ){
             await staff.update({
                 userId:user.id,
                 specialization,
@@ -109,6 +112,8 @@ export const createUser = async (body: any) => {
                 }
             })
         }
+
+        return { message: "user updated successfull"}
     }
 
 
