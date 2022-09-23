@@ -1,39 +1,41 @@
-import { where, WhereOptions } from 'sequelize/types';
+import {  WhereOptions } from 'sequelize/types';
 import db from '../models';
 import { getPasswordHash } from '../shared/utils/auth-utils';
 
 const User: any = db.user;
 
-export const createUser = async (body:any) => {
-    const {firstName,middleName,lastName, phoneNumber, email, password, roleId,active } = body;
+export const createUser = async (body: any) => {
+    const { firstName, middleName, lastName, phoneNumber, email, password, roleId, active } = body;
     const hashedPassword = await getPasswordHash(password);
-    
-    const user = await User.findOne({where:{phoneNumber}})
-       
-    if(!user){
-        return await User.create({
-            firstName ,
+
+    const user = await User.findOne({ where: { phoneNumber } })
+
+    if (!user) {
+         await User.create({
+            firstName,
             middleName,
             lastName,
             phoneNumber,
             email,
-            password:hashedPassword,
+            password: hashedPassword,
             roleId,
             active
         });
-    }else{
-        return await User.update({
-            firstName ,
+    } else {
+         await User.update({
+            firstName,
             middleName,
             lastName,
             phoneNumber,
             email,
-            password:hashedPassword,
+            password: hashedPassword,
             roleId,
             active
-        },{where : {
-            phoneNumber
-        } });
+        }, {
+            where: {
+                phoneNumber
+            }
+        });
     }
 
 };
