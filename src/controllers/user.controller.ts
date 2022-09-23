@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import {  createUser, findOrCreateUser, getAllUsers, getUser, getUserByEmailId } from '../services/user.service';
+import {  createUser, getAllUsers, getUser} from '../services/user.service';
 
 export const handleCreateUser = async (
     req: Request,
