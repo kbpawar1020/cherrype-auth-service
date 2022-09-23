@@ -20,7 +20,4 @@ export const USER_ROUTE = {
     CREATEUSER: '/users',
     GETALLUSER: '/users',
     GETUSER: '/users/:id',
-    GETUSERBYEMAILID: '/users/:emailId',
-    CREATEDOCTOR: '/create-doctor'
-
-}
+};

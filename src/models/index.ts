@@ -1,15 +1,13 @@
 import { Sequelize } from 'sequelize';
 import config from '../config/db.config';
-import AppointmentModel from './appointment.model';
-import DoctorTimeSlotModel from './doctor-time-slot.model';
-import DoctorModel from './doctor.model';
-import PatientModel from './patient.model';
+import StaffModel from './staff.model';
 import PermissionModel from './permission.model';
 import RolePermissionModel from './role-permission.model';
 import RoleModel from './role.model';
-import StatusModel from './status.model';
 import UserOTPModel from './user-otp.model';
 import UserModel from './user.model';
+import UserDetailsModel from './user-details.model';
+import PatientModel from './patients.model';
 
 const sequelize = new Sequelize(config.DB, config.USER, config.PASSWORD, {
     host: config.HOST,
@@ -28,13 +26,11 @@ const db = {
     user: UserModel(sequelize, Sequelize),
     userOTP: UserOTPModel(sequelize, Sequelize),
     role: RoleModel(sequelize, Sequelize),
-    doctor : DoctorModel(sequelize, Sequelize),
+    staff: StaffModel(sequelize, Sequelize),
     permission: PermissionModel(sequelize, Sequelize),
     rolePermission: RolePermissionModel(sequelize, Sequelize),
-    patients:PatientModel(sequelize, Sequelize),
-    appointments:AppointmentModel(sequelize, Sequelize),
-    doctorTimeSlots:DoctorTimeSlotModel(sequelize, Sequelize),
-    status:StatusModel(sequelize,Sequelize)
+    userDetails: UserDetailsModel(sequelize, Sequelize),
+    patient: PatientModel(sequelize, Sequelize)
 };
 
 db.role.belongsToMany(db.permission, { through: db.rolePermission });

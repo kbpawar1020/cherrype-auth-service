@@ -7,7 +7,5 @@ const userRouter = express.Router();
 userRouter.post(USER_ROUTE.CREATEUSER, handleCreateUser);
 userRouter.get(USER_ROUTE.GETALLUSER, handleGetAllUsers);
 userRouter.get(USER_ROUTE.GETUSER, handleGetUsers);
-userRouter.get(USER_ROUTE.GETUSERBYEMAILID, getUserByEmailIds);
-
 
 export default userRouter;

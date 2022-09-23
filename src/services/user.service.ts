@@ -4,16 +4,16 @@ import { getPasswordHash } from '../shared/utils/auth-utils';
 
 const User: any = db.user;
 
-export const createUser = async (body:any) => {
-    const {firstName,middleName,lastName, phoneNumber, email, password, roleId,active } = body;
+export const createUser = async (body: any) => {
+    const { firstName, middleName, lastName, phoneNumber, email, password, roleId, active } = body;
     const hashedPassword = await getPasswordHash(password);
     return await User.create({
-        firstName ,
+        firstName,
         middleName,
         lastName,
         phoneNumber,
         email,
-        password:hashedPassword,
+        password: hashedPassword,
         roleId,
         active
     });
@@ -26,8 +26,8 @@ export const getUser = async (filter: WhereOptions) =>
         where: filter,
     });
 
-export const getUserByEmailId = async (email: string) =>
-    await User.scope('withPassword').findOne({ where: { email } });
+export const getUserByEmailId = async (filter: WhereOptions) =>
+    await User.scope('withPassword').findOne({ where: { filter } });
 
 export const findOrCreateUser = async (filter: WhereOptions) =>
     await User.findOrCreate({ where: filter });

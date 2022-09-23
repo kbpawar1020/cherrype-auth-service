@@ -30,18 +30,18 @@ export const handleGetUsers = async (req: Request,
     res: Response,
     next: NextFunction) => {
     try {
-        const User = await getUser({userId : req.params.userId});
+        const User = await getUser({ id: req.params.id });
         res.status(200).json(User)
     } catch (ex) {
         next(ex);
-    }   
+    }
 }
 
 export const getUserByEmailIds = async (req: Request,
     res: Response,
     next: NextFunction) => {
     try {
-        const User = await getUserByEmailId(req.params.email);
+        const User = await getUserByEmailId({ email: req.params.email });
         res.status(200).json(User)
     } catch (ex) {
         next(ex);
