@@ -9,12 +9,12 @@ const staff: any = db.staff
 
 export const createUser = async (body: any) => {
     const { firstName, middleName, lastName, phoneNumber, email, password, active, gender,
-    profilePicture, addressLine1, addressLine2, city, state, country, dob, maritalStatus, emergencyContact,
-    bloodGroup, height,weight,specialization,yearsOfExperience, typeOfUser } = body;
+        profilePicture, addressLine1, addressLine2, city, state, country, dob, maritalStatus, emergencyContact,
+        bloodGroup, height, weight, specialization, yearsOfExperience, typeOfUser } = body;
     const hashedPassword = await getPasswordHash(password);
 
     const user = await User.findOne({ where: { phoneNumber } })
-   
+
     if (!user) {
         const data = await User.create({
             firstName,
@@ -26,7 +26,7 @@ export const createUser = async (body: any) => {
             active
         });
         await UserDetails.create({
-            userId:data.id,
+            userId: data.id,
             gender,
             profilePicture,
             addressLine1,
@@ -39,23 +39,23 @@ export const createUser = async (body: any) => {
             emergencyContact
         });
 
-        if(typeOfUser === "patient"){
+        if (typeOfUser === "patient") {
             return await Patient.create({
-                userId : data.id,
+                userId: data.id,
                 bloodGroup,
                 height,
                 weight
             });
         }
-        if(typeOfUser === "staff" ){
+        if (typeOfUser === "staff") {
             await staff.create({
-                userId:data.id,
+                userId: data.id,
                 specialization,
                 yearsOfExperience
             })
         }
 
-        return { message: "user added successfull"}
+        return { message: "user added successfull" }
     } else {
         await User.update({
             firstName,
@@ -67,12 +67,12 @@ export const createUser = async (body: any) => {
             active
         }, {
             where: {
-                id:user.id
+                id: user.id
             }
         });
 
         await UserDetails.update({
-            userId:user.userId,
+            userId: user.userId,
             gender,
             profilePicture,
             addressLine1,
@@ -85,35 +85,35 @@ export const createUser = async (body: any) => {
             emergencyContact
         }, {
             where: {
-                userId:user.id
+                userId: user.id
             }
         });
 
-        if(typeOfUser === "patient"){
+        if (typeOfUser === "patient") {
             return await Patient.update({
-                userId : user.id,
+                userId: user.id,
                 bloodGroup,
                 height,
                 weight
-            },{
+            }, {
                 where: {
-                    userId:user.id
+                    userId: user.id
                 }
             });
         }
-        if(typeOfUser === "staff" ){
+        if (typeOfUser === "staff") {
             await staff.update({
-                userId:user.id,
+                userId: user.id,
                 specialization,
                 yearsOfExperience
-            },{
+            }, {
                 where: {
-                    userId:user.id
+                    userId: user.id
                 }
             })
         }
 
-        return { message: "user updated successfull"}
+        return { message: "user updated successfull" }
     }
 
 
@@ -127,7 +127,7 @@ export const getUser = async (filter: WhereOptions) =>
     });
 
 export const getUserByEmailId = async (filter: WhereOptions) =>
-    await User.scope('withPassword').findOne({ where:  filter  });
+    await User.scope('withPassword').findOne({ where: filter });
 
 export const findOrCreateUser = async (filter: WhereOptions) =>
     await User.findOrCreate({ where: filter });
