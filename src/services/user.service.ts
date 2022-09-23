@@ -4,13 +4,13 @@ import { getPasswordHash } from '../shared/utils/auth-utils';
 
 const User: any = db.user;
 const UserDetails: any = db.userDetails;
-const Patient:any = db.patient;
-const staff:any=db.staff
+const Patient: any = db.patient;
+const staff: any = db.staff
 
 export const createUser = async (body: any) => {
     const { firstName, middleName, lastName, phoneNumber, email, password, active, gender,
-         profilePicture, addressLine1, addressLine2, city, state, country, dob, maritalStatus, emergencyContact,
-          bloodGroup, height,weight,specialization,yearsOfExperience, typeOfUser } = body;
+    profilePicture, addressLine1, addressLine2, city, state, country, dob, maritalStatus, emergencyContact,
+    bloodGroup, height,weight,specialization,yearsOfExperience, typeOfUser } = body;
     const hashedPassword = await getPasswordHash(password);
 
     const user = await User.findOne({ where: { phoneNumber } })
