@@ -21,7 +21,6 @@ export const USER_ROUTE = {
     GETALLUSER: '/users',
     GETUSER: '/users/:id',
     GETUSERBYEMAILID: '/users/:emailId',
-    FINDORCREATEUSER: '/users/find/:id',
     CREATEDOCTOR: '/create-doctor'
 
 }

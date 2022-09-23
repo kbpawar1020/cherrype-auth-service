@@ -31,7 +31,7 @@ export const handleAuthOTPInit = async (
     next: NextFunction
 ) => {
     try {
-        const {phoneNumber } = req.body;
+        const { phoneNumber } = req.body;
 
         if (!phoneNumber) {
             throw new BadRequestError('phoneNumber is required');
@@ -48,13 +48,9 @@ export const handleAuthOTPInit = async (
             id: userOTPRecord.id,
         };
         const encoded = encode(JSON.stringify(details));
-
         await sendAuthInitOTPSMS(phoneNumber, otp);
-
         res.status(200).json({ data: encoded });
     } catch (ex) {
-        console.log("error is : - ",ex);
-        
         next(ex);
     }
 };
@@ -66,7 +62,6 @@ export const handleAuthOTPVerify = async (
 ) => {
     try {
         const { phoneNumber, verificationKey, otp } = req.body;
-
         if (!phoneNumber) {
             throw new BadRequestError('phoneNumber is required');
         }
