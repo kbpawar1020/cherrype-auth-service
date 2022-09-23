@@ -12,7 +12,7 @@ export const createUser = async (body: any) => {
         profilePicture, addressLine1, addressLine2, city, state, country, dob, maritalStatus, emergencyContact,
         bloodGroup, height, weight, specialization, yearsOfExperience, typeOfUser } = body;
     const hashedPassword = await getPasswordHash(password);
-
+    let returnMsg 
     const user = await User.findOne({ where: { phoneNumber } })
 
     if (!user) {
@@ -55,7 +55,7 @@ export const createUser = async (body: any) => {
             })
         }
 
-        return { message: "user added successfull" }
+        returnMsg =  { message: "user added successfull" }
     }
     if (user) {
         await User.update({
@@ -114,9 +114,9 @@ export const createUser = async (body: any) => {
             })
         }
 
-        return { message: "user updated successfull" }
+        returnMsg = { message: "user updated successfull" }
     }
-
+   return returnMsg 
 
 };
 
