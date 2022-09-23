@@ -129,7 +129,7 @@ export const handleSignInViaEmailIdPassword = async (
     next: NextFunction
 ) => {
     try {
-        const user = await getUserByEmailId(req.body.email);
+        const user = await getUserByEmailId({ email: req.body.email });
 
         if (!user) {
             throw new InvalidCredentialsError('Invalid email or password');

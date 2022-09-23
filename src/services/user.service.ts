@@ -3,24 +3,56 @@ import db from '../models';
 import { getPasswordHash } from '../shared/utils/auth-utils';
 
 const User: any = db.user;
-
+const UserDetails: any = db.userDetails;
+const Patient:any = db.patient;
+const staff:any=db.staff
 export const createUser = async (body: any) => {
-    const { firstName, middleName, lastName, phoneNumber, email, password, roleId, active } = body;
+    const { firstName, middleName, lastName, phoneNumber, email, password, roleId, active, gender, profilePicture, addressLine1, addressLine2, city, state, country, dob, maritalStatus, emergencyContact, bloodGroup, height,weight,specialization,yearsOfExperience, typeOfUser } = body;
     const hashedPassword = await getPasswordHash(password);
 
     const user = await User.findOne({ where: { phoneNumber } })
 
+    console.log("typeOfUser",typeOfUser);
+    
     if (!user) {
-        await User.create({
+        const user = await User.create({
             firstName,
             middleName,
             lastName,
             phoneNumber,
             email,
             password: hashedPassword,
-            roleId,
             active
         });
+        await UserDetails.create({
+            userId:user.id,
+            gender,
+            profilePicture,
+            addressLine1,
+            addressLine2,
+            city,
+            state,
+            country,
+            dob,
+            maritalStatus,
+            emergencyContact
+        });
+
+        if(typeOfUser == "patient"){
+            return await Patient.create({
+                userId : user.id,
+                bloodGroup,
+                height,
+                weight
+            });
+        }
+        if(typeOfUser == "staff" ){
+            await staff.create({
+                userId:user.id,
+                specialization,
+                yearsOfExperience
+            })
+        }
     } else {
         await User.update({
             firstName,
@@ -29,14 +61,56 @@ export const createUser = async (body: any) => {
             phoneNumber,
             email,
             password: hashedPassword,
-            roleId,
             active
         }, {
             where: {
-                phoneNumber
+                id:user.id
             }
         });
+
+        await UserDetails.update({
+            userId:user.userId,
+            gender,
+            profilePicture,
+            addressLine1,
+            addressLine2,
+            city,
+            state,
+            country,
+            dob,
+            maritalStatus,
+            emergencyContact
+        }, {
+            where: {
+                userId:user.id
+            }
+        });
+
+        if(typeOfUser == "patient"){
+            return await Patient.update({
+                userId : user.id,
+                bloodGroup,
+                height,
+                weight
+            },{
+                where: {
+                    userId:user.id
+                }
+            });
+        }
+        if(typeOfUser == "staff" ){
+            await staff.update({
+                userId:user.id,
+                specialization,
+                yearsOfExperience
+            },{
+                where: {
+                    userId:user.id
+                }
+            })
+        }
     }
+
 
 };
 
@@ -48,7 +122,7 @@ export const getUser = async (filter: WhereOptions) =>
     });
 
 export const getUserByEmailId = async (filter: WhereOptions) =>
-    await User.scope('withPassword').findOne({ where: { filter } });
+    await User.scope('withPassword').findOne({ where:  filter  });
 
 export const findOrCreateUser = async (filter: WhereOptions) =>
     await User.findOrCreate({ where: filter });
