@@ -37,7 +37,7 @@ export const handleAuthOTPInit = async (
             throw new BadRequestError('phoneNumber is required');
         }
 
-        await findOrCreateUser({ phoneNumber: phoneNumber.slice(4,15) });
+        await findOrCreateUser({ phoneNumber: phoneNumber.slice(4, 15) });
 
         const { otp, expiry } = generateOTP();
         const userOTPRecord = await createUserOTP(otp, expiry);
@@ -94,7 +94,7 @@ export const handleAuthOTPVerify = async (
             } else if (new Date() < otpRecord.expirationTime) {
                 if (otp === otpRecord.otp) {
                     await markUserOTPAsVerified(otpRecord);
-                    const user = await getUser({ phoneNumber });
+                    const user = await getUser({ phoneNumber: phoneNumber.slice(4, 15) });
                     if (user && user.id) {
                         const accessToken = generateAccessToken(user);
                         const refreshToken = generateRefreshToken(user);
