@@ -28,13 +28,13 @@ const db = {
     user: UserModel(sequelize, Sequelize),
     userOTP: UserOTPModel(sequelize, Sequelize),
     role: RoleModel(sequelize, Sequelize),
-    doctor : DoctorModel(sequelize, Sequelize),
+    doctor: DoctorModel(sequelize, Sequelize),
     permission: PermissionModel(sequelize, Sequelize),
     rolePermission: RolePermissionModel(sequelize, Sequelize),
-    patients:PatientModel(sequelize, Sequelize),
-    appointments:AppointmentModel(sequelize, Sequelize),
-    doctorTimeSlots:DoctorTimeSlotModel(sequelize, Sequelize),
-    status:StatusModel(sequelize,Sequelize)
+    patients: PatientModel(sequelize, Sequelize),
+    appointments: AppointmentModel(sequelize, Sequelize),
+    doctorTimeSlots: DoctorTimeSlotModel(sequelize, Sequelize),
+    status: StatusModel(sequelize, Sequelize)
 };
 
 db.role.belongsToMany(db.permission, { through: db.rolePermission });

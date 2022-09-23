@@ -1,5 +1,5 @@
 import express from 'express';
-import { findOrCreateUsers, getUserByEmailIds, handleCreateUser, handleGetAllUsers, handleGetUsers } from '../controllers/user.controller';
+import {getUserByEmailIds, handleCreateUser, handleGetAllUsers, handleGetUsers } from '../controllers/user.controller';
 import { USER_ROUTE } from '../shared/constants/url';
 
 const userRouter = express.Router();
