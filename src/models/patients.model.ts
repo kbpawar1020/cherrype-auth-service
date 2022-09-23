@@ -14,9 +14,6 @@ const PatientModel = (sequelize: Sequelize, _Sequelize: any) => {
             userId: {
                 type: DataTypes.UUID,
             },
-            dob: {
-                type: DataTypes.STRING,
-            },
             bloodGroup:{
                 type: DataTypes.STRING, 
             },
@@ -24,9 +21,6 @@ const PatientModel = (sequelize: Sequelize, _Sequelize: any) => {
                 type: DataTypes.STRING,
             },
             weight:{
-                type: DataTypes.STRING,
-            },
-            emergencyContact: {
                 type: DataTypes.STRING,
             },
             ...auditColumns,

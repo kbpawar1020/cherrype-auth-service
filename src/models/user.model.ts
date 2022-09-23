@@ -11,6 +11,9 @@ const UserModel = (sequelize: Sequelize, _Sequelize: any) => {
                 defaultValue: DataTypes.UUIDV4,
                 primaryKey: true,
             },
+            typeOfUser:{
+                type:DataTypes.ENUM("staff", "patient")
+            },
             firstName: {
                 type: DataTypes.STRING, 
             },
