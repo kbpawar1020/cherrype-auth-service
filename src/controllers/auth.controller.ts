@@ -93,7 +93,7 @@ export const handleAuthOTPVerify = async (
             } else if (new Date() < otpRecord.expirationTime) {
                 if (otp === otpRecord.otp) {
                     await markUserOTPAsVerified(otpRecord);
-                    const user = await getUser({ phoneNumber: phoneNumber });
+                    const user = await getUser({ phoneNumber });
                     if (user && user.id) {
                         const accessToken = generateAccessToken(user);
                         const refreshToken = generateRefreshToken(user);

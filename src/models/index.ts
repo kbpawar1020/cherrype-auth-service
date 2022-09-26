@@ -30,7 +30,7 @@ const db = {
     permission: PermissionModel(sequelize, Sequelize),
     rolePermission: RolePermissionModel(sequelize, Sequelize),
     userDetail: UserDetailModel(sequelize, Sequelize),
-    patient: PatientModel(sequelize, Sequelize)
+    patient: PatientModel(sequelize, Sequelize),
 };
 
 db.role.belongsToMany(db.permission, { through: db.rolePermission });
@@ -38,6 +38,5 @@ db.permission.belongsToMany(db.role, { through: db.rolePermission });
 
 db.role.hasMany(db.user);
 db.user.belongsTo(db.role);
-
 
 export default db;

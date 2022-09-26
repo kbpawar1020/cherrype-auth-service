@@ -13,7 +13,7 @@ const UserModel = (sequelize: Sequelize, _Sequelize: any) => {
                 primaryKey: true,
             },
             typeOfUser: {
-                type: DataTypes.ENUM(STAFF, PATIENT)
+                type: DataTypes.ENUM(STAFF, PATIENT),
             },
             firstName: {
                 type: DataTypes.STRING,
