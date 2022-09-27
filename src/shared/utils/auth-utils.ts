@@ -79,11 +79,7 @@ const ivString = iv.toString('hex');
 
 const getSha1 = (input: Buffer) => createHash('sha1').update(input).digest();
 
-function getPasswordDeriveBytes(
-    salt: string,
-    iterations: number,
-    len: number
-) {
+function getPasswordDeriveBytes(salt: string, iterations: number, len: number) {
     let key = Buffer.from(AUTH_OTP_ENC_KEY + salt);
     for (let i = 0; i < iterations; i++) {
         key = getSha1(key);

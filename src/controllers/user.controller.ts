@@ -8,30 +8,34 @@ export const handleCreateUser = async (
 ) => {
     try {
         await createUser(req.body);
-        res.status(200).json({ message: "User created successfully" });
+        res.status(200).json({ message: 'User created successfully' });
     } catch (ex) {
         next(ex);
     }
 };
 
-export const handleGetAllUsers = async (req: Request,
+export const handleGetAllUsers = async (
+    req: Request,
     res: Response,
-    next: NextFunction) => {
+    next: NextFunction
+) => {
     try {
         const allUser = await getAllUsers();
-        res.status(200).json(allUser)
+        res.status(200).json(allUser);
     } catch (ex) {
         next(ex);
     }
-}
+};
 
-export const handleGetUser = async (req: Request,
+export const handleGetUser = async (
+    req: Request,
     res: Response,
-    next: NextFunction) => {
+    next: NextFunction
+) => {
     try {
         const User = await getUser({ id: req.params.id });
-        res.status(200).json(User)
+        res.status(200).json(User);
     } catch (ex) {
         next(ex);
     }
-}
+};
