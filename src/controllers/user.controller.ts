@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import { createUser, getAllUsers, getUser } from '../services/user.service';
+import { createUser, deleteUser, getAllUsers, getUser } from '../services/user.service';
 
 export const handleCreateUser = async (
     req: Request,
@@ -39,3 +39,17 @@ export const handleGetUser = async (
         next(ex);
     }
 };
+
+export const handleDeleteUser = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        await deleteUser({ id: req.params.id });
+        res.status(200).json({ message: 'User deleted successfully' });
+    }
+    catch (ex) {
+        next(ex);
+    }
+}
