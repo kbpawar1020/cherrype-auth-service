@@ -45,7 +45,8 @@ export const createUser = async (body: any) => {
             phoneNumber,
             email,
             password: hashedPassword,
-            active,
+            typeOfUser,
+            active
         });
         await UserDetail.create({
             userId: data.id,
