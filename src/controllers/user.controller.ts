@@ -46,7 +46,7 @@ export const handleDeleteUser = async (
     next: NextFunction
 ) => {
     try {
-        await deleteUser({ id: req.params.id });
+        await deleteUser(req.params);
         res.status(200).json({ message: 'User deleted successfully' });
     }
     catch (ex) {

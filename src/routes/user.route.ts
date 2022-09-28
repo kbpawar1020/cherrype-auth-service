@@ -12,6 +12,6 @@ const userRouter = express.Router();
 userRouter.post(EMPTY_ROUTE, handleCreateUser);
 userRouter.get(EMPTY_ROUTE, handleGetAllUsers);
 userRouter.get(ID_ROUTE, handleGetUser);
-userRouter.delete(ID_ROUTE, handleDeleteUser);
+userRouter.put(ID_ROUTE, handleDeleteUser);
 
 export default userRouter;
