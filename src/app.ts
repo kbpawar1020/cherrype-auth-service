@@ -8,6 +8,7 @@ import authRouter from './routes/auth.route';
 import userRouter from './routes/user.route';
 import verifyAuth from './shared/middlewares/verify-auth.middleware';
 import { errorHandler } from './shared/middlewares/error-handler.middleware';
+import staffRouter from './routes/staff.route';
 
 const app = express();
 
@@ -29,6 +30,7 @@ app.get(BASE_URL, (req: any, res: any) => {
 app.use(BASE_ROUTES.HEALTH_CHECK, healthCheckRouter);
 app.use(BASE_ROUTES.AUTH, authRouter);
 app.use(BASE_ROUTES.USERS, verifyAuth, userRouter);
+app.use(BASE_ROUTES.STAFF, staffRouter);
 
 app.use(errorHandler);
 
