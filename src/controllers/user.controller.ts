@@ -7,8 +7,8 @@ export const handleCreateUser = async (
     next: NextFunction
 ) => {
     try {
-        await createUser(req.body);
-        res.status(200).json({ message: 'User created successfully' });
+        const data = await createUser(req.body);
+        res.status(200).json(data);
     } catch (ex) {
         next(ex);
     }
