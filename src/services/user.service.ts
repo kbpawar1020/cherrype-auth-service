@@ -161,18 +161,21 @@ export const createUser = async (body: any) => {
     return { message, patientData };
 };
 
-export const getAllUsers = async () => await User.findAll();
+export const getAllUsers = async () => await User.findAll({
+    where: { deleted: false }
+});
 
 export const getUser = async (filter: WhereOptions) =>
     await User.findOne({
         where: filter,
+        deleted: false
     });
 
 export const getUserByEmailId = async (filter: WhereOptions) =>
-    await User.scope('withPassword').findOne({ where: filter });
+    await User.scope('withPassword').findOne({ where: filter, deleted: false });
 
 export const findOrCreateUser = async (filter: WhereOptions) =>
-    await User.findOrCreate({ where: filter });
+    await User.findOrCreate({ where: filter, deleted: false });
 
 export const deleteUser = async (filter: any) => {
     try {
