@@ -33,9 +33,15 @@ export const createUser = async (body: any) => {
         specialization,
         yearsOfExperience,
         typeOfUser,
+        imaNo,
     } = body;
-    const hashedPassword = await getPasswordHash(password);
+    let hashedPassword = '';
+    if (password) {
+        hashedPassword = await getPasswordHash(password);
+    }
+
     let message;
+    let patientData;
     const user = await User.findOne({ where: { phoneNumber } });
     if (!user) {
         const data = await User.create({
@@ -46,7 +52,7 @@ export const createUser = async (body: any) => {
             email,
             password: hashedPassword,
             typeOfUser,
-            active
+            active,
         });
         await UserDetail.create({
             userId: data.id,
@@ -63,7 +69,7 @@ export const createUser = async (body: any) => {
         });
 
         if (typeOfUser === PATIENT) {
-            return await Patient.create({
+            patientData = await Patient.create({
                 userId: data.id,
                 bloodGroup,
                 height,
@@ -75,10 +81,11 @@ export const createUser = async (body: any) => {
                 userId: data.id,
                 specialization,
                 yearsOfExperience,
+                imaNo,
             });
         }
 
-        message = { message: 'User added successfully' };
+        message = 'User added successfully';
     }
     if (user) {
         await User.update(
@@ -120,7 +127,7 @@ export const createUser = async (body: any) => {
         );
 
         if (typeOfUser === PATIENT) {
-            return await Patient.update(
+            patientData = await Patient.update(
                 {
                     userId: user.id,
                     bloodGroup,
@@ -140,6 +147,7 @@ export const createUser = async (body: any) => {
                     userId: user.id,
                     specialization,
                     yearsOfExperience,
+                    imaNo,
                 },
                 {
                     where: {
@@ -148,9 +156,9 @@ export const createUser = async (body: any) => {
                 }
             );
         }
-        message = { message: 'User Updated Successfully' };
+        message = 'User Updated Successfully';
     }
-    return message;
+    return { message, patientData };
 };
 
 export const getAllUsers = async () => await User.findAll();

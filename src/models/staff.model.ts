@@ -12,6 +12,9 @@ const StaffModel = (sequelize: Sequelize, _Sequelize: any) => {
         userId: {
             type: DataTypes.UUID,
         },
+        imaNo: {
+            type: DataTypes.STRING,
+        },
         specialization: {
             type: DataTypes.STRING,
         },
