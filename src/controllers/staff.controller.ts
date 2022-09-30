@@ -18,7 +18,8 @@ export const getDoctorFilterDetails = async (
     next: NextFunction
 ) => {
     try {
-        const allDoctor = await getDoctorBasedOnFilter();
+        const searchKey = String(req.query.searchKey);
+        const allDoctor = await getDoctorBasedOnFilter(searchKey);
         res.status(200).json(allDoctor);
     } catch (ex) {
         next(ex);

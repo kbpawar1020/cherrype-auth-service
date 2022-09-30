@@ -1,3 +1,4 @@
+import { Op } from 'sequelize';
 import db from '../models';
 import { STAFF } from '../shared/constants/common-constants';
 
@@ -7,9 +8,9 @@ const UserDetail: any = db.userDetail
 
 export const getDoctors = async () => await Staff.findAll();
 
-export const getDoctorBasedOnFilter = async () => await User.findAll({
+export const getDoctorBasedOnFilter = async (searchKey: string) => await User.findAll({
     where: {
-        typeOfUser: STAFF
+        typeOfUser: STAFF,
     },
     attributes: ['typeOfUser', 'firstName', 'lastName'],
     include: [{
@@ -17,6 +18,14 @@ export const getDoctorBasedOnFilter = async () => await User.findAll({
         attributes: ['specialization', 'yearsOfExperience'],
     }, {
         model: UserDetail,
-        attributes: ['city', 'state', 'country', 'profilePicture']
+        attributes: ['city', 'state', 'country', 'profilePicture'],
+        where: {
+            [Op.or]: [{
+                city: {
+                    [Op.iLike]: `%${searchKey}%`
+                }
+            }]
+        },
+    
     }]
 });
