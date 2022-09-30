@@ -1,3 +1,4 @@
+import { userInfo } from 'os';
 import { Op } from 'sequelize';
 import db from '../models';
 import { STAFF } from '../shared/constants/common-constants';
@@ -16,6 +17,19 @@ export const getDoctors = async () => await User.findAll({
         model: UserDetail,
     }]
 });
+
+export const getDoctorsById = async (id: any) => await User.findAll({
+    where: {
+        typeOfUser: STAFF,
+        id: id
+    },
+    include: [{
+        model: Staff
+    }, {
+        model: UserDetail,
+    }]
+});
+
 
 export const getDoctorBasedOnFilter = async (searchKey: string) => await User.findAll({
     where: {

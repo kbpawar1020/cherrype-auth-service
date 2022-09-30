@@ -1,4 +1,5 @@
 import { DataTypes, Sequelize } from 'sequelize';
+import { DOCTOR, RECEPTIONIST } from '../shared/constants/common-constants';
 import { auditColumns } from '../shared/utils/sequelize-model-helper';
 
 /* eslint @typescript-eslint/no-unused-vars: "off" */
@@ -8,6 +9,9 @@ const StaffModel = (sequelize: Sequelize, _Sequelize: any) => {
             type: DataTypes.UUID,
             defaultValue: DataTypes.UUIDV4,
             primaryKey: true,
+        },
+        staffType: {
+            type: DataTypes.ENUM(DOCTOR, RECEPTIONIST),
         },
         userId: {
             type: DataTypes.UUID,
