@@ -39,4 +39,9 @@ db.permission.belongsToMany(db.role, { through: db.rolePermission });
 db.role.hasMany(db.user);
 db.user.belongsTo(db.role);
 
+db.user.hasOne(db.staff);
+db.staff.belongsTo(db.user, { foreignKey: "userId" });
+db.user.hasOne(db.userDetail);
+db.userDetail.belongsTo(db.user, { foreignKey: "userId" });
+
 export default db;

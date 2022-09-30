@@ -76,6 +76,7 @@ export const createUser = async (body: any) => {
                 weight,
             });
         }
+        
         if (typeOfUser === STAFF) {
             await Staff.create({
                 userId: data.id,
