@@ -1,4 +1,3 @@
-import { userInfo } from 'os';
 import { Op } from 'sequelize';
 import db from '../models';
 import { STAFF } from '../shared/constants/common-constants';
@@ -21,7 +20,7 @@ export const getDoctors = async () => await User.findAll({
 export const getDoctorsById = async (id: any) => await User.findAll({
     where: {
         typeOfUser: STAFF,
-        id: id
+        id
     },
     include: [{
         model: Staff
