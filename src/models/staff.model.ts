@@ -1,4 +1,5 @@
 import { DataTypes, Sequelize } from 'sequelize';
+import { DOCTOR, RECEPTIONIST } from '../shared/constants/common-constants';
 import { auditColumns } from '../shared/utils/sequelize-model-helper';
 
 /* eslint @typescript-eslint/no-unused-vars: "off" */

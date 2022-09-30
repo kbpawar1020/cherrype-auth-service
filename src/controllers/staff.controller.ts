@@ -1,12 +1,24 @@
 import { NextFunction, Request, Response } from 'express';
-import { getDoctors, getDoctorBasedOnFilter } from '../services/staff.service';
+import { getDoctors, getDoctorBasedOnFilter, getDoctorsById } from '../services/staff.service';
 
-export const getDoctorDeatils = async (req: Request,
+export const getDoctorDetails = async (req: Request,
     res: Response,
     next: NextFunction) => {
     try {
-        const allDoctor = await getDoctors();
-        res.status(200).json(allDoctor)
+        const data = await getDoctors();
+        res.status(200).json({ data })
+    } catch (ex) {
+        next(ex);
+    }
+}
+
+export const getDoctorDetailsById = async (req: Request,
+    res: Response,
+    next: NextFunction) => {
+    try {
+        const {id} = req.params
+        const data = await getDoctorsById(id);
+        res.status(200).json({ data })
     } catch (ex) {
         next(ex);
     }
@@ -19,8 +31,8 @@ export const getDoctorFilterDetails = async (
 ) => {
     try {
         const searchKey = String(req.query.searchKey);
-        const allDoctor = await getDoctorBasedOnFilter(searchKey);
-        res.status(200).json(allDoctor);
+        const data = await getDoctorBasedOnFilter(searchKey);
+        res.status(200).json({ data });
     } catch (ex) {
         next(ex);
     }
