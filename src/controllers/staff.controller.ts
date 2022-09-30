@@ -1,6 +1,4 @@
-import { QueryTypes } from 'sequelize';
 import { NextFunction, Request, Response } from 'express';
-import tObj from '../models/index';
 import { getDoctors, getDoctorBasedOnFilter } from '../services/staff.service';
 
 export const getDoctorDeatils = async (req: Request,
