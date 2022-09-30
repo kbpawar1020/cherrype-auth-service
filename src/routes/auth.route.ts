@@ -2,7 +2,7 @@ import express from 'express';
 import {
     handleAuthOTPInit,
     handleAuthOTPVerify,
-    handlegetCurrentUser,
+    handleGetCurrentUser,
     handleSignInViaEmailIdPassword,
     refreshAccessToken,
 } from '../controllers/auth.controller';
