@@ -1,5 +1,9 @@
 import express from 'express';
-import { getDoctorDetails, getDoctorDetailsById, getDoctorFilterDetails } from '../controllers/staff.controller';
+import {
+    getDoctorDetails,
+    getDoctorDetailsById,
+    getDoctorFilterDetails,
+} from '../controllers/staff.controller';
 import { EMPTY_ROUTE, ID_ROUTE, SEARCH_ROUTE } from '../shared/constants/url';
 
 const staffRouter = express.Router();

@@ -10,9 +10,6 @@ const StaffModel = (sequelize: Sequelize, _Sequelize: any) => {
             defaultValue: DataTypes.UUIDV4,
             primaryKey: true,
         },
-        staffType: {
-            type: DataTypes.ENUM(DOCTOR, RECEPTIONIST),
-        },
         userId: {
             type: DataTypes.UUID,
         },

@@ -1,5 +1,4 @@
-import { NextFunction, Request, Response } from 'express';
-import { getDoctors, getDoctorBasedOnFilter, getDoctorsById } from '../services/staff.service';
+import { NextFunction, Request, Response } from 'express';iimport { getDoctors, getDoctorBasedOnFilter, getDoctorsById } from '../services/staff.service';
 
 export const getDoctorDetails = async (req: Request,
     res: Response,
@@ -22,6 +21,7 @@ export const getDoctorDetailsById = async (req: Request,
     } catch (ex) {
         next(ex);
     }
+
 }
 
 export const getDoctorFilterDetails = async (
