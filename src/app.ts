@@ -3,11 +3,14 @@ import cors from 'cors';
 import passport from 'passport';
 import { BASE_ROUTES, BASE_URL } from './shared/constants/url';
 import healthCheckRouter from './routes/health-check.route';
-import { jwtStrategy } from './shared/utils/jwt-strategy';
 import authRouter from './routes/auth.route';
 import userRouter from './routes/user.route';
-import verifyAuth from './shared/middlewares/verify-auth.middleware';
-import { errorHandler } from './shared/middlewares/error-handler.middleware';
+
+const {
+    verifyAuth,
+    errorHandler,
+    jwtStrategy,
+} = require('express-typescript-common');
 
 const app = express();
 

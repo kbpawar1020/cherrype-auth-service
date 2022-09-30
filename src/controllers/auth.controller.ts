@@ -175,3 +175,17 @@ export const refreshAccessToken = (
         next(ex);
     }
 };
+
+export const handlegetCurrentUser = (
+    req: Request,
+    res: Response<HTTPResponse>,
+    next: NextFunction
+) => {
+    try {
+        console.log('req.user pppppppppppppppppppppppppppppp', req);
+        const {user} = req;
+        res.status(200).json(user);
+    } catch (ex) {
+        next(ex);
+    }
+};
