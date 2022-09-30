@@ -53,6 +53,7 @@ export const createUser = async (body: any) => {
             password: hashedPassword,
             typeOfUser,
             active,
+            deleted: false
         });
         await UserDetail.create({
             userId: data.id,
@@ -66,6 +67,7 @@ export const createUser = async (body: any) => {
             dob,
             maritalStatus,
             emergencyContact,
+            deleted: false
         });
 
         if (typeOfUser === PATIENT) {
@@ -74,15 +76,17 @@ export const createUser = async (body: any) => {
                 bloodGroup,
                 height,
                 weight,
+                deleted: false
             });
         }
-        
+
         if (typeOfUser === STAFF) {
             await Staff.create({
                 userId: data.id,
                 specialization,
                 yearsOfExperience,
                 imaNo,
+                deleted: false
             });
         }
 
