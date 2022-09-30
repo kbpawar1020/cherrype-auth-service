@@ -14,6 +14,6 @@ authRouter.post(ROUTES.TOKEN, handleSignInViaEmailIdPassword);
 authRouter.post(ROUTES.TOKEN_REFRESH, refreshAccessToken);
 authRouter.post(ROUTES.OTP_INIT, handleAuthOTPInit);
 authRouter.post(ROUTES.OTP_VERIFY, handleAuthOTPVerify);
-authRouter.get(ROUTES.CURRENT_USER, handlegetCurrentUser);
+authRouter.get(ROUTES.CURRENT_USER, handleGetCurrentUser);
 
 export default authRouter;

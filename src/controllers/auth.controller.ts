@@ -181,7 +181,7 @@ export const refreshAccessToken = (
     }
 };
 
-export const handlegetCurrentUser = async (
+export const handleGetCurrentUser = async (
     req: Request,
     res: Response,
     next: NextFunction
