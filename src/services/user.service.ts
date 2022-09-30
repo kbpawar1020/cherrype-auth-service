@@ -178,15 +178,9 @@ export const findOrCreateUser = async (filter: WhereOptions) =>
     await User.findOrCreate({ where: filter, deleted: false });
 
 export const deleteUser = async (filter: any) => {
-    try {
-        await User.update({ deleted: true }, {
-            where: {
-                id: filter.id
-            }
-        });
-    }
-    catch (ex) {
-        console.log("Error", ex);
-    }
-
+    await User.update({ deleted: true }, {
+        where: {
+            id: filter.id
+        }
+    });
 }
