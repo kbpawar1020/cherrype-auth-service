@@ -1,4 +1,5 @@
-import { NextFunction, Request, Response } from 'express';iimport { getDoctors, getDoctorBasedOnFilter, getDoctorsById } from '../services/staff.service';
+import { NextFunction, Request, Response } from 'express';
+import { getDoctors, getDoctorBasedOnFilter, getDoctorsById } from '../services/staff.service';
 
 export const getDoctorDetails = async (req: Request,
     res: Response,
@@ -15,13 +16,12 @@ export const getDoctorDetailsById = async (req: Request,
     res: Response,
     next: NextFunction) => {
     try {
-        const id = req.params.id
+        const {id} = req.params
         const data = await getDoctorsById(id);
         res.status(200).json({ data })
     } catch (ex) {
         next(ex);
     }
-
 }
 
 export const getDoctorFilterDetails = async (
