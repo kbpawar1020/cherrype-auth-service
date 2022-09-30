@@ -2,6 +2,7 @@ import express from 'express';
 import {
     handleAuthOTPInit,
     handleAuthOTPVerify,
+    handleGetCurrentUser,
     handleSignInViaEmailIdPassword,
     refreshAccessToken,
 } from '../controllers/auth.controller';
@@ -13,5 +14,6 @@ authRouter.post(ROUTES.TOKEN, handleSignInViaEmailIdPassword);
 authRouter.post(ROUTES.TOKEN_REFRESH, refreshAccessToken);
 authRouter.post(ROUTES.OTP_INIT, handleAuthOTPInit);
 authRouter.post(ROUTES.OTP_VERIFY, handleAuthOTPVerify);
+authRouter.get(ROUTES.CURRENT_USER, handleGetCurrentUser);
 
 export default authRouter;

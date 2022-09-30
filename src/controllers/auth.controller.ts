@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from 'express';
+import passport from 'passport';
 import HTTPResponse from '../interfaces/http-response.success';
 import { sendAuthInitOTPSMS } from '../services/sms.service';
-
 import {
     createUserOTP,
     findUserOTP,
@@ -12,8 +12,7 @@ import {
     getUser,
     getUserByEmailId,
 } from '../services/user.service';
-import { BadRequestError } from '../shared/errors/bad-request.error';
-import { InvalidCredentialsError } from '../shared/errors/invalid-credentials.error';
+
 import {
     comparePassword,
     decode,
@@ -23,6 +22,12 @@ import {
     generateRefreshToken,
     verifyRefreshToken,
 } from '../shared/utils/auth-utils';
+
+const {
+    BadRequestError,
+    InvalidCredentialsError,
+    NotAuthorizedError,
+} = require('express-typescript-common');
 
 export const handleAuthOTPInit = async (
     req: Request,
@@ -176,4 +181,22 @@ export const refreshAccessToken = (
     } catch (ex) {
         next(ex);
     }
+};
+
+export const handleGetCurrentUser = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    passport.authenticate(
+        'jwt',
+        { session: false },
+        async (err: any, userId: any) => {
+            if (err || !userId) {
+                throw new NotAuthorizedError(err?.message ?? 'Unauthorized!');
+            }
+            const currentUser = await getUser({ id: userId });
+            res.status(200).json(currentUser);
+        }
+    )(req, res, next);
 };

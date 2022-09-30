@@ -55,6 +55,7 @@
     "dependencies": {
         "cors": "2.8.5",
         "express": "4.18.1",
+        "express-typescript-common": "0.1.8",
         "jsonwebtoken": "8.5.1",
         "mysql2": "2.3.3",
         "node-cron": "^3.0.1",

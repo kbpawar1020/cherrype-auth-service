@@ -33,6 +33,7 @@ export const createUser = async (body: any) => {
         specialization,
         yearsOfExperience,
         typeOfUser,
+        imaNo,
     } = body;
     let hashedPassword = '';
     if (password) {
@@ -80,6 +81,7 @@ export const createUser = async (body: any) => {
                 userId: data.id,
                 specialization,
                 yearsOfExperience,
+                imaNo,
             });
         }
 
@@ -145,6 +147,7 @@ export const createUser = async (body: any) => {
                     userId: user.id,
                     specialization,
                     yearsOfExperience,
+                    imaNo,
                 },
                 {
                     where: {
