@@ -9,3 +9,8 @@ export const getRoleByName = async (roleName: string) =>
         },
         deleted: false
     });
+
+export const getAllRoles = async () => {
+    const dataResponse = await Role.findAll({ where: { deleted: false } });
+    return dataResponse;
+}
