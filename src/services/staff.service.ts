@@ -10,6 +10,7 @@ const UserDetail: any = db.userDetail;
 export const getDoctors = async (roleType: string) => {
     let whereClause: WhereOptions = {
         typeOfUser: STAFF,
+        deleted: false
     };
     if (roleType === DOCTOR) {
         const role = await getRoleByName(DOCTOR);
@@ -60,7 +61,8 @@ export const getDoctorBasedOnFilter = async (searchKey: string) =>
             [Op.and]: [
                 {
                     typeOfUser: STAFF,
-                    roleId: 1
+                    roleId: 1,
+                    deleted: false
                 },
                 {
                     [Op.or]: [
