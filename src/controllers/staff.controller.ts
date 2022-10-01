@@ -11,8 +11,9 @@ export const getDoctorDetails = async (
     next: NextFunction
 ) => {
     try {
-        const data = await getDoctors();
-        res.status(200).json({ data });
+        const roleType = String(req.query.roleType);
+        const data = await getDoctors(roleType);
+        res.status(200).json({ data })
     } catch (ex) {
         next(ex);
     }
@@ -24,7 +25,7 @@ export const getDoctorDetailsById = async (
     next: NextFunction
 ) => {
     try {
-        const { id } = req.params;
+        const { id } = req.params
         const data = await getDoctorsById(id);
         res.status(200).json({ data });
     } catch (ex) {

@@ -1,16 +1,32 @@
-import { Op } from 'sequelize';
+import { Op, WhereOptions } from 'sequelize';
 import db from '../models';
-import { STAFF } from '../shared/constants/common-constants';
+import { STAFF, DOCTOR, RECEPTIONIST } from '../shared/constants/common-constants';
+import { getRoleByName } from './role.service';
 
 const Staff: any = db.staff;
 const User: any = db.user;
 const UserDetail: any = db.userDetail;
 
-export const getDoctors = async () =>
-    await User.findAll({
-        where: {
-            typeOfUser: STAFF,
-        },
+export const getDoctors = async (roleType: string) => {
+    let whereClause: WhereOptions = {
+        typeOfUser: STAFF,
+    };
+    if (roleType === DOCTOR) {
+        const role = await getRoleByName(DOCTOR);
+        whereClause = {
+            ...whereClause,
+            roleId: role.id
+        }
+    }
+    if (roleType === RECEPTIONIST) {
+        const role = await getRoleByName(RECEPTIONIST);
+        whereClause = {
+            ...whereClause,
+            roleId: role.id
+        }
+    }
+    return await User.findAll({
+        where: whereClause,
         include: [
             {
                 model: Staff,
@@ -20,12 +36,13 @@ export const getDoctors = async () =>
             },
         ],
     });
-
+}
 export const getDoctorsById = async (id: any) =>
     await User.findAll({
         where: {
             typeOfUser: STAFF,
             id,
+            roleId: 1
         },
         include: [
             {
@@ -43,6 +60,7 @@ export const getDoctorBasedOnFilter = async (searchKey: string) =>
             [Op.and]: [
                 {
                     typeOfUser: STAFF,
+                    roleId: 1
                 },
                 {
                     [Op.or]: [
@@ -102,3 +120,5 @@ export const getDoctorBasedOnFilter = async (searchKey: string) =>
             },
         ],
     });
+
+
