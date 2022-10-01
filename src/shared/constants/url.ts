@@ -9,6 +9,7 @@ export const BASE_ROUTES = {
     USERS: `${BASE_URL}users`,
     DOCTOR: `${BASE_URL}doctors`,
     STAFF: `${BASE_URL}staff`,
+    ROLE: `${BASE_URL}roles`
 };
 
 export const ROUTES = {
