@@ -3,8 +3,8 @@ import {
     createUser,
     deleteUser,
     getAllUsers,
-    getUser,
     editUser,
+    getUserDetails,
 } from '../services/user.service';
 
 export const handleCreateUser = async (
@@ -39,7 +39,7 @@ export const handleGetUser = async (
     next: NextFunction
 ) => {
     try {
-        const User = await getUser({ id: req.params.id });
+        const User = await getUserDetails({ id: req.params.id });
         res.status(200).json(User);
     } catch (ex) {
         next(ex);
