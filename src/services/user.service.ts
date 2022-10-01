@@ -180,6 +180,38 @@ export const getUser = async (filter: WhereOptions) =>
         deleted: false,
     });
 
+export const getUserDetails = async (filter: WhereOptions) => {
+    let patientsDataResponse;
+    let staffDataResponse;
+
+    const userDataResponse = await User.findOne({
+        where: filter,
+        deleted: false,
+        include: [
+            {
+                model: UserDetail,
+            },
+        ],
+    },
+    );
+    if (userDataResponse?.dataValues?.typeOfUser === 'STAFF') {
+        staffDataResponse = await Staff.findOne({
+            where: filter,
+            deleted: false,
+        })
+    }
+    else {
+        patientsDataResponse = await Patient.findOne({
+            where: filter,
+            deleted: false,
+        })
+    }
+    const dataResponse = {
+        patientsDataResponse, staffDataResponse, userDataResponse
+    }
+    return dataResponse;
+}
+
 export const getUserByEmailId = async (filter: WhereOptions) =>
     await User.scope('withPassword').findOne({ where: filter, deleted: false });
 
