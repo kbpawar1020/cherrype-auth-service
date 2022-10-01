@@ -5,7 +5,8 @@ export const getDoctorDetails = async (req: Request,
     res: Response,
     next: NextFunction) => {
     try {
-        const data = await getDoctors();
+        const roleType = String(req.query.roleType);
+        const data = await getDoctors(roleType);
         res.status(200).json({ data })
     } catch (ex) {
         next(ex);
