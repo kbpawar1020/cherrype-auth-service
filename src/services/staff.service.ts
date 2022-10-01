@@ -120,7 +120,5 @@ export const getDoctorBasedOnFilter = async (searchKey: string) =>
             },
         ],
     });
-function filter(filter: any) {
-    throw new Error('Function not implemented.');
-}
+
 
