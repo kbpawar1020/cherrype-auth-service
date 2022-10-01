@@ -189,3 +189,70 @@ export const deleteUser = async (filter: any) => {
         }
     });
 }
+
+export const editUser = async (req: any) => {
+    const loggedInUser = req?.user;
+    const {
+        firstName,
+        middleName,
+        lastName,
+        email,
+        gender,
+        profilePicture,
+        addressLine1,
+        addressLine2,
+        city,
+        state,
+        country,
+        maritalStatus,
+        emergencyContact,
+        height,
+        weight,
+        specialization,
+        yearsOfExperience,
+    } = req.body;
+    try {
+        if (loggedInUser) {
+            await User.update({
+                firstName,
+                middleName,
+                lastName,
+                email,
+            },
+                {
+                    where: { id: loggedInUser }
+                });
+            await UserDetail.update({
+                gender,
+                profilePicture,
+                addressLine1,
+                addressLine2,
+                city,
+                state,
+                country,
+                maritalStatus,
+                emergencyContact,
+            },
+                {
+                    where: { "userId": loggedInUser }
+                });
+            await Patient.update({
+                height,
+                weight,
+            },
+                {
+                    where: { userId: loggedInUser }
+                });
+            await Staff.update({
+                specialization,
+                yearsOfExperience
+            },
+                {
+                    where: { userId: loggedInUser }
+                });
+        }
+    } catch (ex) {
+        console.log(ex)
+    }
+
+}
