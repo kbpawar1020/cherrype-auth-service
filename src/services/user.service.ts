@@ -16,6 +16,7 @@ export const createUser = async (body: any) => {
         phoneNumber,
         email,
         password,
+        roleId,
         active,
         gender,
         profilePicture,
@@ -51,6 +52,7 @@ export const createUser = async (body: any) => {
             phoneNumber,
             email,
             password: hashedPassword,
+            roleId,
             typeOfUser,
             active,
             deleted: false
