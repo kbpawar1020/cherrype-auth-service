@@ -175,8 +175,10 @@ export const getAllUsers = async () =>
     });
 
 export const getUser = async (filter: WhereOptions) => {
-    let patientsDataResponse, staffDataResponse, userDataResponse;
-    userDataResponse = await User.findOne({
+    let patientsDataResponse;
+    let staffDataResponse;
+
+    const userDataResponse = await User.findOne({
         where: filter,
         deleted: false,
         include: [
