@@ -1,4 +1,5 @@
 import { WhereOptions } from 'sequelize/types';
+import { NextFunction } from 'express';
 import db from '../models';
 import { getPasswordHash } from '../shared/utils/auth-utils';
 import { STAFF, PATIENT } from '../shared/constants/common-constants';
@@ -55,7 +56,7 @@ export const createUser = async (body: any) => {
             roleId,
             typeOfUser,
             active,
-            deleted: false
+            deleted: false,
         });
         await UserDetail.create({
             userId: data.id,
@@ -69,7 +70,7 @@ export const createUser = async (body: any) => {
             dob,
             maritalStatus,
             emergencyContact,
-            deleted: false
+            deleted: false,
         });
 
         if (typeOfUser === PATIENT) {
@@ -78,7 +79,7 @@ export const createUser = async (body: any) => {
                 bloodGroup,
                 height,
                 weight,
-                deleted: false
+                deleted: false,
             });
         }
 
@@ -88,7 +89,7 @@ export const createUser = async (body: any) => {
                 specialization,
                 yearsOfExperience,
                 imaNo,
-                deleted: false
+                deleted: false,
             });
         }
 
@@ -168,14 +169,15 @@ export const createUser = async (body: any) => {
     return { message, patientData };
 };
 
-export const getAllUsers = async () => await User.findAll({
-    where: { deleted: false }
-});
+export const getAllUsers = async () =>
+    await User.findAll({
+        where: { deleted: false },
+    });
 
 export const getUser = async (filter: WhereOptions) =>
     await User.findOne({
         where: filter,
-        deleted: false
+        deleted: false,
     });
 
 export const getUserByEmailId = async (filter: WhereOptions) =>
@@ -185,9 +187,86 @@ export const findOrCreateUser = async (filter: WhereOptions) =>
     await User.findOrCreate({ where: filter, deleted: false });
 
 export const deleteUser = async (filter: any) => {
-    await User.update({ deleted: true }, {
-        where: {
-            id: filter.id
+    await User.update(
+        { deleted: true },
+        {
+            where: {
+                id: filter.id,
+            },
         }
-    });
-}
+    );
+};
+
+export const editUser = async (req: any, next: NextFunction) => {
+    const loggedInUser = req?.user;
+    const {
+        firstName,
+        middleName,
+        lastName,
+        email,
+        gender,
+        profilePicture,
+        addressLine1,
+        addressLine2,
+        city,
+        state,
+        country,
+        maritalStatus,
+        emergencyContact,
+        height,
+        weight,
+        specialization,
+        yearsOfExperience,
+    } = req.body;
+    try {
+        if (loggedInUser) {
+            await User.update(
+                {
+                    firstName,
+                    middleName,
+                    lastName,
+                    email,
+                },
+                {
+                    where: { id: loggedInUser },
+                }
+            );
+            await UserDetail.update(
+                {
+                    gender,
+                    profilePicture,
+                    addressLine1,
+                    addressLine2,
+                    city,
+                    state,
+                    country,
+                    maritalStatus,
+                    emergencyContact,
+                },
+                {
+                    where: { userId: loggedInUser },
+                }
+            );
+            await Patient.update(
+                {
+                    height,
+                    weight,
+                },
+                {
+                    where: { userId: loggedInUser },
+                }
+            );
+            await Staff.update(
+                {
+                    specialization,
+                    yearsOfExperience,
+                },
+                {
+                    where: { userId: loggedInUser },
+                }
+            );
+        }
+    } catch (ex) {
+        next(ex);
+    }
+};
