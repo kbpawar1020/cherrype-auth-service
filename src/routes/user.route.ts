@@ -4,7 +4,7 @@ import {
     handleGetAllUsers,
     handleGetUser,
     handleDeleteUser,
-    handleEditUser
+    handleEditUser,
 } from '../controllers/user.controller';
 import { EMPTY_ROUTE, ID_ROUTE } from '../shared/constants/url';
 

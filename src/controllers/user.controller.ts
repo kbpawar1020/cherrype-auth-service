@@ -1,5 +1,11 @@
 import { NextFunction, Request, Response } from 'express';
-import { createUser, deleteUser, getAllUsers, getUser, editUser } from '../services/user.service';
+import {
+    createUser,
+    deleteUser,
+    getAllUsers,
+    getUser,
+    editUser,
+} from '../services/user.service';
 
 export const handleCreateUser = async (
     req: Request,
@@ -48,17 +54,20 @@ export const handleDeleteUser = async (
     try {
         await deleteUser(req.params);
         res.status(200).json({ message: 'User deleted successfully' });
-    }
-    catch (ex) {
+    } catch (ex) {
         next(ex);
     }
-}
+};
 
-export const handleEditUser = async (req: Request, res: Response, next: NextFunction) => {
+export const handleEditUser = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
     try {
         await editUser(req);
         res.status(200).json({ message: 'User Edited successfully.' });
     } catch (ex) {
         next(ex);
     }
-}
+};

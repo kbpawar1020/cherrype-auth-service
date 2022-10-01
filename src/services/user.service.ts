@@ -53,7 +53,7 @@ export const createUser = async (body: any) => {
             password: hashedPassword,
             typeOfUser,
             active,
-            deleted: false
+            deleted: false,
         });
         await UserDetail.create({
             userId: data.id,
@@ -67,7 +67,7 @@ export const createUser = async (body: any) => {
             dob,
             maritalStatus,
             emergencyContact,
-            deleted: false
+            deleted: false,
         });
 
         if (typeOfUser === PATIENT) {
@@ -76,7 +76,7 @@ export const createUser = async (body: any) => {
                 bloodGroup,
                 height,
                 weight,
-                deleted: false
+                deleted: false,
             });
         }
 
@@ -86,7 +86,7 @@ export const createUser = async (body: any) => {
                 specialization,
                 yearsOfExperience,
                 imaNo,
-                deleted: false
+                deleted: false,
             });
         }
 
@@ -166,14 +166,15 @@ export const createUser = async (body: any) => {
     return { message, patientData };
 };
 
-export const getAllUsers = async () => await User.findAll({
-    where: { deleted: false }
-});
+export const getAllUsers = async () =>
+    await User.findAll({
+        where: { deleted: false },
+    });
 
 export const getUser = async (filter: WhereOptions) =>
     await User.findOne({
         where: filter,
-        deleted: false
+        deleted: false,
     });
 
 export const getUserByEmailId = async (filter: WhereOptions) =>
@@ -183,12 +184,15 @@ export const findOrCreateUser = async (filter: WhereOptions) =>
     await User.findOrCreate({ where: filter, deleted: false });
 
 export const deleteUser = async (filter: any) => {
-    await User.update({ deleted: true }, {
-        where: {
-            id: filter.id
+    await User.update(
+        { deleted: true },
+        {
+            where: {
+                id: filter.id,
+            },
         }
-    });
-}
+    );
+};
 
 export const editUser = async (req: any) => {
     const loggedInUser = req?.user;
@@ -213,46 +217,53 @@ export const editUser = async (req: any) => {
     } = req.body;
     try {
         if (loggedInUser) {
-            await User.update({
-                firstName,
-                middleName,
-                lastName,
-                email,
-            },
+            await User.update(
                 {
-                    where: { id: loggedInUser }
-                });
-            await UserDetail.update({
-                gender,
-                profilePicture,
-                addressLine1,
-                addressLine2,
-                city,
-                state,
-                country,
-                maritalStatus,
-                emergencyContact,
-            },
+                    firstName,
+                    middleName,
+                    lastName,
+                    email,
+                },
                 {
-                    where: { "userId": loggedInUser }
-                });
-            await Patient.update({
-                height,
-                weight,
-            },
+                    where: { id: loggedInUser },
+                }
+            );
+            await UserDetail.update(
                 {
-                    where: { userId: loggedInUser }
-                });
-            await Staff.update({
-                specialization,
-                yearsOfExperience
-            },
+                    gender,
+                    profilePicture,
+                    addressLine1,
+                    addressLine2,
+                    city,
+                    state,
+                    country,
+                    maritalStatus,
+                    emergencyContact,
+                },
                 {
-                    where: { userId: loggedInUser }
-                });
+                    where: { userId: loggedInUser },
+                }
+            );
+            await Patient.update(
+                {
+                    height,
+                    weight,
+                },
+                {
+                    where: { userId: loggedInUser },
+                }
+            );
+            await Staff.update(
+                {
+                    specialization,
+                    yearsOfExperience,
+                },
+                {
+                    where: { userId: loggedInUser },
+                }
+            );
         }
     } catch (ex) {
-        console.log(ex)
+        console.log(ex);
     }
-
-}
+};

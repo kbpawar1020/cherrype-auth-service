@@ -1,3 +1,3 @@
-import { NODE_ENV } from "../../config/env.config";
+import { NODE_ENV } from '../../config/env.config';
 
-export const isDevelopment = () => NODE_ENV === "development";
+export const isDevelopment = () => NODE_ENV === 'development';
