@@ -65,7 +65,7 @@ export const handleEditUser = async (
     next: NextFunction
 ) => {
     try {
-        await editUser(req);
+        await editUser(req, next);
         res.status(200).json({ message: 'User Edited successfully.' });
     } catch (ex) {
         next(ex);

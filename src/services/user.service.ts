@@ -2,6 +2,7 @@ import { WhereOptions } from 'sequelize/types';
 import db from '../models';
 import { getPasswordHash } from '../shared/utils/auth-utils';
 import { STAFF, PATIENT } from '../shared/constants/common-constants';
+import { NextFunction } from 'express';
 
 const User: any = db.user;
 const UserDetail: any = db.userDetail;
@@ -196,7 +197,7 @@ export const deleteUser = async (filter: any) => {
     );
 };
 
-export const editUser = async (req: any) => {
+export const editUser = async (req: any, next: NextFunction) => {
     const loggedInUser = req?.user;
     const {
         firstName,
@@ -266,6 +267,6 @@ export const editUser = async (req: any) => {
             );
         }
     } catch (ex) {
-        console.log(ex);
+        next(ex);
     }
 };
