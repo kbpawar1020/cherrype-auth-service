@@ -174,7 +174,7 @@ export const getAllUsers = async () =>
         where: { deleted: false },
     });
 
-    export const getUser = async (filter: WhereOptions) =>
+export const getUser = async (filter: WhereOptions) =>
     await User.findOne({
         where: filter,
         deleted: false,
