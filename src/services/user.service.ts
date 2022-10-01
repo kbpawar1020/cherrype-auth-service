@@ -1,8 +1,8 @@
 import { WhereOptions } from 'sequelize/types';
+import { NextFunction } from 'express';
 import db from '../models';
 import { getPasswordHash } from '../shared/utils/auth-utils';
 import { STAFF, PATIENT } from '../shared/constants/common-constants';
-import { NextFunction } from 'express';
 
 const User: any = db.user;
 const UserDetail: any = db.userDetail;
