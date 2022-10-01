@@ -17,7 +17,7 @@ export const getDoctorDetailsById = async (req: Request,
     res: Response,
     next: NextFunction) => {
     try {
-        const {id} = req.params
+        const { id } = req.params
         const data = await getDoctorsById(id);
         res.status(200).json({ data })
     } catch (ex) {

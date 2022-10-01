@@ -81,7 +81,7 @@ export const createUser = async (body: any) => {
                 deleted: false
             });
         }
-        
+
         if (typeOfUser === STAFF) {
             await Staff.create({
                 userId: data.id,
