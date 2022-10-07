@@ -8,6 +8,7 @@ import UserOTPModel from './user-otp.model';
 import UserModel from './user.model';
 import UserDetailModel from './user-details.model';
 import PatientModel from './patients.model';
+import DoctorModel from './doctor.model';
 
 const sequelize = new Sequelize(config.DB, config.USER, config.PASSWORD, {
     host: config.HOST,
@@ -31,6 +32,7 @@ const db = {
     rolePermission: RolePermissionModel(sequelize, Sequelize),
     userDetail: UserDetailModel(sequelize, Sequelize),
     patient: PatientModel(sequelize, Sequelize),
+    doctor: DoctorModel(sequelize, Sequelize),
 };
 
 db.role.belongsToMany(db.permission, { through: db.rolePermission });
@@ -43,5 +45,6 @@ db.user.hasOne(db.staff);
 db.staff.belongsTo(db.user, { foreignKey: 'userId' });
 db.user.hasOne(db.userDetail);
 db.userDetail.belongsTo(db.user, { foreignKey: 'userId' });
-
+db.user.hasOne(db.doctor);
+db.doctor.belongsTo(db.user, { foreignKey: 'userId' });
 export default db;

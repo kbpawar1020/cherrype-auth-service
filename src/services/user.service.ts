@@ -2,12 +2,14 @@ import { WhereOptions } from 'sequelize/types';
 import { NextFunction } from 'express';
 import db from '../models';
 import { getPasswordHash } from '../shared/utils/auth-utils';
-import { STAFF, PATIENT } from '../shared/constants/common-constants';
+import { STAFF, PATIENT, DOCTOR } from '../shared/constants/common-constants';
+import { getRoleByName } from './role.service';
 
 const User: any = db.user;
 const UserDetail: any = db.userDetail;
 const Patient: any = db.patient;
 const Staff: any = db.staff;
+const Doctor: any = db.doctor;
 
 export const createUser = async (body: any) => {
     const {
@@ -36,12 +38,13 @@ export const createUser = async (body: any) => {
         yearsOfExperience,
         typeOfUser,
         imaNo,
+        consultationFee,
+        followUpFee,
     } = body;
     let hashedPassword = '';
     if (password) {
         hashedPassword = await getPasswordHash(password);
     }
-
     let message;
     let patientData;
     const user = await User.findOne({ where: { phoneNumber } });
@@ -92,7 +95,15 @@ export const createUser = async (body: any) => {
                 deleted: false,
             });
         }
-
+        const role = await getRoleByName(DOCTOR);
+        if (roleId === role.id) {
+            await Doctor.create({
+                userId: data.id,
+                consultationFee,
+                followUpFee,
+                deleted: false,
+            });
+        }
         message = 'User added successfully';
     }
     if (user) {
@@ -165,6 +176,21 @@ export const createUser = async (body: any) => {
                 }
             );
         }
+        const role = await getRoleByName(DOCTOR);
+        if (roleId === role.id) {
+            await Doctor.update(
+                {
+                    userId: user.id,
+                    consultationFee,
+                    followUpFee,
+                },
+                {
+                    where: {
+                        userId: user.id,
+                    },
+                }
+            );
+        }
         message = 'User Updated Successfully';
     }
     return { message, patientData };
@@ -193,25 +219,25 @@ export const getUserDetails = async (filter: WhereOptions) => {
                 model: UserDetail,
             },
         ],
-    },
-    );
+    });
     if (userDataResponse?.dataValues?.typeOfUser === 'STAFF') {
         staffDataResponse = await Staff.findOne({
             where: { userId: userDataResponse?.dataValues?.id },
             deleted: false,
-        })
-    }
-    else {
+        });
+    } else {
         patientsDataResponse = await Patient.findOne({
             where: { userId: userDataResponse?.dataValues?.id },
             deleted: false,
-        })
+        });
     }
     const dataResponse = {
-        patientsDataResponse, staffDataResponse, userDataResponse
-    }
+        patientsDataResponse,
+        staffDataResponse,
+        userDataResponse,
+    };
     return dataResponse;
-}
+};
 
 export const getUserByEmailId = async (filter: WhereOptions) =>
     await User.scope('withPassword').findOne({ where: filter, deleted: false });
