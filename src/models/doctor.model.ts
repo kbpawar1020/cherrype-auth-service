@@ -10,12 +10,12 @@ const DoctorModel = (sequelize: Sequelize, _Sequelize: any) => {
             primaryKey: true,
         },
         userId: {
-            type: DataTypes.UUID
+            type: DataTypes.UUID,
         },
-        consultationFees: {
+        consultationFee: {
             type: DataTypes.STRING,
         },
-        followUpFees: {
+        followUpFee: {
             type: DataTypes.STRING,
         },
         ...auditColumns,

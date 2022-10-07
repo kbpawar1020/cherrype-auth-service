@@ -1,30 +1,35 @@
 import { Op, WhereOptions } from 'sequelize';
 import db from '../models';
-import { STAFF, DOCTOR, RECEPTIONIST } from '../shared/constants/common-constants';
+import {
+    STAFF,
+    DOCTOR,
+    RECEPTIONIST,
+} from '../shared/constants/common-constants';
 import { getRoleByName } from './role.service';
 
 const Staff: any = db.staff;
 const User: any = db.user;
 const UserDetail: any = db.userDetail;
+const Doctor: any = db.doctor;
 
 export const getDoctors = async (roleType: string) => {
     let whereClause: WhereOptions = {
         typeOfUser: STAFF,
-        deleted: false
+        deleted: false,
     };
     if (roleType === DOCTOR) {
         const role = await getRoleByName(DOCTOR);
         whereClause = {
             ...whereClause,
-            roleId: role.id
-        }
+            roleId: role.id,
+        };
     }
     if (roleType === RECEPTIONIST) {
         const role = await getRoleByName(RECEPTIONIST);
         whereClause = {
             ...whereClause,
-            roleId: role.id
-        }
+            roleId: role.id,
+        };
     }
     return await User.findAll({
         where: whereClause,
@@ -35,15 +40,18 @@ export const getDoctors = async (roleType: string) => {
             {
                 model: UserDetail,
             },
+            {
+                model: Doctor,
+            },
         ],
     });
-}
+};
 export const getDoctorsById = async (id: any) =>
     await User.findAll({
         where: {
             typeOfUser: STAFF,
             id,
-            roleId: 1
+            roleId: 1,
         },
         include: [
             {
@@ -51,6 +59,9 @@ export const getDoctorsById = async (id: any) =>
             },
             {
                 model: UserDetail,
+            },
+            {
+                model: Doctor,
             },
         ],
     });
@@ -62,7 +73,7 @@ export const getDoctorBasedOnFilter = async (searchKey: string) =>
                 {
                     typeOfUser: STAFF,
                     roleId: 1,
-                    deleted: false
+                    deleted: false,
                 },
                 {
                     [Op.or]: [
@@ -120,7 +131,9 @@ export const getDoctorBasedOnFilter = async (searchKey: string) =>
                 model: UserDetail,
                 attributes: ['city', 'state', 'country', 'profilePicture'],
             },
+            {
+                model: Doctor,
+                attributes: ['consultationFees', 'followUpFees'],
+            },
         ],
     });
-
-
