@@ -12,10 +12,10 @@ const DoctorModel = (sequelize: Sequelize, _Sequelize: any) => {
         userId: {
             type: DataTypes.UUID
         },
-        feesType: {
+        consultationFees: {
             type: DataTypes.STRING,
         },
-        fees: {
+        followUpFees: {
             type: DataTypes.STRING,
         },
         ...auditColumns,

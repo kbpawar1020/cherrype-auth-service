@@ -37,14 +37,13 @@ export const createUser = async (body: any) => {
         yearsOfExperience,
         typeOfUser,
         imaNo,
-        feesType,
-        fees
+        consultationFees,
+        followUpFees
     } = body;
     let hashedPassword = '';
     if (password) {
         hashedPassword = await getPasswordHash(password);
     }
-    console.log("body====>", body);
     let message;
     let patientData;
     const user = await User.findOne({ where: { phoneNumber } });
@@ -99,8 +98,8 @@ export const createUser = async (body: any) => {
         if (roleId === 1) {
             await Doctor.create({
                 userId: data.id,
-                feesType,
-                fees,
+                consultationFees,
+                followUpFees,
                 deleted: false
             });
         }
