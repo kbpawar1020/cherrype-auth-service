@@ -8,6 +8,7 @@ const User: any = db.user;
 const UserDetail: any = db.userDetail;
 const Patient: any = db.patient;
 const Staff: any = db.staff;
+const Doctor: any = db.doctor;
 
 export const createUser = async (body: any) => {
     const {
@@ -36,12 +37,14 @@ export const createUser = async (body: any) => {
         yearsOfExperience,
         typeOfUser,
         imaNo,
+        feesType,
+        fees
     } = body;
     let hashedPassword = '';
     if (password) {
         hashedPassword = await getPasswordHash(password);
     }
-
+    console.log("body====>", body);
     let message;
     let patientData;
     const user = await User.findOne({ where: { phoneNumber } });
@@ -93,6 +96,14 @@ export const createUser = async (body: any) => {
             });
         }
 
+        if (roleId === 1) {
+            await Doctor.create({
+                userId: data.id,
+                feesType,
+                fees,
+                deleted: false
+            });
+        }
         message = 'User added successfully';
     }
     if (user) {
