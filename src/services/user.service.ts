@@ -329,3 +329,39 @@ export const editUser = async (req: any, next: NextFunction) => {
         next(ex);
     }
 };
+
+export const getDetails = async (body: any) => {
+    const {
+        doctorId,
+        patientId
+    } = body;
+    const doctorDetails = await User.findOne({
+        where: {
+            id: doctorId,
+            deleted: false
+        },
+        include: [
+            {
+                model: Staff,
+                where: { userId: doctorId }
+            },
+            {
+                model: UserDetail,
+                where: { userId: doctorId }
+            },
+        ]
+    });
+    const patientDetails = await User.findOne({
+        where: {
+            id: patientId,
+            deleted: false
+        },
+        include: [
+            {
+                model: UserDetail,
+                where: { userId: patientId }
+            },
+        ]
+    });
+    return { doctorDetails, patientDetails };
+}
