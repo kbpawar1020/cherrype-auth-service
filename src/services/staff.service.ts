@@ -4,6 +4,7 @@ import {
     STAFF,
     DOCTOR,
     RECEPTIONIST,
+    PRACTICESTAFF,
 } from '../shared/constants/common-constants';
 import { getRoleByName } from './role.service';
 
@@ -12,7 +13,7 @@ const User: any = db.user;
 const UserDetail: any = db.userDetail;
 const Doctor: any = db.doctor;
 
-export const getDoctors = async (roleType: string) => {
+export const getStaff = async (roleType: string) => {
     let whereClause: WhereOptions = {
         typeOfUser: STAFF,
         deleted: false,
@@ -31,6 +32,14 @@ export const getDoctors = async (roleType: string) => {
             roleId: role.id,
         };
     }
+    if (roleType === PRACTICESTAFF) {
+        const role = await getRoleByName(PRACTICESTAFF);
+        whereClause = {
+            ...whereClause,
+            roleId: role.id,
+        };
+    }
+
     return await User.findAll({
         where: whereClause,
         include: [
