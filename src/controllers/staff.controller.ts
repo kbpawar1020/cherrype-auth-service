@@ -1,18 +1,18 @@
 import { NextFunction, Request, Response } from 'express';
 import {
-    getDoctors,
+    getStaff,
     getDoctorBasedOnFilter,
     getDoctorsById,
 } from '../services/staff.service';
 
-export const getDoctorDetails = async (
+export const getStaffDetails = async (
     req: Request,
     res: Response,
     next: NextFunction
 ) => {
     try {
         const roleType = String(req.query.roleType);
-        const data = await getDoctors(roleType);
+        const data = await getStaff(roleType);
         res.status(200).json({ data });
     } catch (ex) {
         next(ex);
