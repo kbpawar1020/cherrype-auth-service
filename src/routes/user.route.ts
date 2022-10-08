@@ -5,7 +5,7 @@ import {
     handleGetUser,
     handleDeleteUser,
     handleEditUser,
-    handleGetUserDetailsById,
+    handleGetUserDetails,
 } from '../controllers/user.controller';
 import { EMPTY_ROUTE, ID_ROUTE, NAME_ROUTE } from '../shared/constants/url';
 
@@ -16,6 +16,6 @@ userRouter.get(EMPTY_ROUTE, handleGetAllUsers);
 userRouter.get(ID_ROUTE, handleGetUser);
 userRouter.put(ID_ROUTE, handleDeleteUser);
 userRouter.put(EMPTY_ROUTE, handleEditUser);
-userRouter.post(NAME_ROUTE, handleGetUserDetailsById);
+userRouter.post(NAME_ROUTE, handleGetUserDetails);
 
 export default userRouter;

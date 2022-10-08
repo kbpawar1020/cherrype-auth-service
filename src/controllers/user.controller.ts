@@ -73,7 +73,7 @@ export const handleEditUser = async (
     }
 };
 
-export const handleGetUserDetailsById = async (req: Request, res: Response, next: NextFunction) => {
+export const handleGetUserDetails = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const data = await getDetails(req.body);
         res.status(200).json(data);
