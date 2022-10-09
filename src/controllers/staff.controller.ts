@@ -13,7 +13,7 @@ export const getStaffDetails = async (
 ) => {
     try {
         const pageSize = Number(req.query.pageSize) || 5;
-        const pageNumber = Number(req.query.pageNumber);
+        const pageNumber = Number(req.query.pageNumber) || 1;
         const roleType = String(req.query.roleType);
         const data = await getStaff(roleType, pageSize, pageNumber);
         res.status(200).json({ data });
@@ -43,7 +43,7 @@ export const getStaffByDoctorId = async (
 ) => {
     try {
         const pageSize = Number(req.query.pageSize) || 5;
-        const pageNumber = Number(req.query.pageNumber);
+        const pageNumber = Number(req.query.pageNumber) || 1;
         const roleType = String(req.query.roleType);
         const data = await getPracticeStaffById(roleType, pageSize, pageNumber);
         res.status(200).json({ data });
