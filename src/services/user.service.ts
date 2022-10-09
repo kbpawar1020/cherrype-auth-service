@@ -1,4 +1,4 @@
-import { WhereOptions } from 'sequelize/types';
+import { Op, WhereOptions } from 'sequelize';
 import { NextFunction } from 'express';
 import db from '../models';
 import { getPasswordHash } from '../shared/utils/auth-utils';
@@ -330,38 +330,17 @@ export const editUser = async (req: any, next: NextFunction) => {
     }
 };
 
-export const getDetails = async (body: any) => {
-    const {
-        doctorId,
-        patientId
-    } = body;
-    const doctorDetails = await User.findOne({
-        where: {
-            id: doctorId,
-            deleted: false
-        },
+export const getUserDetailsByUserIds = async (userIds: string[]) => {
+    const data = await User.findAll({
+        where: { id: { [Op.in]: userIds } },
         include: [
             {
                 model: Staff,
-                where: { userId: doctorId }
             },
             {
                 model: UserDetail,
-                where: { userId: doctorId }
             },
         ]
     });
-    const patientDetails = await User.findOne({
-        where: {
-            id: patientId,
-            deleted: false
-        },
-        include: [
-            {
-                model: UserDetail,
-                where: { userId: patientId }
-            },
-        ]
-    });
-    return { doctorDetails, patientDetails };
+    return data;
 }
