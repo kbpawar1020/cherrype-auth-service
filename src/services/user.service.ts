@@ -1,4 +1,4 @@
-import { WhereOptions } from 'sequelize/types';
+import { Op, WhereOptions } from 'sequelize';
 import { NextFunction } from 'express';
 import db from '../models';
 import { getPasswordHash } from '../shared/utils/auth-utils';
@@ -329,3 +329,18 @@ export const editUser = async (req: any, next: NextFunction) => {
         next(ex);
     }
 };
+
+export const getUserDetailsByUserIds = async (userIds: string[]) => {
+    const data = await User.findAll({
+        where: { id: { [Op.in]: userIds } },
+        include: [
+            {
+                model: Staff,
+            },
+            {
+                model: UserDetail,
+            },
+        ]
+    });
+    return data;
+}
