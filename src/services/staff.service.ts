@@ -39,7 +39,6 @@ export const getStaff = async (roleType: string) => {
             roleId: role.id,
         };
     }
-
     return await User.findAll({
         where: whereClause,
         include: [
@@ -55,6 +54,7 @@ export const getStaff = async (roleType: string) => {
         ],
     });
 };
+
 export const getDoctorsById = async (id: any) =>
     await User.findAll({
         where: {
@@ -74,6 +74,33 @@ export const getDoctorsById = async (id: any) =>
             },
         ],
     });
+
+export const getPracticeStaffById = async (roleType: string) => {
+    let whereClause: WhereOptions = {
+        typeOfUser: STAFF,
+        deleted: false,
+    };
+    if (roleType === PRACTICESTAFF) {
+        const role = await getRoleByName(PRACTICESTAFF);
+        whereClause = {
+            ...whereClause,
+            roleId: role.id,
+        };
+    }
+    return await User.findAll({
+        where: whereClause,
+        include: [
+            {
+                model: Staff,
+            },
+            {
+                model: UserDetail,
+            },
+        ],
+    });
+};
+
+
 
 export const getDoctorBasedOnFilter = async (searchKey: string) =>
     await User.findAll({

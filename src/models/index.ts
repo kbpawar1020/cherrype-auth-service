@@ -47,4 +47,6 @@ db.user.hasOne(db.userDetail);
 db.userDetail.belongsTo(db.user, { foreignKey: 'userId' });
 db.user.hasOne(db.doctor);
 db.doctor.belongsTo(db.user, { foreignKey: 'userId' });
+
+// db.userDetail.sync({ alter: true }).then((res: any) => console.log(res)).catch((error: any) => console.log(error));
 export default db;

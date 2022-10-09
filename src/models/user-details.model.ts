@@ -27,6 +27,9 @@ const UserDetailModel = (sequelize: Sequelize, _Sequelize: any) => {
         city: {
             type: DataTypes.STRING,
         },
+        pinCode:{
+            type:DataTypes.INTEGER,
+        },
         state: {
             type: DataTypes.STRING,
         },
