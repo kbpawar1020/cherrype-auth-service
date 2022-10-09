@@ -75,7 +75,8 @@ export const getDoctorsById = async (id: any) =>
         ],
     });
 
-export const getPracticeStaffById = async (roleType: string) => {
+export const getPracticeStaffById = async (roleType: string, pageSize: number, pageNumber: number) => {
+    const offset = (pageNumber - 1) * pageSize;
     let whereClause: WhereOptions = {
         typeOfUser: STAFF,
         deleted: false,
@@ -97,6 +98,8 @@ export const getPracticeStaffById = async (roleType: string) => {
                 model: UserDetail,
             },
         ],
+        offset,
+        limit: pageSize
     });
 };
 
