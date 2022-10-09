@@ -13,7 +13,8 @@ const User: any = db.user;
 const UserDetail: any = db.userDetail;
 const Doctor: any = db.doctor;
 
-export const getStaff = async (roleType: string) => {
+export const getStaff = async (roleType: string, pageSize: number, pageNumber: number) => {
+    const offset = (pageNumber - 1) * pageSize;
     let whereClause: WhereOptions = {
         typeOfUser: STAFF,
         deleted: false,
@@ -52,6 +53,8 @@ export const getStaff = async (roleType: string) => {
                 model: Doctor,
             },
         ],
+        offset,
+        limit: pageSize
     });
 };
 

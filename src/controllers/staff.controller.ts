@@ -12,8 +12,10 @@ export const getStaffDetails = async (
     next: NextFunction
 ) => {
     try {
+        const pageSize = Number(req.query.pageSize) || 5;
+        const pageNumber = Number(req.query.pageNumber);
         const roleType = String(req.query.roleType);
-        const data = await getStaff(roleType);
+        const data = await getStaff(roleType, pageSize, pageNumber);
         res.status(200).json({ data });
     } catch (ex) {
         next(ex);
