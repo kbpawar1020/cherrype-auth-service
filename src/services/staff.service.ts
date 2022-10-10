@@ -78,24 +78,16 @@ export const getDoctorsById = async (id: any) =>
         ],
     });
 
-export const getPracticeStaffById = async (roleType: string, pageSize: number, pageNumber: number) => {
+export const getPracticeStaffById = async (pageSize: number, pageNumber: number, id: any) => {
     const offset = (pageNumber - 1) * pageSize;
-    let whereClause: WhereOptions = {
-        typeOfUser: STAFF,
-        deleted: false,
-    };
-    if (roleType === PRACTICESTAFF) {
-        const role = await getRoleByName(PRACTICESTAFF);
-        whereClause = {
-            ...whereClause,
-            roleId: role.id,
-        };
-    }
-    return await User.findAll({
-        where: whereClause,
+    const data = await User.findAll({
         include: [
             {
                 model: Staff,
+                where:
+                {
+                    doctorId: id
+                }
             },
             {
                 model: UserDetail,
@@ -104,6 +96,7 @@ export const getPracticeStaffById = async (roleType: string, pageSize: number, p
         offset,
         limit: pageSize
     });
+    return data;
 };
 
 
@@ -175,7 +168,7 @@ export const getDoctorBasedOnFilter = async (searchKey: string) =>
             },
             {
                 model: Doctor,
-                attributes: ['consultationFees', 'followUpFees'],
+                attributes: ['consultationFee', 'followUpFee'],
             },
         ],
     });
