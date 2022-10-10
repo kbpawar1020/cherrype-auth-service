@@ -44,7 +44,7 @@ export const getStaffByDoctorId = async (
     try {
         const pageSize = Number(req.query.pageSize) || 5;
         const pageNumber = Number(req.query.pageNumber) || 1;
-        const doctorId = req.params.doctorId;
+        const {doctorId} = req.params;
         const data = await getPracticeStaffByDoctorId(pageSize, pageNumber, doctorId);
         res.status(200).json({ data });
     } catch (ex) {
