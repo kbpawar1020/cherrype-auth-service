@@ -4,14 +4,17 @@ import {
     STAFF,
     DOCTOR,
     RECEPTIONIST,
+    PRACTICESTAFF,
 } from '../shared/constants/common-constants';
 import { getRoleByName } from './role.service';
 
 const Staff: any = db.staff;
 const User: any = db.user;
 const UserDetail: any = db.userDetail;
+const Doctor: any = db.doctor;
 
-export const getDoctors = async (roleType: string) => {
+export const getStaff = async (roleType: string, pageSize: number, pageNumber: number) => {
+    const offset = (pageNumber - 1) * pageSize;
     let whereClause: WhereOptions = {
         typeOfUser: STAFF,
         deleted: false,
@@ -30,6 +33,13 @@ export const getDoctors = async (roleType: string) => {
             roleId: role.id,
         };
     }
+    if (roleType === PRACTICESTAFF) {
+        const role = await getRoleByName(PRACTICESTAFF);
+        whereClause = {
+            ...whereClause,
+            roleId: role.id,
+        };
+    }
     return await User.findAll({
         where: whereClause,
         include: [
@@ -39,9 +49,15 @@ export const getDoctors = async (roleType: string) => {
             {
                 model: UserDetail,
             },
+            {
+                model: Doctor,
+            },
         ],
+        offset,
+        limit: pageSize
     });
 };
+
 export const getDoctorsById = async (id: any) =>
     await User.findAll({
         where: {
@@ -56,8 +72,41 @@ export const getDoctorsById = async (id: any) =>
             {
                 model: UserDetail,
             },
+            {
+                model: Doctor,
+            },
         ],
     });
+
+export const getPracticeStaffById = async (roleType: string, pageSize: number, pageNumber: number) => {
+    const offset = (pageNumber - 1) * pageSize;
+    let whereClause: WhereOptions = {
+        typeOfUser: STAFF,
+        deleted: false,
+    };
+    if (roleType === PRACTICESTAFF) {
+        const role = await getRoleByName(PRACTICESTAFF);
+        whereClause = {
+            ...whereClause,
+            roleId: role.id,
+        };
+    }
+    return await User.findAll({
+        where: whereClause,
+        include: [
+            {
+                model: Staff,
+            },
+            {
+                model: UserDetail,
+            },
+        ],
+        offset,
+        limit: pageSize
+    });
+};
+
+
 
 export const getDoctorBasedOnFilter = async (searchKey: string) =>
     await User.findAll({
@@ -123,6 +172,10 @@ export const getDoctorBasedOnFilter = async (searchKey: string) =>
             {
                 model: UserDetail,
                 attributes: ['city', 'state', 'country', 'profilePicture'],
+            },
+            {
+                model: Doctor,
+                attributes: ['consultationFees', 'followUpFees'],
             },
         ],
     });

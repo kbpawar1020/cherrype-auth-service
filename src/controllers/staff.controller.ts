@@ -1,18 +1,21 @@
 import { NextFunction, Request, Response } from 'express';
 import {
-    getDoctors,
+    getStaff,
     getDoctorBasedOnFilter,
     getDoctorsById,
+    getPracticeStaffById,
 } from '../services/staff.service';
 
-export const getDoctorDetails = async (
+export const getStaffDetails = async (
     req: Request,
     res: Response,
     next: NextFunction
 ) => {
     try {
+        const pageSize = Number(req.query.pageSize) || 5;
+        const pageNumber = Number(req.query.pageNumber) || 1;
         const roleType = String(req.query.roleType);
-        const data = await getDoctors(roleType);
+        const data = await getStaff(roleType, pageSize, pageNumber);
         res.status(200).json({ data });
     } catch (ex) {
         next(ex);
@@ -27,6 +30,22 @@ export const getDoctorDetailsById = async (
     try {
         const { id } = req.params;
         const data = await getDoctorsById(id);
+        res.status(200).json({ data });
+    } catch (ex) {
+        next(ex);
+    }
+};
+
+export const getStaffByDoctorId = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const pageSize = Number(req.query.pageSize) || 5;
+        const pageNumber = Number(req.query.pageNumber) || 1;
+        const roleType = String(req.query.roleType);
+        const data = await getPracticeStaffById(roleType, pageSize, pageNumber);
         res.status(200).json({ data });
     } catch (ex) {
         next(ex);

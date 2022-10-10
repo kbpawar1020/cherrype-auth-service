@@ -5,13 +5,13 @@ export const auditColumns = {
         type: DataTypes.DATE,
     },
     createdBy: {
-        type: DataTypes.STRING,
+        type: DataTypes.UUID,
     },
     updatedOn: {
         type: DataTypes.DATE,
     },
     updatedBy: {
-        type: DataTypes.STRING,
+        type: DataTypes.UUID,
     },
     deleted: {
         type: DataTypes.BOOLEAN,
