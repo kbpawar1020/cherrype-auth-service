@@ -3,12 +3,12 @@ import { NextFunction } from 'express';
 import db from '../models';
 import { getPasswordHash } from '../shared/utils/auth-utils';
 import { STAFF, PATIENT } from '../shared/constants/common-constants';
-
+import { sendMail } from '../shared/utils/email';
+import { getAccountSetupEmailContent } from '../shared/email-templates/account-setup';
 const User: any = db.user;
 const UserDetail: any = db.userDetail;
 const Patient: any = db.patient;
 const Staff: any = db.staff;
-
 export const createUser = async (body: any) => {
     const {
         firstName,
@@ -40,6 +40,7 @@ export const createUser = async (body: any) => {
     let hashedPassword = '';
     if (password) {
         hashedPassword = await getPasswordHash(password);
+
     }
 
     let message;
@@ -92,7 +93,7 @@ export const createUser = async (body: any) => {
                 deleted: false,
             });
         }
-
+        const isMailedSent = sendMail(email, `${process.env.EMAIL_SUBJECT}`, getAccountSetupEmailContent("link", `${firstName} ${lastName}`), "")
         message = 'User added successfully';
     }
     if (user) {

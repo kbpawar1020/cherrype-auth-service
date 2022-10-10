@@ -19,4 +19,5 @@ export const ROUTES = {
     OTP_VERIFY: '/otp/verify',
     TOKEN_REFRESH: '/token/refresh',
     CURRENT_USER: '/currentuser',
+    FORGOT_PASSWORD: '/forgotpassword'
 };
