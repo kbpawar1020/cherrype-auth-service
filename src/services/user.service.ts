@@ -41,7 +41,6 @@ export const createUser = async (body: any) => {
         imaNo,
         consultationFee,
         followUpFee,
-        doctorId
     } = body;
     let hashedPassword = '';
     if (password) {
