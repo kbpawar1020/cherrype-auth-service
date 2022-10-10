@@ -200,7 +200,7 @@ export const getUserDetails = async (filter: WhereOptions) => {
             },
         ],
     });
-    if (userDataResponse?.dataValues?.typeOfUser === 'STAFF') {
+    if (userDataResponse?.dataValues?.typeOfUser === STAFF) {
         staffDataResponse = await Staff.findOne({
             where: { userId: userDataResponse?.dataValues?.id },
             deleted: false,
