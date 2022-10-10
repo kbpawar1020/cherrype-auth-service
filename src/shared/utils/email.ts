@@ -9,7 +9,7 @@ export const sendMail = async (
     const transporter = nodemailer.createTransport({
         host: process.env.EMAIL_HOST,
         port: 587,
-        secure: false, // upgrade later with STARTTLS
+        secure: false,
         auth: {
             pass: process.env.EMAIL_PASSWORD,
             user: process.env.EMAIL_USER_NAME,

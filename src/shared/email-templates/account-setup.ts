@@ -465,7 +465,7 @@ export const getAccountSetupEmailContent = (
                 <table class="email-content" width="100%" cellpadding="0" cellspacing="0" role="presentation">
                     <tr>
                         <td class="email-masthead">
-                            <a href="https://www.kuulie.com" class="f-fallback email-masthead_name">
+                            <a href="/" class="f-fallback email-masthead_name">
 
                             </a>
                         </td>
@@ -481,7 +481,7 @@ export const getAccountSetupEmailContent = (
                                         <div class="f-fallback">
                                             <h1>Hi ${userName},</h1>
                                             <p>
-                                                invited you to use HealthOk to collaborate with them. Use the
+                                                invited you to use HealthOK to collaborate with them. Use the
                                                 button below to set up your account and get started:</p>
                                             <!-- Action -->
                                             <table class="body-action" align="center" width="100%" cellpadding="0"
@@ -502,7 +502,7 @@ export const getAccountSetupEmailContent = (
                                                     </td>
                                                 </tr>
                                             </table>
-                                            <p>Feel free to <a href="support@kuulie.com">contact our team</a> anytime.
+                                            <p>Feel free to <a href="/">contact our team</a> anytime.
                                             </p>
                                             <p>Welcome aboard,
                                                 <br>
