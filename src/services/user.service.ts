@@ -41,6 +41,7 @@ export const createUser = async (body: any) => {
         imaNo,
         consultationFee,
         followUpFee,
+        doctorId
     } = body;
     let hashedPassword = '';
     if (password) {
@@ -94,7 +95,7 @@ export const createUser = async (body: any) => {
                 specialization,
                 yearsOfExperience,
                 imaNo,
-                doctorId: data.id,
+                doctorId,
                 deleted: false,
             });
         }
@@ -171,6 +172,7 @@ export const createUser = async (body: any) => {
                     specialization,
                     yearsOfExperience,
                     imaNo,
+                    doctorId
                 },
                 {
                     where: {

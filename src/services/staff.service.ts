@@ -78,7 +78,7 @@ export const getDoctorsById = async (id: any) =>
         ],
     });
 
-export const getPracticeStaffById = async (pageSize: number, pageNumber: number, id: any) => {
+export const getPracticeStaffByDoctorId = async (pageSize: number, pageNumber: number, doctorId: any) => {
     const offset = (pageNumber - 1) * pageSize;
     const data = await User.findAll({
         include: [
@@ -86,7 +86,7 @@ export const getPracticeStaffById = async (pageSize: number, pageNumber: number,
                 model: Staff,
                 where:
                 {
-                    doctorId: id
+                    doctorId
                 }
             },
             {
