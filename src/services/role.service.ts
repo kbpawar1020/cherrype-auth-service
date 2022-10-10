@@ -5,12 +5,12 @@ const Role: any = db.role;
 export const getRoleByName = async (roleName: string) =>
     await Role.findOne({
         where: {
-            name: roleName
+            name: roleName,
         },
-        deleted: false
+        deleted: false,
     });
 
 export const getAllRoles = async () => {
     const dataResponse = await Role.findAll({ where: { deleted: false } });
     return dataResponse;
-}
+};

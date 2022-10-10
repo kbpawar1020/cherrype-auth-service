@@ -9,7 +9,7 @@ export const BASE_ROUTES = {
     USERS: `${BASE_URL}users`,
     DOCTOR: `${BASE_URL}doctors`,
     STAFF: `${BASE_URL}staff`,
-    ROLE: `${BASE_URL}roles`
+    ROLE: `${BASE_URL}roles`,
 };
 
 export const ROUTES = {
@@ -19,5 +19,5 @@ export const ROUTES = {
     OTP_VERIFY: '/otp/verify',
     TOKEN_REFRESH: '/token/refresh',
     CURRENT_USER: '/currentuser',
-    FORGOT_PASSWORD: '/forgotpassword'
+    FORGOT_PASSWORD: '/forgotpassword',
 };

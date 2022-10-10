@@ -1,7 +1,11 @@
-var nodemailer = require('nodemailer');
+const nodemailer = require('nodemailer');
 
-export const sendMail = async (email: string, subject: string, html: string, text: string) => {
-
+export const sendMail = async (
+    email: string,
+    subject: string,
+    html: string,
+    text: string
+) => {
     const transporter = nodemailer.createTransport({
         host: process.env.EMAIL_HOST,
         port: 587,
@@ -12,14 +16,13 @@ export const sendMail = async (email: string, subject: string, html: string, tex
         },
     });
 
-    const info = await transporter.sendMail({
+    await transporter.sendMail({
         from: process.env.EMAIL_USER_NAME,
         to: email,
-        subject: subject,
+        subject,
         text,
-        html
+        html,
     });
 
-
     return true;
-}
+};

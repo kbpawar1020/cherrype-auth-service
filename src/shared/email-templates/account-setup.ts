@@ -1,4 +1,7 @@
-export const getAccountSetupEmailContent = (newUserAccountLink: string, userName: string) => `
+export const getAccountSetupEmailContent = (
+    newUserAccountLink: string,
+    userName: string
+) => `
 <!DOCTYPE html>
 <html>
     
@@ -524,4 +527,4 @@ export const getAccountSetupEmailContent = (newUserAccountLink: string, userName
 </body>
 
 </html>
-`
+`;

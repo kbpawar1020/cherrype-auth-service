@@ -5,6 +5,7 @@ import { getPasswordHash } from '../shared/utils/auth-utils';
 import { STAFF, PATIENT } from '../shared/constants/common-constants';
 import { sendMail } from '../shared/utils/email';
 import { getAccountSetupEmailContent } from '../shared/email-templates/account-setup';
+
 const User: any = db.user;
 const UserDetail: any = db.userDetail;
 const Patient: any = db.patient;
@@ -40,7 +41,6 @@ export const createUser = async (body: any) => {
     let hashedPassword = '';
     if (password) {
         hashedPassword = await getPasswordHash(password);
-
     }
 
     let message;
@@ -93,7 +93,12 @@ export const createUser = async (body: any) => {
                 deleted: false,
             });
         }
-        const isMailedSent = sendMail(email, `${process.env.EMAIL_SUBJECT}`, getAccountSetupEmailContent("link", `${firstName} ${lastName}`), "")
+        sendMail(
+            email,
+            `${process.env.EMAIL_SUBJECT}`,
+            getAccountSetupEmailContent('link', `${firstName} ${lastName}`),
+            ''
+        );
         message = 'User added successfully';
     }
     if (user) {
@@ -194,25 +199,25 @@ export const getUserDetails = async (filter: WhereOptions) => {
                 model: UserDetail,
             },
         ],
-    },
-    );
+    });
     if (userDataResponse?.dataValues?.typeOfUser === 'STAFF') {
         staffDataResponse = await Staff.findOne({
             where: { userId: userDataResponse?.dataValues?.id },
             deleted: false,
-        })
-    }
-    else {
+        });
+    } else {
         patientsDataResponse = await Patient.findOne({
             where: { userId: userDataResponse?.dataValues?.id },
             deleted: false,
-        })
+        });
     }
     const dataResponse = {
-        patientsDataResponse, staffDataResponse, userDataResponse
-    }
+        patientsDataResponse,
+        staffDataResponse,
+        userDataResponse,
+    };
     return dataResponse;
-}
+};
 
 export const getUserByEmailId = async (filter: WhereOptions) =>
     await User.scope('withPassword').findOne({ where: filter, deleted: false });
