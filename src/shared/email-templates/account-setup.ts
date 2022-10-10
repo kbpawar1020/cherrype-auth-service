@@ -13,7 +13,6 @@ export const getAccountSetupEmailContent = (
     <title></title>
     <style type="text/css" rel="stylesheet" media="all">
         @import url("https://fonts.googleapis.com/css?family=Nunito+Sans:400,700&display=swap");
-
         body {
             width: 100% !important;
             height: 100%;
@@ -383,12 +382,6 @@ export const getAccountSetupEmailContent = (
         <tr>
             <td align="center">
                 <table class="email-content" width="100%" cellpadding="0" cellspacing="0" role="presentation">
-                    <tr>
-                        <td class="email-masthead">
-                            <a href="/" class="f-fallback email-masthead_name">
-                            </a>
-                        </td>
-                    </tr>
                     <!-- Email Body -->
                     <tr>
                         <td class="email-body" width="570" cellpadding="0" cellspacing="0">
