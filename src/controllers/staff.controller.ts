@@ -3,7 +3,7 @@ import {
     getStaff,
     getDoctorBasedOnFilter,
     getDoctorsById,
-    getPracticeStaffById,
+    getPracticeStaffByDoctorId,
 } from '../services/staff.service';
 
 export const getStaffDetails = async (
@@ -44,8 +44,8 @@ export const getStaffByDoctorId = async (
     try {
         const pageSize = Number(req.query.pageSize) || 5;
         const pageNumber = Number(req.query.pageNumber) || 1;
-        const roleType = String(req.query.roleType);
-        const data = await getPracticeStaffById(roleType, pageSize, pageNumber);
+        const { doctorId } = req.params;
+        const data = await getPracticeStaffByDoctorId(pageSize, pageNumber, doctorId);
         res.status(200).json({ data });
     } catch (ex) {
         next(ex);
