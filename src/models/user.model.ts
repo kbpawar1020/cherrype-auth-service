@@ -1,6 +1,6 @@
 import { DataTypes, Sequelize } from 'sequelize';
 import { auditColumns } from '../shared/utils/sequelize-model-helper';
-import { STAFF, PATIENT } from '../shared/constants/common-constants';
+import { STAFF, PATIENT, ADMIN } from '../shared/constants/common-constants';
 
 /* eslint @typescript-eslint/no-unused-vars: "off" */
 const UserModel = (sequelize: Sequelize, _Sequelize: any) => {
@@ -13,7 +13,7 @@ const UserModel = (sequelize: Sequelize, _Sequelize: any) => {
                 primaryKey: true,
             },
             typeOfUser: {
-                type: DataTypes.ENUM(STAFF, PATIENT),
+                type: DataTypes.ENUM(STAFF, PATIENT, ADMIN),
             },
             firstName: {
                 type: DataTypes.STRING,
