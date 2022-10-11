@@ -92,6 +92,9 @@ export const getPracticeStaffByDoctorId = async (pageSize: number, pageNumber: n
             {
                 model: UserDetail,
             },
+            {
+                model: Doctor,
+            },
         ],
         offset,
         limit: pageSize
