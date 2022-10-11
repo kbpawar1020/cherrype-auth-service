@@ -6,6 +6,7 @@ import {
     editUser,
     getUserDetails,
     getUserDetailsByUserIds,
+    getAdminList,
 } from '../services/user.service';
 
 export const handleCreateUser = async (
@@ -77,6 +78,17 @@ export const handleGetUserDetails = async (req: Request, res: Response, next: Ne
     try {
         const data = await getUserDetailsByUserIds(req.body);
         res.status(200).json({ data });
+    } catch (ex) {
+        next(ex);
+    }
+}
+
+export const handleGetAdminList = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const pageSize = Number(req.query.pageSize) || 10;
+        const pageNumber = Number(req.query.pageNumber) || 1;
+        const adminList = await getAdminList(pageSize, pageNumber);
+        res.status(200).json({ adminList });
     } catch (ex) {
         next(ex);
     }
