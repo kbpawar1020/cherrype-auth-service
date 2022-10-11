@@ -3,4 +3,4 @@ export const PATIENT = 'PATIENT';
 export const DEFAULT_OTP = '123456';
 export const DOCTOR = 'DOCTOR';
 export const RECEPTIONIST = 'RECEPTIONIST';
-export const PRACTICESTAFF = 'PRACTICESTAFF'
+export const PRACTICESTAFF = 'PRACTICESTAFF';

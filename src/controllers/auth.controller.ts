@@ -1,5 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import passport from 'passport';
+import JWT from 'jsonwebtoken';
 import HTTPResponse from '../interfaces/http-response.success';
 import { sendAuthInitOTPSMS } from '../services/sms.service';
 import {
@@ -22,6 +23,9 @@ import {
     generateRefreshToken,
     verifyRefreshToken,
 } from '../shared/utils/auth-utils';
+import { resetPassword } from '../services/auth.service';
+import { forgotPasswordEmailContent } from '../shared/email-templates/forgot-password';
+import { sendMail } from '../shared/utils/email';
 
 const {
     BadRequestError,
@@ -197,4 +201,60 @@ export const handleGetCurrentUser = async (
             res.status(200).json(currentUser);
         }
     )(req, res, next);
+};
+
+export const handleResetPassword = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const {token} = req.query;
+        const {password} = req.body;
+        const tokenData = await JWT.verify(
+            `${token}`,
+            `${process.env.JWT_SECRET_FOR_PASSWORD_RESET_TOKEN}`
+        );
+        await resetPassword({ tokenData, password });
+        res.status(200).json({ message: 'password reset successfully' });
+    } catch (ex) {
+        next(ex);
+    }
+};
+
+export const handleForgotPassword = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const {email} = req.params;
+        const user = await getUser({ email });
+        const token = JWT.sign(
+            { userId: user.id },
+            `${process.env.JWT_SECRET_FOR_PASSWORD_RESET_TOKEN}`,
+            {
+                algorithm: 'HS256',
+                expiresIn: process.env.JWT_PASSWORD_RESET_TOKEN_EXPIRY_SECONDS,
+            }
+        );
+        const linkExpiryTime =
+            process.env.JWT_PASSWORD_RESET_TOKEN_EXPIRY_SECONDS;
+        sendMail(
+            email,
+            `${process.env.EMAIL_SUBJECT}`,
+            forgotPasswordEmailContent(
+                `${process.env.RESET_PASSWORD_BASE_URL}?token=${token}`,
+                `${linkExpiryTime}`,
+                `${user.firstName} ${user.lastName}`
+            ),
+            ''
+        );
+        res.status(200).json({
+            message:
+                'Check your email inbox and open the link we sent to continue.',
+        });
+    } catch (ex) {
+        next(ex);
+    }
 };

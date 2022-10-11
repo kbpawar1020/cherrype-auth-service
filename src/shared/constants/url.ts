@@ -2,7 +2,7 @@ export const EMPTY_ROUTE = '/';
 export const ID_ROUTE = '/:id';
 export const BASE_URL = '/v1/';
 export const SEARCH_ROUTE = '/search';
-export const STAFF_ROUTE = '/doctor/:doctorId'
+export const STAFF_ROUTE = '/doctor/:doctorId';
 export const NAME_ROUTE = '/get-userlist-by-userids';
 
 export const BASE_ROUTES = {
@@ -21,5 +21,6 @@ export const ROUTES = {
     OTP_VERIFY: '/otp/verify',
     TOKEN_REFRESH: '/token/refresh',
     CURRENT_USER: '/currentuser',
-    FORGOT_PASSWORD: '/forgot-password',
+    RESET_PASSWORD: '/reset-password',
+    FORGOT_PASSWORD: '/forgot-password/:email',
 };

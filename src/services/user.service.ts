@@ -1,9 +1,12 @@
 import { Op, WhereOptions } from 'sequelize';
 import { NextFunction } from 'express';
+import JWT from 'jsonwebtoken';
 import db from '../models';
 import { getPasswordHash } from '../shared/utils/auth-utils';
 import { STAFF, PATIENT, DOCTOR } from '../shared/constants/common-constants';
 import { getRoleByName } from './role.service';
+import { sendMail } from '../shared/utils/email';
+import { getAccountSetupEmailContent } from '../shared/email-templates/account-setup';
 
 const User: any = db.user;
 const UserDetail: any = db.userDetail;
@@ -41,7 +44,7 @@ export const createUser = async (body: any) => {
         imaNo,
         consultationFee,
         followUpFee,
-        doctorId
+        doctorId,
     } = body;
     let hashedPassword = '';
     if (password) {
@@ -49,6 +52,7 @@ export const createUser = async (body: any) => {
     }
     let message;
     let patientData;
+    let token = '';
     const user = await User.findOne({ where: { phoneNumber } });
     if (!user) {
         const data = await User.create({
@@ -108,6 +112,23 @@ export const createUser = async (body: any) => {
                 deleted: false,
             });
         }
+        token = JWT.sign(
+            { userId: data.id },
+            `${process.env.JWT_SECRET_FOR_PASSWORD_RESET_TOKEN}`,
+            {
+                algorithm: 'HS256',
+                expiresIn: process.env.JWT_PASSWORD_RESET_TOKEN_EXPIRY_SECONDS,
+            }
+        );
+        sendMail(
+            email,
+            `${process.env.EMAIL_SUBJECT}`,
+            getAccountSetupEmailContent(
+                `${process.env.RESET_PASSWORD_BASE_URL}?token=${token}`,
+                `${firstName} ${lastName}`
+            ),
+            ''
+        );
         message = 'User added successfully';
     }
     if (user) {
@@ -172,7 +193,7 @@ export const createUser = async (body: any) => {
                     specialization,
                     yearsOfExperience,
                     imaNo,
-                    doctorId
+                    doctorId,
                 },
                 {
                     where: {
@@ -198,7 +219,7 @@ export const createUser = async (body: any) => {
         }
         message = 'User Updated Successfully';
     }
-    return { message, patientData };
+    return { message, patientData, token };
 };
 
 export const getAllUsers = async () =>
@@ -345,7 +366,7 @@ export const getUserDetailsByUserIds = async (userIds: string[]) => {
             {
                 model: UserDetail,
             },
-        ]
+        ],
     });
     return data;
-}
+};

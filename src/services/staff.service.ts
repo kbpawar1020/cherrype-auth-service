@@ -13,7 +13,11 @@ const User: any = db.user;
 const UserDetail: any = db.userDetail;
 const Doctor: any = db.doctor;
 
-export const getStaff = async (roleType: string, pageSize: number, pageNumber: number) => {
+export const getStaff = async (
+    roleType: string,
+    pageSize: number,
+    pageNumber: number
+) => {
     const offset = (pageNumber - 1) * pageSize;
     let whereClause: WhereOptions = {
         typeOfUser: STAFF,
@@ -54,7 +58,7 @@ export const getStaff = async (roleType: string, pageSize: number, pageNumber: n
             },
         ],
         offset,
-        limit: pageSize
+        limit: pageSize,
     });
 };
 
@@ -78,28 +82,29 @@ export const getDoctorsById = async (id: any) =>
         ],
     });
 
-export const getPracticeStaffByDoctorId = async (pageSize: number, pageNumber: number, doctorId: any) => {
+export const getPracticeStaffByDoctorId = async (
+    pageSize: number,
+    pageNumber: number,
+    doctorId: any
+) => {
     const offset = (pageNumber - 1) * pageSize;
     const data = await User.findAll({
         include: [
             {
                 model: Staff,
-                where:
-                {
-                    doctorId
-                }
+                where: {
+                    doctorId,
+                },
             },
             {
                 model: UserDetail,
             },
         ],
         offset,
-        limit: pageSize
+        limit: pageSize,
     });
     return data;
 };
-
-
 
 export const getDoctorBasedOnFilter = async (searchKey: string) =>
     await User.findAll({
