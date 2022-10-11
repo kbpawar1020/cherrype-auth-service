@@ -87,8 +87,8 @@ export const handleGetAdminList = async (req: Request, res: Response, next: Next
     try {
         const pageSize = Number(req.query.pageSize) || 10;
         const pageNumber = Number(req.query.pageNumber) || 1;
-        const adminList = await getAdminList(pageSize, pageNumber);
-        res.status(200).json({ adminList });
+        const data = await getAdminList(pageSize, pageNumber);
+        res.status(200).json({ data });
     } catch (ex) {
         next(ex);
     }
