@@ -18,6 +18,15 @@ const DoctorModel = (sequelize: Sequelize, _Sequelize: any) => {
         followUpFee: {
             type: DataTypes.FLOAT,
         },
+        pgKeyId: {
+            type: DataTypes.STRING
+        },
+        pgKeySecrete: {
+            type: DataTypes.STRING
+        },
+        pgAccountId: {
+            type: DataTypes.STRING
+        },
         ...auditColumns,
     });
     return Doctor;
