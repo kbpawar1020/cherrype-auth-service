@@ -49,10 +49,5 @@ db.user.hasOne(db.userDetail);
 db.userDetail.belongsTo(db.user, { foreignKey: 'userId' });
 db.user.hasOne(db.doctor);
 db.doctor.belongsTo(db.user, { foreignKey: 'userId' });
-// db.user.hasOne(db.review);
-// db.review.belongsTo(db.user, { foreignKey: 'createdBy' });
-
-// db.user.hasMany(db.review)
-// db.review.belongsTo(db.user, {foreignKey: 'createdBy'})
 
 export default db;
