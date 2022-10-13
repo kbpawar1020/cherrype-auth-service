@@ -23,7 +23,6 @@ export const getDoctorReview = async (doctorId: any) => {
 };
 
 export const getPatientReviewByDoctorId = async (doctorId: any) => {
-
     try {
         const doctorRatingData = await Review.findAll({
             where: {
@@ -39,8 +38,6 @@ export const getPatientReviewByDoctorId = async (doctorId: any) => {
                 requestData.push(doctorRatingData[i]?.createdBy);
             }
         }
-
-
         const userListResponse = await getUserDetailsByUserIds(
             requestData
         );
@@ -60,7 +57,6 @@ export const getPatientReviewByDoctorId = async (doctorId: any) => {
             data.push(appointment);
         }
         return { doctorRatingData: data };
-
     } catch (error) {
         return { doctorRatingData: error };
     }
