@@ -8,7 +8,12 @@ import {
     handleGetUserDetails,
     handleGetAdminList,
 } from '../controllers/user.controller';
-import { ADMIN_ROUTE, EMPTY_ROUTE, ID_ROUTE, NAME_ROUTE } from '../shared/constants/url';
+import {
+    ADMIN_ROUTE,
+    EMPTY_ROUTE,
+    ID_ROUTE,
+    NAME_ROUTE,
+} from '../shared/constants/url';
 
 const userRouter = express.Router();
 

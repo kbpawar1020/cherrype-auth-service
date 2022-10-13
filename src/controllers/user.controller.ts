@@ -74,16 +74,24 @@ export const handleEditUser = async (
     }
 };
 
-export const handleGetUserDetails = async (req: Request, res: Response, next: NextFunction) => {
+export const handleGetUserDetails = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
     try {
         const data = await getUserDetailsByUserIds(req.body);
         res.status(200).json({ data });
     } catch (ex) {
         next(ex);
     }
-}
+};
 
-export const handleGetAdminList = async (req: Request, res: Response, next: NextFunction) => {
+export const handleGetAdminList = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
     try {
         const pageSize = Number(req.query.pageSize) || 10;
         const pageNumber = Number(req.query.pageNumber) || 1;
@@ -92,4 +100,4 @@ export const handleGetAdminList = async (req: Request, res: Response, next: Next
     } catch (ex) {
         next(ex);
     }
-}
+};

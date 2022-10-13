@@ -5,7 +5,12 @@ import {
     getDoctorFilterDetails,
     getStaffByDoctorId,
 } from '../controllers/staff.controller';
-import { EMPTY_ROUTE, ID_ROUTE, SEARCH_ROUTE, STAFF_ROUTE } from '../shared/constants/url';
+import {
+    EMPTY_ROUTE,
+    ID_ROUTE,
+    SEARCH_ROUTE,
+    STAFF_ROUTE,
+} from '../shared/constants/url';
 
 const staffRouter = express.Router();
 
