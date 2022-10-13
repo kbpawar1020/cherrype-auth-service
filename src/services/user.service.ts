@@ -2,7 +2,12 @@ import { Op, WhereOptions } from 'sequelize';
 import { NextFunction } from 'express';
 import db from '../models';
 import { getPasswordHash } from '../shared/utils/auth-utils';
-import { STAFF, PATIENT, DOCTOR, ADMIN } from '../shared/constants/common-constants';
+import {
+    STAFF,
+    PATIENT,
+    DOCTOR,
+    ADMIN,
+} from '../shared/constants/common-constants';
 import { getRoleByName } from './role.service';
 
 const User: any = db.user;
@@ -41,7 +46,7 @@ export const createUser = async (body: any) => {
         imaNo,
         consultationFee,
         followUpFee,
-        doctorId
+        doctorId,
     } = body;
     let hashedPassword = '';
     if (password) {
@@ -172,7 +177,7 @@ export const createUser = async (body: any) => {
                     specialization,
                     yearsOfExperience,
                     imaNo,
-                    doctorId
+                    doctorId,
                 },
                 {
                     where: {
@@ -345,17 +350,17 @@ export const getUserDetailsByUserIds = async (userIds: string[]) => {
             {
                 model: UserDetail,
             },
-        ]
+        ],
     });
     return data;
-}
+};
 
 export const getAdminList = async (pageSize: number, pageNumber: number) => {
     const offset = (pageNumber - 1) * pageSize;
     const adminList = await User.findAll({
         where: {
             deleted: false,
-            typeOfUser: ADMIN
+            typeOfUser: ADMIN,
         },
         include: [
             {
@@ -363,7 +368,7 @@ export const getAdminList = async (pageSize: number, pageNumber: number) => {
             },
         ],
         offset,
-        limit: pageSize
+        limit: pageSize,
     });
     return adminList;
-}
+};
