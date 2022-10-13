@@ -1,4 +1,3 @@
-import { IntegerDataType } from 'sequelize/types';
 import db from '../models';
 
 const Review: any = db.review;
@@ -18,9 +17,7 @@ export const getDoctorReview = async (doctorId: any) => {
             doctorId,
         },
     });
-    const length = doctorRatingData.length;
-    const doctorRating = doctorRatingData.reduce((avg: any, val: any) => {
-        return avg + val.rate / length;
-    }, 0);
+    const {length} = doctorRatingData;
+    const doctorRating = doctorRatingData.reduce((avg: any, val: any) => avg + val.rate / length, 0);
     return { doctorTotalRating: doctorRating };
 };

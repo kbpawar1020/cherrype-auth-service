@@ -119,11 +119,11 @@ export const generateOTP = () => {
     const otp = isDevelopment()
         ? DEFAULT_OTP
         : otpGenerator.generate(6, {
-              digits: true,
-              lowerCaseAlphabets: false,
-              upperCaseAlphabets: false,
-              specialChars: false,
-          });
+            digits: true,
+            lowerCaseAlphabets: false,
+            upperCaseAlphabets: false,
+            specialChars: false,
+        });
     const expiry = new Date();
     expiry.setSeconds(expiry.getSeconds() + AUTH_OTP_EXPIRY_SECONDS);
     return {
