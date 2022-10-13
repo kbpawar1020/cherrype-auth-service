@@ -7,6 +7,7 @@ import authRouter from './routes/auth.route';
 import userRouter from './routes/user.route';
 import staffRouter from './routes/staff.route';
 import roleRouter from './routes/role.route';
+import uploadImageRouter from './routes/uploadImage.route';
 
 const {
     verifyAuth,
@@ -36,6 +37,7 @@ app.use(BASE_ROUTES.AUTH, authRouter);
 app.use(BASE_ROUTES.USERS, verifyAuth, userRouter);
 app.use(BASE_ROUTES.STAFF, staffRouter);
 app.use(BASE_ROUTES.ROLE, roleRouter);
+app.use(BASE_ROUTES.UPLOAD, uploadImageRouter);
 
 app.use(errorHandler);
 

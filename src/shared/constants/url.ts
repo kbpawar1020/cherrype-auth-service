@@ -13,6 +13,7 @@ export const BASE_ROUTES = {
     DOCTOR: `${BASE_URL}doctors`,
     STAFF: `${BASE_URL}staff`,
     ROLE: `${BASE_URL}roles`,
+    UPLOAD: `${BASE_URL}upload`
 };
 
 export const ROUTES = {
