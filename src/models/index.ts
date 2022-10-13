@@ -9,6 +9,7 @@ import UserModel from './user.model';
 import UserDetailModel from './user-details.model';
 import PatientModel from './patients.model';
 import DoctorModel from './doctor.model';
+import ReviewModel from './review.model';
 
 const sequelize = new Sequelize(config.DB, config.USER, config.PASSWORD, {
     host: config.HOST,
@@ -33,6 +34,7 @@ const db = {
     userDetail: UserDetailModel(sequelize, Sequelize),
     patient: PatientModel(sequelize, Sequelize),
     doctor: DoctorModel(sequelize, Sequelize),
+    review: ReviewModel(sequelize, Sequelize),
 };
 
 db.role.belongsToMany(db.permission, { through: db.rolePermission });

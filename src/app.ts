@@ -7,6 +7,7 @@ import authRouter from './routes/auth.route';
 import userRouter from './routes/user.route';
 import staffRouter from './routes/staff.route';
 import roleRouter from './routes/role.route';
+import reviewRouter from './routes/review.route';
 
 const {
     verifyAuth,
@@ -34,7 +35,8 @@ app.get(BASE_URL, (req: any, res: any) => {
 app.use(BASE_ROUTES.HEALTH_CHECK, healthCheckRouter);
 app.use(BASE_ROUTES.AUTH, authRouter);
 app.use(BASE_ROUTES.USERS, verifyAuth, userRouter);
-app.use(BASE_ROUTES.STAFF, staffRouter);
+app.use(BASE_ROUTES.STAFF, verifyAuth, staffRouter);
+app.use(BASE_ROUTES.REVIEW, verifyAuth, reviewRouter);
 app.use(BASE_ROUTES.ROLE, roleRouter);
 
 app.use(errorHandler);
