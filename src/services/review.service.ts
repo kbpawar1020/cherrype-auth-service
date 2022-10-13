@@ -5,6 +5,7 @@ import { getUserDetailsByUserIds } from './user.service';
 const Review: any = db.review;
 export const addDoctorReview = async (body: any, userId: any) => {
     const { doctorId, rate } = body;
+    let returnMessage
     const reviewData = await Review.findOne({
         where: {
             createdBy: userId,
@@ -17,7 +18,7 @@ export const addDoctorReview = async (body: any, userId: any) => {
             doctorId,
             rate,
         });
-        return { message: 'review added successfully' }
+        returnMessage = { message: 'review added successfully' }
     }
     if (reviewData) {
         await Review.update({
@@ -30,8 +31,9 @@ export const addDoctorReview = async (body: any, userId: any) => {
                 doctorId
             }
         });
-        return { message: 'review update successfully' }
+        returnMessage = { message: 'review update successfully' }
     }
+    return returnMessage
 };
 
 export const getDoctorTotalRating = async (doctorId: any) => {
