@@ -37,7 +37,6 @@ const db = {
     review:ReviewModel(sequelize, Sequelize)
 };
 
-db.review.sync({ alter: true }).then((res: any) => console.log(res)).catch((error: any) => console.log(error));
 db.role.belongsToMany(db.permission, { through: db.rolePermission });
 db.permission.belongsToMany(db.role, { through: db.rolePermission });
 
