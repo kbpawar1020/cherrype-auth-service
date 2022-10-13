@@ -19,13 +19,13 @@ const DoctorModel = (sequelize: Sequelize, _Sequelize: any) => {
             type: DataTypes.FLOAT,
         },
         pgKeyId: {
-            type: DataTypes.STRING
+            type: DataTypes.STRING,
         },
         pgKeySecrete: {
-            type: DataTypes.STRING
+            type: DataTypes.STRING,
         },
         pgAccountId: {
-            type: DataTypes.STRING
+            type: DataTypes.STRING,
         },
         ...auditColumns,
     });

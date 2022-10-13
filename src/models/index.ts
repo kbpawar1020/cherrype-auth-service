@@ -34,7 +34,7 @@ const db = {
     userDetail: UserDetailModel(sequelize, Sequelize),
     patient: PatientModel(sequelize, Sequelize),
     doctor: DoctorModel(sequelize, Sequelize),
-    review:ReviewModel(sequelize, Sequelize)
+    review: ReviewModel(sequelize, Sequelize),
 };
 
 db.role.belongsToMany(db.permission, { through: db.rolePermission });

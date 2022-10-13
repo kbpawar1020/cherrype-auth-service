@@ -49,7 +49,7 @@ export const createUser = async (body: any) => {
         doctorId,
         pgKeyId,
         pgKeySecrete,
-        pgAccountId
+        pgAccountId,
     } = body;
     let hashedPassword = '';
     if (password) {
@@ -294,7 +294,7 @@ export const editUser = async (req: any, next: NextFunction) => {
         height,
         weight,
         specialization,
-        yearsOfExperience
+        yearsOfExperience,
     } = req.body;
     try {
         if (loggedInUser) {

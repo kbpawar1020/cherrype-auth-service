@@ -13,7 +13,7 @@ const ReviewModel = (sequelize: Sequelize, _Sequelize: any) => {
             type: DataTypes.STRING,
         },
         rate: {
-            type: DataTypes.STRING,
+            type: DataTypes.INTEGER,
         },
         reviewComment: {
             type: DataTypes.STRING,
