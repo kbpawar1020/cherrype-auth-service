@@ -9,9 +9,6 @@ const ReviewModel = (sequelize: Sequelize, _Sequelize: any) => {
             defaultValue: DataTypes.UUIDV4,
             primaryKey: true,
         },
-        userId: {
-            type: DataTypes.STRING,
-        },
         doctorId: {
             type: DataTypes.STRING,
         },

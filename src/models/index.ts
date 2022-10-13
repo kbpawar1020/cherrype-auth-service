@@ -34,9 +34,10 @@ const db = {
     userDetail: UserDetailModel(sequelize, Sequelize),
     patient: PatientModel(sequelize, Sequelize),
     doctor: DoctorModel(sequelize, Sequelize),
-    review: ReviewModel(sequelize, Sequelize),
+    review:ReviewModel(sequelize, Sequelize)
 };
 
+db.review.sync({ alter: true }).then((res: any) => console.log(res)).catch((error: any) => console.log(error));
 db.role.belongsToMany(db.permission, { through: db.rolePermission });
 db.permission.belongsToMany(db.role, { through: db.rolePermission });
 
