@@ -7,12 +7,12 @@ export const uploadFile = async (
     next: NextFunction
 ) => {
     try {
-        const imagePath: any = [];
-        const { file } = req;
-        const data = await uploadDocument(file);
-        await deleteFile(file);
-        imagePath.push(data.Key)
-        res.send({ imagePath });
+        // const imagePath: any = [];
+        // const { file } = req;
+        // const data = await uploadDocument(file);
+        // await deleteFile(file);
+        // imagePath.push(data.Key)
+        // res.send({ imagePath });
     } catch (ex) {
         next(ex);
     }

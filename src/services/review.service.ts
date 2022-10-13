@@ -1,24 +1,48 @@
+import { Sequelize } from 'sequelize-typescript';
 import db from '../models';
 import { getUserDetailsByUserIds } from './user.service';
 
 const Review: any = db.review;
 export const addDoctorReview = async (body: any, userId: any) => {
     const { doctorId, rate } = body;
-    return await Review.create({
-        createdBy: userId,
-        doctorId,
-        rate,
-    });
+    const reviewData = await Review.findOne({
+        where: {
+            createdBy: userId,
+            doctorId
+        }
+    })
+    if (!reviewData) {
+        await Review.create({
+            createdBy: userId,
+            doctorId,
+            rate,
+        });
+        return { message: 'review added successfully' }
+    }
+    if (reviewData) {
+        await Review.update({
+            createdBy: userId,
+            doctorId,
+            rate,
+        }, {
+            where: {
+                createdBy: userId,
+                doctorId
+            }
+        });
+        return { message: 'review update successfully' }
+    }
 };
 
-export const getDoctorReview = async (doctorId: any) => {
-    const doctorRatingData = await Review.findAll({
+export const getDoctorTotalRating = async (doctorId: any) => {
+    const doctorRating = await Review.findOne({
         where: {
             doctorId
         },
-    });
-    const { length } = doctorRatingData;
-    const doctorRating = doctorRatingData.reduce((avg: any, val: any) => avg + val.rate / length, 0);
+        attributes: [
+            [Sequelize.fn('AVG', Sequelize.col('rate')), 'avgRating'],
+        ]
+    })
     return { doctorTotalRating: doctorRating };
 };
 

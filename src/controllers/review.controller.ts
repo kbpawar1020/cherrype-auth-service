@@ -7,8 +7,8 @@ export const handleAddDoctorReview = async (
     next: NextFunction
 ) => {
     try {
-        await addDoctorReview(req.body, req.user);
-        res.status(200).json({ message: 'review added successfully' });
+        const resp = await addDoctorReview(req.body, req.user);
+        res.status(200).json(resp);
     } catch (ex) {
         next(ex);
     }
