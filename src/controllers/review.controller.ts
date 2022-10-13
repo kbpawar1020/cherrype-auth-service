@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import { addDoctorReview, getDoctorReview } from '../services/review.service';
+import { addDoctorReview, getPatientReviewByDoctorId } from '../services/review.service';
 
 export const handleAddDoctorReview = async (
     req: Request,
@@ -20,7 +20,7 @@ export const handleGetDoctorReview = async (
     next: NextFunction
 ) => {
     try {
-        const reviewData = await getDoctorReview(req.user);
+        const reviewData = await getPatientReviewByDoctorId(req.user);
         res.status(200).json(reviewData);
     } catch (ex) {
         next(ex);
