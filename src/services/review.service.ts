@@ -14,7 +14,7 @@ export const addDoctorReview = async (body: any, userId: any) => {
 export const getDoctorReview = async (doctorId: any) => {
     const doctorRatingData = await Review.findAll({
         where: {
-            doctorId: doctorId,
+            doctorId
         },
     });
     const { length } = doctorRatingData;
@@ -27,7 +27,7 @@ export const getPatientReviewByDoctorId = async (doctorId: any) => {
     try {
         const doctorRatingData = await Review.findAll({
             where: {
-                doctorId: doctorId,
+                doctorId
             },
         });
         const requestData = [];
