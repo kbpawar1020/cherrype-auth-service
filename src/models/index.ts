@@ -34,11 +34,8 @@ const db = {
     userDetail: UserDetailModel(sequelize, Sequelize),
     patient: PatientModel(sequelize, Sequelize),
     doctor: DoctorModel(sequelize, Sequelize),
-    review:ReviewModel(sequelize, Sequelize)
+    review: ReviewModel(sequelize, Sequelize),
 };
-
-db.review.sync({ alter: true }).then((res: any) => console.log(res)).catch((error: any) => console.log(error));
-
 
 db.permission.belongsToMany(db.role, { through: db.rolePermission });
 
@@ -53,5 +50,3 @@ db.user.hasOne(db.doctor);
 db.doctor.belongsTo(db.user, { foreignKey: 'userId' });
 
 export default db;
-
-

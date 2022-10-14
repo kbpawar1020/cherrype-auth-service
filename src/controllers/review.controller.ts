@@ -1,5 +1,8 @@
 import { NextFunction, Request, Response } from 'express';
-import { addDoctorReview, getPatientReviewByDoctorId } from '../services/review.service';
+import {
+    addDoctorReview,
+    getPatientReviewByDoctorId,
+} from '../services/review.service';
 
 export const handleAddDoctorReview = async (
     req: Request,
