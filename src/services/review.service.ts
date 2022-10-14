@@ -22,12 +22,16 @@ export const getDoctorReview = async (doctorId: any) => {
     return { doctorTotalRating: doctorRating };
 };
 
-export const getPatientReviewByDoctorId = async (doctorId: any) => {
+export const getPatientReviewByDoctorId = async (doctorId: any, pageSize: number, pageNumber: number) => {
     try {
+        const offset = (pageNumber - 1) * pageSize;
         const doctorRatingData = await Review.findAll({
+            order: [['createdAt', 'DESC']],
             where: {
                 doctorId
             },
+            offset,
+            limit: pageSize,
         });
         const requestData = [];
         for (let i = 0; i < doctorRatingData.length; i++) {
