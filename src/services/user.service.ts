@@ -224,6 +224,11 @@ export const getUser = async (filter: WhereOptions) =>
     await User.findOne({
         where: filter,
         deleted: false,
+        include: [
+            {
+                model: Doctor,
+            },
+        ],
     });
 
 export const getUserDetails = async (filter: WhereOptions) => {
