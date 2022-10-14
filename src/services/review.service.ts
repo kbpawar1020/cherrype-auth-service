@@ -9,10 +9,10 @@ export const addDoctorReview = async (body: any, userId: any) => {
     const reviewData = await Review.findOne({
         where: {
             createdBy: userId,
-            doctorId,
         },
-    });
-    if (!reviewData) {
+        attributes: ['doctorId'],
+    }); 
+    if (!(reviewData.doctorId == doctorId)) {
         await Review.create({
             createdBy: userId,
             doctorId,
@@ -36,7 +36,7 @@ export const addDoctorReview = async (body: any, userId: any) => {
         );
         returnMessage = { message: 'review update successfully' };
     }
-    return returnMessage;
+    return { returnMessage };
 };
 
 export const getDoctorTotalRating = async (doctorId: any) => {
