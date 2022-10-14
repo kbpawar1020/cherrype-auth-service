@@ -1,22 +1,22 @@
 import { unlink } from 'fs/promises';
 
-const S3 = require("aws-sdk/clients/s3");
+const S3 = require('aws-sdk/clients/s3');
 const multer = require('multer');
 const fs = require('fs');
 
 const s3 = new S3({
     accessKeyId: process.env.AWS_ACCESS_KEY,
-    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY
+    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
 });
 
 const storage = multer.diskStorage({
     destination(req: any, file: any, cb: any) {
-        cb(null, './uploads')
+        cb(null, './uploads');
     },
     filename(req: any, file: any, cb: any) {
-        cb(null, file.originalname)
-    }
-})
+        cb(null, file.originalname);
+    },
+});
 export const uploadStorage = multer({ storage });
 
 export const deleteFile = async (file: any) => {
@@ -25,15 +25,17 @@ export const deleteFile = async (file: any) => {
     } catch (error: any) {
         console.error('there was an error:', error.message);
     }
-}
+};
 
 export const uploadDocument = async (file: any) => {
     const data = await fs.readFileSync(`./uploads/${file.originalname}`);
     const params = {
         Bucket: process.env.AWS_PUBLIC_LINK_BUCKET,
-        Key: `healthOk-${new Date().getTime()}.${file.originalname.split('.').pop()}`,
+        Key: `healthOk-${new Date().getTime()}.${file.originalname
+            .split('.')
+            .pop()}`,
         ContentType: file.mimetype,
         Body: data,
     };
     return s3.upload(params).promise();
-}
+};

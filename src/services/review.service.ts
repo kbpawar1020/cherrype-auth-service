@@ -1,24 +1,51 @@
+import { Sequelize } from 'sequelize-typescript';
 import db from '../models';
 import { getUserDetailsByUserIds } from './user.service';
 
 const Review: any = db.review;
 export const addDoctorReview = async (body: any, userId: any) => {
     const { doctorId, rate } = body;
-    return await Review.create({
-        createdBy: userId,
-        doctorId,
-        rate,
+    let returnMessage;
+    const reviewData = await Review.findOne({
+        where: {
+            createdBy: userId,
+        },
+        attributes: ['doctorId'],
     });
+    if (!(reviewData.doctorId === doctorId)) {
+        await Review.create({
+            createdBy: userId,
+            doctorId,
+            rate,
+        });
+        returnMessage = { message: 'Review added successfully' };
+    }
+    if (reviewData) {
+        await Review.update(
+            {
+                createdBy: userId,
+                doctorId,
+                rate,
+            },
+            {
+                where: {
+                    createdBy: userId,
+                    doctorId,
+                },
+            }
+        );
+        returnMessage = { message: 'Review update successfully' };
+    }
+    return { returnMessage };
 };
 
-export const getDoctorReview = async (doctorId: any) => {
-    const doctorRatingData = await Review.findAll({
+export const getDoctorTotalRating = async (doctorId: any) => {
+    const doctorRating = await Review.findOne({
         where: {
-            doctorId
+            doctorId,
         },
+        attributes: [[Sequelize.fn('AVG', Sequelize.col('rate')), 'avgRating']],
     });
-    const { length } = doctorRatingData;
-    const doctorRating = doctorRatingData.reduce((avg: any, val: any) => avg + val.rate / length, 0);
     return { doctorTotalRating: doctorRating };
 };
 
@@ -28,32 +55,23 @@ export const getPatientReviewByDoctorId = async (doctorId: any, pageSize: number
         const doctorRatingData = await Review.findAll({
             order: [['createdAt', 'DESC']],
             where: {
-                doctorId
+                doctorId,
             },
             offset,
             limit: pageSize,
         });
         const requestData = [];
         for (let i = 0; i < doctorRatingData.length; i++) {
-
-            if (
-                doctorRatingData[i]?.createdBy != null
-            ) {
+            if (doctorRatingData[i]?.createdBy != null) {
                 requestData.push(doctorRatingData[i]?.createdBy);
             }
         }
-        const userListResponse = await getUserDetailsByUserIds(
-            requestData
-        );
+        const userListResponse = await getUserDetailsByUserIds(requestData);
         const userList: any[] = userListResponse;
         const data = [];
         for (let i = 0; i < doctorRatingData.length; i++) {
-            const appointment = JSON.parse(
-                JSON.stringify(doctorRatingData[i])
-            );
-            if (
-                appointment?.createdBy != null
-            ) {
+            const appointment = JSON.parse(JSON.stringify(doctorRatingData[i]));
+            if (appointment?.createdBy != null) {
                 appointment.user = userList.find(
                     (u: any) => u.id === appointment.createdBy
                 );

@@ -11,9 +11,9 @@ export const uploadFile = async (
         const { file } = req;
         const data = await uploadDocument(file);
         await deleteFile(file);
-        imagePath.push(data.Key)
+        imagePath.push(data.Key);
         res.send({ imagePath });
     } catch (ex) {
         next(ex);
     }
-}
+};
