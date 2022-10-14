@@ -11,7 +11,7 @@ export const addDoctorReview = async (body: any, userId: any) => {
             createdBy: userId,
         },
         attributes: ['doctorId'],
-    }); 
+    });
     if (!(reviewData.doctorId == doctorId)) {
         await Review.create({
             createdBy: userId,
