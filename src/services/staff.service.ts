@@ -1,12 +1,12 @@
-import { Op, WhereOptions } from 'sequelize';
-import db from '../models';
-import {
-    STAFF,
-    DOCTOR,
-    RECEPTIONIST,
-    PRACTICESTAFF,
-} from '../shared/constants/common-constants';
-import { getRoleByName } from './role.service';
+    import { Op, WhereOptions } from 'sequelize';
+    import db from '../models';
+    import {
+        STAFF,
+        DOCTOR,
+        RECEPTIONIST,
+        PRACTICESTAFF,
+    } from '../shared/constants/common-constants';
+    import { getRoleByName } from './role.service';
 
 const Staff: any = db.staff;
 const User: any = db.user;

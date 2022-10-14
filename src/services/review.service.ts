@@ -18,7 +18,7 @@ export const addDoctorReview = async (body: any, userId: any) => {
             doctorId,
             rate,
         });
-        returnMessage = { message: 'review added successfully' };
+        returnMessage = { message: 'Review added successfully' };
     }
     if (reviewData) {
         await Review.update(
@@ -34,7 +34,7 @@ export const addDoctorReview = async (body: any, userId: any) => {
                 },
             }
         );
-        returnMessage = { message: 'review update successfully' };
+        returnMessage = { message: 'Review update successfully' };
     }
     return { returnMessage };
 };
