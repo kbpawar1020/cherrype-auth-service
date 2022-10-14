@@ -27,6 +27,7 @@ export const getPatientReviewByDoctorId = async (doctorId: any, pageSize: number
     try {
         const offset = (pageNumber - 1) * pageSize;
         const doctorRatingData = await Review.findAll({
+            order: [['createdAt', 'DESC']],
             where: {
                 doctorId
             },
