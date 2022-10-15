@@ -62,12 +62,11 @@ export const getStaff = async (
         limit: pageSize,
     });
 
-  /* eslint-disable no-await-in-loop */
+    /* eslint-disable no-await-in-loop */
     for (let i = 0; i < data.length; i++) {
         data[i].staff.avgRating = await getDoctorTotalRating(data[i].id);
     }
-    return data
-
+    return data;
 };
 
 export const getDoctorsById = async (id: any) =>
