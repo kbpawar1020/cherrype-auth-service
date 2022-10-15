@@ -6,6 +6,7 @@ import {
     RECEPTIONIST,
     PRACTICESTAFF,
 } from '../shared/constants/common-constants';
+import { getDoctorTotalRating } from './review.service';
 import { getRoleByName } from './role.service';
 
 const Staff: any = db.staff;
@@ -44,7 +45,7 @@ export const getStaff = async (
             roleId: role.id,
         };
     }
-    return await User.findAll({
+    const data = await User.findAll({
         where: whereClause,
         include: [
             {
@@ -60,6 +61,11 @@ export const getStaff = async (
         offset,
         limit: pageSize,
     });
+    /* eslint-disable no-await-in-loop */
+    for (let i = 0; i < data.length; i++) {
+        data[i].staff.avgRating = await getDoctorTotalRating(data[i].id);
+    }
+    return data;
 };
 
 export const getDoctorsById = async (id: any) =>

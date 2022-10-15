@@ -12,7 +12,7 @@ export const addDoctorReview = async (body: any, userId: any) => {
         },
         attributes: ['doctorId'],
     });
-    if (!(reviewData.doctorId === doctorId)) {
+    if (!reviewData) {
         await Review.create({
             createdBy: userId,
             doctorId,
@@ -20,7 +20,7 @@ export const addDoctorReview = async (body: any, userId: any) => {
         });
         returnMessage = { message: 'Review added successfully' };
     }
-    if (reviewData) {
+    if (reviewData && reviewData.doctorId === doctorId) {
         await Review.update(
             {
                 createdBy: userId,
@@ -39,17 +39,19 @@ export const addDoctorReview = async (body: any, userId: any) => {
     return { returnMessage };
 };
 
-export const getDoctorTotalRating = async (doctorId: any) => {
-    const doctorRating = await Review.findOne({
+export const getDoctorTotalRating = async (doctorId: any) =>
+    await Review.findOne({
         where: {
             doctorId,
         },
         attributes: [[Sequelize.fn('AVG', Sequelize.col('rate')), 'avgRating']],
-    });
-    return { doctorTotalRating: doctorRating };
-};
+    })
 
-export const getPatientReviewByDoctorId = async (doctorId: any, pageSize: number, pageNumber: number) => {
+export const getPatientReviewByDoctorId = async (
+    doctorId: any,
+    pageSize: number,
+    pageNumber: number
+) => {
     try {
         const offset = (pageNumber - 1) * pageSize;
         const doctorRatingData = await Review.findAll({
