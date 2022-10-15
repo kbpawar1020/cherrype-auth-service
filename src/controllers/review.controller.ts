@@ -25,7 +25,11 @@ export const handleGetDoctorReview = async (
     try {
         const pageSize = Number(req.query.pageSize) || 5;
         const pageNumber = Number(req.query.pageNumber) || 1;
-        const reviewData = await getPatientReviewByDoctorId(req.user, pageSize, pageNumber);
+        const reviewData = await getPatientReviewByDoctorId(
+            req.user,
+            pageSize,
+            pageNumber
+        );
         res.status(200).json(reviewData);
     } catch (ex) {
         next(ex);
