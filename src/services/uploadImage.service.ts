@@ -4,6 +4,7 @@ import db from '../models';
 const S3 = require('aws-sdk/clients/s3');
 const multer = require('multer');
 const fs = require('fs');
+
 const UserDetail: any = db.userDetail;
 
 const s3 = new S3({
