@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import { deleteFile, uploadDocument } from '../services/uploadImage.service';
+import { deleteFile, uploadDocument, uploadImage } from '../services/uploadImage.service';
 
 export const uploadFile = async (
     req: Request,
@@ -7,13 +7,13 @@ export const uploadFile = async (
     next: NextFunction
 ) => {
     try {
-        const imagePath: any = [];
+        const userId = req.params.id
         const { file } = req;
         const data = await uploadDocument(file);
         await deleteFile(file);
-        imagePath.push(data.Key);
-        res.send({ imagePath });
+        await uploadImage(data.Location, userId)
+        res.send({ fileName: data?.Key || data?.key });
     } catch (ex) {
         next(ex);
     }
-};
+};  

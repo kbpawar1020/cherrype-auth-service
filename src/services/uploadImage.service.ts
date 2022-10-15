@@ -1,8 +1,10 @@
 import { unlink } from 'fs/promises';
+import db from '../models';
 
 const S3 = require('aws-sdk/clients/s3');
 const multer = require('multer');
 const fs = require('fs');
+const UserDetail: any = db.userDetail;
 
 const s3 = new S3({
     accessKeyId: process.env.AWS_ACCESS_KEY,
@@ -39,3 +41,14 @@ export const uploadDocument = async (file: any) => {
     };
     return s3.upload(params).promise();
 };
+
+export const uploadImage = async (profilePicture: string, userId: any) => {
+    const res = await UserDetail.update({
+        profilePicture: profilePicture
+    }, {
+        where: {
+            userId
+        }
+    })
+    return res;
+}
