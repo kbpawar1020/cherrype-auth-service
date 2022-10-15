@@ -39,17 +39,13 @@ export const addDoctorReview = async (body: any, userId: any) => {
     return { returnMessage };
 };
 
-export const getDoctorTotalRating = async (doctorId: any) => 
+export const getDoctorTotalRating = async (doctorId: any) =>
     await Review.findOne({
         where: {
             doctorId,
         },
         attributes: [[Sequelize.fn('AVG', Sequelize.col('rate')), 'avgRating']],
     })
-    // console.log("dwdjwndjwndjwndjwdnwjdnjwdnjwdnwkdnwkdnkwd",doctorRating);
-
-// return doctorRating
-;
 
 export const getPatientReviewByDoctorId = async (
     doctorId: any,
