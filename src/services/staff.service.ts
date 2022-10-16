@@ -90,6 +90,7 @@ export const getPracticeStaffByDoctorId = async (
 ) => {
     const offset = (pageNumber - 1) * pageSize;
     const data = await User.findAll({
+        where: { deleted: false },
         include: [
             {
                 model: Staff,
