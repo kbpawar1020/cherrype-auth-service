@@ -6,7 +6,6 @@ import {
     RECEPTIONIST,
     PRACTICESTAFF,
 } from '../shared/constants/common-constants';
-import { getDoctorTotalRating } from './review.service';
 import { getRoleByName } from './role.service';
 
 const Staff: any = db.staff;
