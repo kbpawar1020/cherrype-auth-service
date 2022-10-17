@@ -5,6 +5,7 @@ export const SEARCH_ROUTE = '/search';
 export const STAFF_ROUTE = '/doctor/:doctorId';
 export const NAME_ROUTE = '/get-userlist-by-userids';
 export const ADMIN_ROUTE = '/admin';
+export const REVIEW_COMMENT = '/review-comment/:doctorId';
 
 export const BASE_ROUTES = {
     HEALTH_CHECK: `${BASE_URL}healthcheck`,
