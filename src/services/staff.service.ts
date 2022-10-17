@@ -6,6 +6,7 @@ import {
     RECEPTIONIST,
     PRACTICESTAFF,
 } from '../shared/constants/common-constants';
+import { getDoctorTotalRating } from './review.service';
 import { getRoleByName } from './role.service';
 
 const Staff: any = db.staff;
@@ -60,6 +61,15 @@ export const getStaff = async (
         offset,
         limit: pageSize,
     });
+
+    /* eslint-disable no-await-in-loop */
+    for (let index = 0; index < data.length; index++) {
+        if (data[index] && data[index]?.staff) {
+            data[index].staff.avgRating = (
+                await getDoctorTotalRating(data[index].id)
+            ).avgRating;
+        }
+    }
     return data;
 };
 

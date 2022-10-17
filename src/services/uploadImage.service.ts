@@ -44,12 +44,15 @@ export const uploadDocument = async (file: any) => {
 };
 
 export const uploadImage = async (profilePicture: string, userId: any) => {
-    const res = await UserDetail.update({
-        profilePicture
-    }, {
-        where: {
-            userId
+    const res = await UserDetail.update(
+        {
+            profilePicture,
+        },
+        {
+            where: {
+                userId,
+            },
         }
-    })
+    );
     return res;
-}
+};
