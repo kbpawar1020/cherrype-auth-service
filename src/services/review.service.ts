@@ -9,6 +9,7 @@ export const addDoctorReview = async (body: any, userId: any) => {
     const reviewData = await Review.findOne({
         where: {
             createdBy: userId,
+            deleted: false
         },
         attributes: ['doctorId'],
     });
@@ -43,6 +44,7 @@ export const getDoctorTotalRating = async (doctorId: any) =>
     await Review.findOne({
         where: {
             doctorId,
+            deleted: false
         },
         attributes: [[Sequelize.fn('AVG', Sequelize.col('rate')), 'avgRating']],
     })
@@ -58,6 +60,7 @@ export const getPatientReviewByDoctorId = async (
             order: [['createdAt', 'DESC']],
             where: {
                 doctorId,
+                deleted: false
             },
             offset,
             limit: pageSize,
