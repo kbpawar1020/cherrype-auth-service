@@ -129,7 +129,6 @@ export const createUser = async (body: any) => {
                 lastName,
                 phoneNumber,
                 email,
-                password: hashedPassword,
                 roleId,
                 active,
             },

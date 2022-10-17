@@ -9,6 +9,7 @@ export const addDoctorReview = async (body: any, userId: any) => {
     const reviewData = await Review.findOne({
         where: {
             createdBy: userId,
+            deleted: false
         },
         attributes: ['doctorId'],
     });
@@ -60,6 +61,7 @@ export const getPatientReviewByDoctorId = async (
             order: [['createdAt', 'DESC']],
             where: {
                 doctorId,
+                deleted: false
             },
             offset,
             limit: pageSize,
