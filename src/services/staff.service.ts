@@ -177,19 +177,15 @@ export const getDoctorBasedOnFilter = async (searchKey: string) =>
                 },
             ],
         },
-        attributes: ['typeOfUser', 'firstName', 'lastName'],
         include: [
             {
                 model: Staff,
-                attributes: ['specialization', 'yearsOfExperience'],
             },
             {
                 model: UserDetail,
-                attributes: ['city', 'state', 'country', 'profilePicture'],
             },
             {
                 model: Doctor,
-                attributes: ['consultationFee', 'followUpFee'],
             },
         ],
     });

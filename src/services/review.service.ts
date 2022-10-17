@@ -119,4 +119,4 @@ export const getAllPatientCommentByDoctorId = async (
         data.push(appointment);
     }
     return { doctorRatingData: data };
-};
+};   
