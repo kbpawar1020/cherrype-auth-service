@@ -55,39 +55,35 @@ export const getPatientReviewByDoctorId = async (
     pageSize: number,
     pageNumber: number
 ) => {
-    try {
-        const offset = (pageNumber - 1) * pageSize;
-        const doctorRatingData = await Review.findAll({
-            order: [['createdAt', 'DESC']],
-            where: {
-                doctorId,
-                deleted: false
-            },
-            offset,
-            limit: pageSize,
-        });
-        const requestData = [];
-        for (let i = 0; i < doctorRatingData.length; i++) {
-            if (doctorRatingData[i]?.createdBy != null) {
-                requestData.push(doctorRatingData[i]?.createdBy);
-            }
+    const offset = (pageNumber - 1) * pageSize;
+    const doctorRatingData = await Review.findAll({
+        order: [['createdAt', 'DESC']],
+        where: {
+            doctorId,
+            deleted: false
+        },
+        offset,
+        limit: pageSize,
+    });
+    const requestData = [];
+    for (let i = 0; i < doctorRatingData.length; i++) {
+        if (doctorRatingData[i]?.createdBy != null) {
+            requestData.push(doctorRatingData[i]?.createdBy);
         }
-        const userListResponse = await getUserDetailsByUserIds(requestData);
-        const userList: any[] = userListResponse;
-        const data = [];
-        for (let i = 0; i < doctorRatingData.length; i++) {
-            const appointment = JSON.parse(JSON.stringify(doctorRatingData[i]));
-            if (appointment?.createdBy != null) {
-                appointment.user = userList.find(
-                    (u: any) => u.id === appointment.createdBy
-                );
-            }
-            data.push(appointment);
-        }
-        return { doctorRatingData: data };
-    } catch (error) {
-        return { doctorRatingData: error };
     }
+    const userListResponse = await getUserDetailsByUserIds(requestData);
+    const userList: any[] = userListResponse;
+    const data = [];
+    for (let i = 0; i < doctorRatingData.length; i++) {
+        const appointment = JSON.parse(JSON.stringify(doctorRatingData[i]));
+        if (appointment?.createdBy != null) {
+            appointment.user = userList.find(
+                (u: any) => u.id === appointment.createdBy
+            );
+        }
+        data.push(appointment);
+    }
+    return { doctorRatingData: data };
 };
 
 export const getAllPatientCommentByDoctorId = async (
@@ -95,36 +91,32 @@ export const getAllPatientCommentByDoctorId = async (
     pageSize: number,
     pageNumber: number
 ) => {
-    try {
-        const offset = (pageNumber - 1) * pageSize;
-        const doctorRatingData = await Review.findAll({
-            order: [['createdAt', 'DESC']],
-            where: {
-                doctorId,
-            },
-            offset,
-            limit: pageSize,
-        });
-        const requestData = [];
-        for (let i = 0; i < doctorRatingData.length; i++) {
-            if (doctorRatingData[i]?.createdBy != null) {
-                requestData.push(doctorRatingData[i]?.createdBy);
-            }
+    const offset = (pageNumber - 1) * pageSize;
+    const doctorRatingData = await Review.findAll({
+        order: [['createdAt', 'DESC']],
+        where: {
+            doctorId,
+        },
+        offset,
+        limit: pageSize,
+    });
+    const requestData = [];
+    for (let i = 0; i < doctorRatingData.length; i++) {
+        if (doctorRatingData[i]?.createdBy != null) {
+            requestData.push(doctorRatingData[i]?.createdBy);
         }
-        const userListResponse = await getUserDetailsByUserIds(requestData);
-        const userList: any[] = userListResponse;
-        const data = [];
-        for (let i = 0; i < doctorRatingData.length; i++) {
-            const appointment = JSON.parse(JSON.stringify(doctorRatingData[i]));
-            if (appointment?.createdBy != null) {
-                appointment.user = userList.find(
-                    (u: any) => u.id === appointment.createdBy
-                );
-            }
-            data.push(appointment);
-        }
-        return { doctorRatingData: data };
-    } catch (error) {
-        return { doctorRatingData: error };
     }
+    const userListResponse = await getUserDetailsByUserIds(requestData);
+    const userList: any[] = userListResponse;
+    const data = [];
+    for (let i = 0; i < doctorRatingData.length; i++) {
+        const appointment = JSON.parse(JSON.stringify(doctorRatingData[i]));
+        if (appointment?.createdBy != null) {
+            appointment.user = userList.find(
+                (u: any) => u.id === appointment.createdBy
+            );
+        }
+        data.push(appointment);
+    }
+    return { doctorRatingData: data };
 };
