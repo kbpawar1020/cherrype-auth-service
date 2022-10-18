@@ -1,6 +1,7 @@
 import { NextFunction, Request, Response } from 'express';
 import passport from 'passport';
 import HTTPResponse from '../interfaces/http-response.success';
+import { getDoctorTotalRating } from '../services/review.service';
 import { sendAuthInitOTPSMS } from '../services/sms.service';
 import {
     createUserOTP,
@@ -12,6 +13,7 @@ import {
     getUser,
     getUserByEmailId,
 } from '../services/user.service';
+import { roleId } from '../shared/constants/common-constants';
 
 import {
     comparePassword,
@@ -193,8 +195,11 @@ export const handleGetCurrentUser = async (
             if (err || !userId) {
                 throw new NotAuthorizedError(err?.message ?? 'Unauthorized!');
             }
-            const currentUser = await getUser({ id: userId });
-            res.status(200).json(currentUser);
+            const currentUser = await getUser({ id: userId })
+            if (currentUser.roleId === roleId.DOCTOR_ROLE_ID) {
+                currentUser.dataValues.avgRating = (await getDoctorTotalRating(currentUser.id)).avgRating
+            }
+            res.status(200).json(currentUser.dataValues);
         }
     )(req, res, next);
 };
