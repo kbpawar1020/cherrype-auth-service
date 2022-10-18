@@ -13,6 +13,7 @@ import {
     getUser,
     getUserByEmailId,
 } from '../services/user.service';
+import { roleId } from '../shared/constants/common-constants';
 
 import {
     comparePassword,
@@ -195,7 +196,7 @@ export const handleGetCurrentUser = async (
                 throw new NotAuthorizedError(err?.message ?? 'Unauthorized!');
             }
             const currentUser = await getUser({ id: userId })
-            if (currentUser.roleId === 1) {
+            if (currentUser.roleId === roleId.DOCTOR_ROLE_ID) {
                 currentUser.dataValues.avgRating = (await getDoctorTotalRating(currentUser.id)).avgRating
             }
             res.status(200).json(currentUser.dataValues);

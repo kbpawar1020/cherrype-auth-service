@@ -5,3 +5,6 @@ export const DOCTOR = 'DOCTOR';
 export const RECEPTIONIST = 'RECEPTIONIST';
 export const PRACTICESTAFF = 'PRACTICESTAFF';
 export const ADMIN = 'ADMIN';
+export const roleId = {
+ DOCTOR_ROLE_ID : 1
+}
