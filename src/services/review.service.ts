@@ -39,6 +39,15 @@ export const addDoctorReview = async (body: any, userId: any) => {
         );
         returnMessage = { message: 'Review update successfully' };
     }
+    if (reviewData && reviewData.doctorId !== doctorId) {
+        await Review.create({
+            createdBy: userId,
+            doctorId,
+            rate,
+            reviewComment,
+        });
+        returnMessage = { message: 'Review added successfully' };
+    }
     return { returnMessage };
 };
 
