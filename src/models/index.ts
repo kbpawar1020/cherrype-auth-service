@@ -10,6 +10,7 @@ import UserDetailModel from './user-details.model';
 import PatientModel from './patients.model';
 import DoctorModel from './doctor.model';
 import ReviewModel from './review.model';
+import QuickResponseCodeModel from './quick-response-code.model';
 
 const sequelize = new Sequelize(config.DB, config.USER, config.PASSWORD, {
     host: config.HOST,
@@ -35,6 +36,7 @@ const db = {
     patient: PatientModel(sequelize, Sequelize),
     doctor: DoctorModel(sequelize, Sequelize),
     review: ReviewModel(sequelize, Sequelize),
+    quickResponseCode: QuickResponseCodeModel(sequelize, Sequelize)
 };
 
 db.role.belongsToMany(db.permission, { through: db.rolePermission });
