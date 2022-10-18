@@ -47,6 +47,7 @@ export const getStaff = async (
     }
     const data = await User.findAll({
         where: whereClause,
+        order: [['createdAt', 'DESC']],
         include: [
             {
                 model: Staff,
