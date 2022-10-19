@@ -3,7 +3,7 @@ import {
     deleteFile,
     uploadDocument,
     uploadImage,
-} from '../services/uploadImage.service';
+} from '../services/aws.service';
 
 export const uploadFile = async (
     req: Request,

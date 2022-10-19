@@ -1,10 +1,11 @@
 import db from '../models';
 import { DARK, LIGHT } from '../shared/constants/common-constants';
-import { s3 } from './uploadImage.service';
+import { s3 } from './aws.service';
 
 const QRCode = require('qrcode');
 
-const QuickResponseCode: any = db.quickResponseCode
+const QuickResponseCode: any = db.quickResponseCode;
+const User: any = db.user;
 
 export const generateQR = async () => {
     const opts = {
@@ -36,8 +37,7 @@ export const generateQR = async () => {
     return await s3.upload(params).promise()
 }
 
-export const addQuickResponseCode = async (qrCodeLink: any, body: any) => {
-    const { doctorId, qrType } = body
+export const addQuickResponseCode = async (qrCodeLink: any, doctorId: any, qrType: any) => {
     const res = await QuickResponseCode.create(
         {
             doctorId,

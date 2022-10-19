@@ -17,8 +17,10 @@ export const handleCreateUser = async (
 ) => {
     try {
         const userData = await createUser(req.body);
+        const qrType = req.body.qrType;
+        const doctorId = userData?.data?.dataValues?.id;
         const data = await generateQR();
-        const qrdata = await addQuickResponseCode(data.Location, req.body);
+        const qrdata = await addQuickResponseCode(data.Location, doctorId, qrType);
         res.status(200).json({ userData, data, qrdata });
     } catch (ex) {
         next(ex);
