@@ -5,6 +5,12 @@ export const DOCTOR = 'DOCTOR';
 export const RECEPTIONIST = 'RECEPTIONIST';
 export const PRACTICESTAFF = 'PRACTICESTAFF';
 export const ADMIN = 'ADMIN';
+export const DARK = '#208698';
+export const LIGHT = '#FFF'
 export const roleId = {
     DOCTOR_ROLE_ID: 1,
 };
+
+export const QR_TYPES = {
+    DOCTOR
+}

@@ -7,7 +7,7 @@ const fs = require('fs');
 
 const UserDetail: any = db.userDetail;
 
-const s3 = new S3({
+export const s3 = new S3({
     accessKeyId: process.env.AWS_ACCESS_KEY,
     secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
 });
@@ -56,3 +56,13 @@ export const uploadImage = async (profilePicture: string, userId: any) => {
     );
     return res;
 };
+
+export const uploadQuickResponseCodeToS3 = async (fileName: string, qrCodeBuffer: Buffer) => {
+    const params = {
+        Bucket: process.env.AWS_PUBLIC_LINK_BUCKET_QR,
+        Key: `${fileName}.png`,
+        ContentType: "image/png",
+        Body: qrCodeBuffer,
+    };
+    return await s3.upload(params).promise();
+}

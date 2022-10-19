@@ -58,8 +58,9 @@ export const createUser = async (body: any) => {
     let message;
     let patientData;
     const user = await User.findOne({ where: { phoneNumber } });
+    let data;
     if (!user) {
-        const data = await User.create({
+        data = await User.create({
             firstName,
             middleName,
             lastName,
@@ -211,7 +212,7 @@ export const createUser = async (body: any) => {
         }
         message = 'User Updated Successfully';
     }
-    return { message, patientData };
+    return { message, patientData, data };
 };
 
 export const getAllUsers = async () =>
