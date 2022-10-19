@@ -26,7 +26,7 @@ export const handleCreateUser = async (
             return;
         }
         const role = await getRoleByName(DOCTOR);
-        if (roleId != role.id) {
+        if (roleId !== role.id) {
             res.status(200).json({ message: "User created successfully." });
             return;
         }
