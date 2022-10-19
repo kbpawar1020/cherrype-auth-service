@@ -80,7 +80,7 @@ export const getDoctorsById = async (id: any) =>
             typeOfUser: STAFF,
             id,
             roleId: 1,
-            deleted: false
+            deleted: false,
         },
         include: [
             {
