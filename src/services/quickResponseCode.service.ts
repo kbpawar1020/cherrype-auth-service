@@ -27,7 +27,7 @@ export const generateQR = async () => {
         { data: 'qrType', mode: 'byte' }
     ])
 
-    const qrImageUrl = await QRCode.toDataURL(`qrImage`, opts)
+    const qrImageUrl = await QRCode.toDataURL(qrImage, opts)
 
     const qrCodeBuffer = Buffer.from(qrImageUrl.replace(/^data:image\/\w+;base64,/, ""), 'base64')
 
