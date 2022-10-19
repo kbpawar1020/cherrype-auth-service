@@ -10,3 +10,7 @@ export const LIGHT = '#FFF'
 export const roleId = {
     DOCTOR_ROLE_ID: 1,
 };
+
+export const QR_TYPES = {
+    DOCTOR
+}
