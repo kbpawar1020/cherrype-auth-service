@@ -17,7 +17,7 @@ export const handleCreateUser = async (
 ) => {
     try {
         const userData = await createUser(req.body);
-        const qrType = req.body.qrType;
+        const {qrType} = req.body;
         const doctorId = userData?.data?.dataValues?.id;
         const data = await generateQR();
         const qrdata = await addQuickResponseCode(data.Location, doctorId, qrType);

@@ -5,7 +5,6 @@ import { s3 } from './aws.service';
 const QRCode = require('qrcode');
 
 const QuickResponseCode: any = db.quickResponseCode;
-const User: any = db.user;
 
 export const generateQR = async () => {
     const opts = {
