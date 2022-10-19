@@ -2,6 +2,8 @@ import { NextFunction, Request, Response } from 'express';
 import {
     addDoctorReview,
     getAllPatientCommentByDoctorId,
+    getDoctorRatingByUserId,
+    getDoctorTotalRating,
     getPatientReviewByDoctorId,
 } from '../services/review.service';
 
@@ -51,6 +53,34 @@ export const handleGetDoctorComment = async (
             pageNumber
         );
         res.status(200).json(commentData);
+    } catch (ex) {
+        next(ex);
+    }
+};
+
+export const handleGetDoctorAverageRating = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const avgRatingData = await getDoctorTotalRating(req.params.doctorId);
+        res.status(200).json(avgRatingData);
+    } catch (ex) {
+        next(ex);
+    }
+};
+export const handleGetDoctorRating = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const ratingData = await getDoctorRatingByUserId(
+            req.params.doctorId,
+            req.user
+        );
+        res.status(200).json(ratingData);
     } catch (ex) {
         next(ex);
     }
