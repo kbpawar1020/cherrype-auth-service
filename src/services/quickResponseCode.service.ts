@@ -6,7 +6,7 @@ const QRCode = require('qrcode');
 
 const QuickResponseCode: any = db.quickResponseCode;
 
-export const generateQR = async () => {
+export const generateQR = async (encodedDoctorId: any) => {
     const opts = {
         errorCorrectionLevel: 'H',
         type: 'terminal',
@@ -18,12 +18,7 @@ export const generateQR = async () => {
         },
     }
 
-    const qrImage = await QRCode.toString([
-        { data: 'doctorId', mode: 'byte' },
-        { data: 'qrType', mode: 'byte' }
-    ])
-
-    const qrImageUrl = await QRCode.toDataURL(qrImage, opts)
+    const qrImageUrl = await QRCode.toDataURL(encodedDoctorId, opts)
 
     const qrCodeBuffer = Buffer.from(qrImageUrl.replace(/^data:image\/\w+;base64,/, ""), 'base64')
 

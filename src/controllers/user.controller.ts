@@ -10,6 +10,8 @@ import {
     getAdminList,
 } from '../services/user.service';
 
+const base62x = require('base62x');
+
 export const handleCreateUser = async (
     req: Request,
     res: Response,
@@ -17,9 +19,10 @@ export const handleCreateUser = async (
 ) => {
     try {
         const userData = await createUser(req.body);
-        const {qrType} = req.body;
+        const { qrType } = req.body;
         const doctorId = userData?.data?.dataValues?.id;
-        const data = await generateQR();
+        const encodedDoctorId = base62x.encode(doctorId);
+        const data = await generateQR(encodedDoctorId);
         const qrdata = await addQuickResponseCode(data.Location, doctorId, qrType);
         res.status(200).json({ userData, data, qrdata });
     } catch (ex) {
