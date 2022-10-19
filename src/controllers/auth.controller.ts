@@ -195,9 +195,11 @@ export const handleGetCurrentUser = async (
             if (err || !userId) {
                 throw new NotAuthorizedError(err?.message ?? 'Unauthorized!');
             }
-            const currentUser = await getUser({ id: userId })
+            const currentUser = await getUser({ id: userId });
             if (currentUser.roleId === roleId.DOCTOR_ROLE_ID) {
-                currentUser.dataValues.avgRating = (await getDoctorTotalRating(currentUser.id)).avgRating
+                currentUser.dataValues.avgRating = (
+                    await getDoctorTotalRating(currentUser.id)
+                ).avgRating;
             }
             res.status(200).json(currentUser.dataValues);
         }

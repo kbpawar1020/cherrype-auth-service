@@ -15,6 +15,6 @@ export const auditColumns = {
     },
     deleted: {
         type: DataTypes.BOOLEAN,
-        defaultValue: false
+        defaultValue: false,
     },
 };

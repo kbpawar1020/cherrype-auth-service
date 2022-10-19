@@ -9,7 +9,7 @@ export const addDoctorReview = async (body: any, userId: any) => {
     const reviewData = await Review.findOne({
         where: {
             createdBy: userId,
-            deleted: false
+            deleted: false,
         },
         attributes: ['doctorId'],
     });
@@ -51,13 +51,23 @@ export const addDoctorReview = async (body: any, userId: any) => {
     return { returnMessage };
 };
 
-export const getDoctorTotalRating = async (doctorId: any) => await Review.findOne({
-    where: {
-        doctorId,
-    },
-    attributes: [[Sequelize.fn('AVG', Sequelize.col('rate')), 'avgRating']],
-    raw: true,
-});
+export const getDoctorTotalRating = async (doctorId: any) =>
+    await Review.findOne({
+        where: {
+            doctorId,
+        },
+        attributes: [[Sequelize.fn('AVG', Sequelize.col('rate')), 'avgRating']],
+        raw: true,
+    });
+
+export const getDoctorRatingByUserId = async (doctorId: any, userId: any) =>
+    await Review.findOne({
+        where: {
+            doctorId,
+            createdBy: userId,
+        },
+        raw: true,
+    });
 
 export const getPatientReviewByDoctorId = async (
     doctorId: any,
@@ -69,7 +79,7 @@ export const getPatientReviewByDoctorId = async (
         order: [['createdAt', 'DESC']],
         where: {
             doctorId,
-            deleted: false
+            deleted: false,
         },
         offset,
         limit: pageSize,
@@ -128,4 +138,4 @@ export const getAllPatientCommentByDoctorId = async (
         data.push(appointment);
     }
     return { doctorRatingData: data };
-};   
+};

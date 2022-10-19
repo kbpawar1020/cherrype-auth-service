@@ -365,6 +365,7 @@ export const getUserDetailsByUserIds = async (userIds: string[]) => {
             },
         ],
     });
+    console.log('sdmlksmdlksmdlsdmsldmsldsmdl', data);
     return data;
 };
 
