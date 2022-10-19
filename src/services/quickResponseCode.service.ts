@@ -1,12 +1,8 @@
 import db from '../models';
+import { DARK, LIGHT } from '../shared/constants/common-constants';
+import { s3 } from './uploadImage.service';
 
 const QRCode = require('qrcode');
-const S3 = require('aws-sdk/clients/s3');
-
-const s3 = new S3({
-    accessKeyId: process.env.AWS_ACCESS_KEY,
-    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
-});
 
 const QuickResponseCode: any = db.quickResponseCode
 
@@ -17,8 +13,8 @@ export const generateQR = async () => {
         quality: 0.95,
         margin: 1,
         color: {
-            dark: '#208698',
-            light: '#FFF',
+            DARK,
+            LIGHT
         },
     }
 

@@ -7,7 +7,7 @@ const fs = require('fs');
 
 const UserDetail: any = db.userDetail;
 
-const s3 = new S3({
+export const s3 = new S3({
     accessKeyId: process.env.AWS_ACCESS_KEY,
     secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
 });
