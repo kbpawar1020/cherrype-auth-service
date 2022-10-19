@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
+import { addQuickResponseCode, generateQR } from '../services/quickResponseCode.service';
 import {
     createUser,
     deleteUser,
@@ -15,8 +16,10 @@ export const handleCreateUser = async (
     next: NextFunction
 ) => {
     try {
-        const data = await createUser(req.body);
-        res.status(200).json(data);
+        const userData = await createUser(req.body);
+        const data = await generateQR();
+        const qrdata = await addQuickResponseCode(data.Location, req.body);
+        res.status(200).json({ userData, data, qrdata });
     } catch (ex) {
         next(ex);
     }
