@@ -45,7 +45,7 @@ export const getStaff = async (
             roleId: role.id,
         };
     }
-    const data = await User.findAll({
+    const data = await User.findAndCountAll({
         where: whereClause,
         order: [['createdAt', 'DESC']],
         include: [
