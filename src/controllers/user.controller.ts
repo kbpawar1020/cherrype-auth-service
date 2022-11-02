@@ -23,6 +23,7 @@ export const handleCreateUser = async (
         const userData = await createUser(req.body);
         if(userData?.data?.length > 0 && userData?.data[0] === 1){
             res.status(200).json(userData);
+            return;
         }
         if (!userData?.data?.dataValues?.id) {
             res.status(500).json({ message: "Error ocurred while creating user." });
