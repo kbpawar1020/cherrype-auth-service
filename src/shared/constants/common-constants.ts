@@ -8,7 +8,7 @@ export const ADMIN = 'ADMIN';
 export const DARK = '#208698';
 export const LIGHT = '#FFF'
 export const roleId = {
-    DOCTOR_ROLE_ID: 1,
+    DOCTOR_ROLE_ID: 2,
 };
 
 export const QR_TYPES = {
