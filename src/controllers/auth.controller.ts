@@ -223,7 +223,7 @@ export const handleGetCurrentUserPermission = async (
             const currentUser = await getUser({ id: userId });
             const currentUserPermission = await getCurrentUserPermission(currentUser.roleId);
             currentUserPermission.forEach((element: any) => {
-                permission.push({ value: element.permission.value })
+                permission.push(element.permission.value)
             });
             res.status(200).json(permission);
         }
