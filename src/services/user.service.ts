@@ -6,8 +6,7 @@ import {
     STAFF,
     PATIENT,
     DOCTOR,
-    ADMIN,
-    roleId,
+    ADMIN
 } from '../shared/constants/common-constants';
 import { getRoleByName } from './role.service';
 
@@ -16,7 +15,6 @@ const UserDetail: any = db.userDetail;
 const Patient: any = db.patient;
 const Staff: any = db.staff;
 const Doctor: any = db.doctor;
-const Role: any = db.role;
 const Permission: any = db.permission;
 const RolePermission: any = db.rolePermission;
 
