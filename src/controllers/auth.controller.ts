@@ -10,6 +10,7 @@ import {
 } from '../services/user-otp.service';
 import {
     findOrCreateUser,
+    getCurrentUserPermission,
     getUser,
     getUserByEmailId,
 } from '../services/user.service';
@@ -205,3 +206,22 @@ export const handleGetCurrentUser = async (
         }
     )(req, res, next);
 };
+
+export const handleGetCurrentUserPermission = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    passport.authenticate(
+        'jwt',
+        { session: false },
+        async (err: any, userId: any) => {
+            if (err || !userId) {
+                throw new NotAuthorizedError(err?.message ?? 'Unauthorized!');
+            }
+            const currentUser = await getUser({ id: userId });
+            const currentUserPermission = await getCurrentUserPermission(currentUser.roleId);
+            res.status(200).json(currentUserPermission);
+        }
+    )(req, res, next);
+}

@@ -27,4 +27,5 @@ export const ROUTES = {
     TOKEN_REFRESH: '/token/refresh',
     CURRENT_USER: '/currentuser',
     FORGOT_PASSWORD: '/forgot-password',
+    CURRENT_USER_PERMISSION: '/currentuser/permission'
 };

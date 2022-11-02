@@ -45,6 +45,12 @@ db.permission.belongsToMany(db.role, { through: db.rolePermission });
 db.role.hasMany(db.user);
 db.user.belongsTo(db.role);
 
+db.permission.hasMany(db.rolePermission);
+db.rolePermission.belongsTo(db.permission);
+
+db.role.hasMany(db.rolePermission);
+db.rolePermission.belongsTo(db.role);
+
 db.user.hasOne(db.staff);
 db.staff.belongsTo(db.user, { foreignKey: 'userId' });
 db.user.hasOne(db.userDetail);
