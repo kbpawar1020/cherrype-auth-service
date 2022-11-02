@@ -219,9 +219,13 @@ export const handleGetCurrentUserPermission = async (
             if (err || !userId) {
                 throw new NotAuthorizedError(err?.message ?? 'Unauthorized!');
             }
+            const permission: any[] = []
             const currentUser = await getUser({ id: userId });
             const currentUserPermission = await getCurrentUserPermission(currentUser.roleId);
-            res.status(200).json(currentUserPermission);
+            currentUserPermission.forEach((element: any) => {
+                permission.push({ value: element.permission.value })
+            });
+            res.status(200).json(permission);
         }
     )(req, res, next);
 }
