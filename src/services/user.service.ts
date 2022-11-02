@@ -233,19 +233,17 @@ export const getUser = async (filter: WhereOptions) =>
         ],
     });
 
-export const getCurrentUserPermission = async (roleId: any) => {
-    return await RolePermission.findAll({
-        deleted: false,
-        where: {
-            roleId
-        },
-        include: [
-            {
-                model: Permission,
-            }
-        ],
-    })
-}
+export const getCurrentUserPermission = async (roleId: any) => await RolePermission.findAll({
+    deleted: false,
+    where: {
+        roleId
+    },
+    include: [
+        {
+            model: Permission,
+        }
+    ],
+})
 
 export const getUserDetails = async (filter: WhereOptions) => {
     let patientsDataResponse;
