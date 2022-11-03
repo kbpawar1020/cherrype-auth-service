@@ -6,7 +6,7 @@ import {
     STAFF,
     PATIENT,
     DOCTOR,
-    ADMIN,
+    ADMIN
 } from '../shared/constants/common-constants';
 import { getRoleByName } from './role.service';
 
@@ -15,6 +15,8 @@ const UserDetail: any = db.userDetail;
 const Patient: any = db.patient;
 const Staff: any = db.staff;
 const Doctor: any = db.doctor;
+const Permission: any = db.permission;
+const RolePermission: any = db.rolePermission;
 
 export const createUser = async (body: any) => {
     const {
@@ -230,6 +232,18 @@ export const getUser = async (filter: WhereOptions) =>
             },
         ],
     });
+
+export const getCurrentUserPermission = async (roleId: any) => await RolePermission.findAll({
+    deleted: false,
+    where: {
+        roleId
+    },
+    include: [
+        {
+            model: Permission,
+        }
+    ],
+})
 
 export const getUserDetails = async (filter: WhereOptions) => {
     let patientsDataResponse;
