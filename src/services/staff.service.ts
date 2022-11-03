@@ -76,7 +76,7 @@ export const getStaff = async (
 
 export const getDoctorsById = async (id: any) => {
     const role = await getRoleByName(DOCTOR);
-    let whereClause: WhereOptions = {
+    const whereClause: WhereOptions = {
         typeOfUser: STAFF,
         deleted: false,
         id,
