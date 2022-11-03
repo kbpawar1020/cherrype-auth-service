@@ -13,6 +13,7 @@ const Staff: any = db.staff;
 const User: any = db.user;
 const UserDetail: any = db.userDetail;
 const Doctor: any = db.doctor;
+const QuickResponseCode: any = db.quickResponseCode;
 
 export const getStaff = async (
     roleType: string,
@@ -58,6 +59,9 @@ export const getStaff = async (
             {
                 model: Doctor,
             },
+            {
+                model: QuickResponseCode
+            },
         ],
         offset,
         limit: pageSize,
@@ -87,6 +91,9 @@ export const getDoctorById = async (id: any) => await User.findOne({
         },
         {
             model: Doctor,
+        },
+        {
+            model: QuickResponseCode
         },
     ],
 })

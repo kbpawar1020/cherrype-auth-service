@@ -58,4 +58,7 @@ db.userDetail.belongsTo(db.user, { foreignKey: 'userId' });
 db.user.hasOne(db.doctor);
 db.doctor.belongsTo(db.user, { foreignKey: 'userId' });
 
+db.user.hasMany(db.quickResponseCode, { foreignKey: "doctorId" });
+db.quickResponseCode.belongsTo(db.user, { foreignKey: "doctorId" })
+
 export default db;

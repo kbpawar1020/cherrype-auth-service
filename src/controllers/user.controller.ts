@@ -40,7 +40,7 @@ export const handleCreateUser = async (
             const s3UploadResponse = await uploadQuickResponseCodeToS3(`QR-${doctorId}`, qrCodeBuffer);
             if (s3UploadResponse?.Location) {
                 await addQuickResponseCode(s3UploadResponse.Location, doctorId, QR_TYPES.DOCTOR);
-                res.status(200).json({ userData, s3UploadResponse });
+                res.status(200).json({ userData });
                 return;
             }
         }
