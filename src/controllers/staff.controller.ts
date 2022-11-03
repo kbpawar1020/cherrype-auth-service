@@ -2,7 +2,7 @@ import { NextFunction, Request, Response } from 'express';
 import {
     getStaff,
     getDoctorBasedOnFilter,
-    getDoctorsById,
+    getDoctorById,
     getPracticeStaffByDoctorId,
 } from '../services/staff.service';
 
@@ -29,7 +29,7 @@ export const getDoctorDetailsById = async (
 ) => {
     try {
         const { id } = req.params;
-        const data = await getDoctorsById(id);
+        const data = await getDoctorById(id);
         res.status(200).json({ data });
     } catch (ex) {
         next(ex);
