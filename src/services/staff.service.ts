@@ -74,24 +74,22 @@ export const getStaff = async (
     return data;
 };
 
-export const getDoctorById = async (id: any) => {
-    return await User.findOne({
-        where: {
-            id
+export const getDoctorById = async (id: any) => await User.findOne({
+    where: {
+        id
+    },
+    include: [
+        {
+            model: Staff,
         },
-        include: [
-            {
-                model: Staff,
-            },
-            {
-                model: UserDetail,
-            },
-            {
-                model: Doctor,
-            },
-        ],
-    });
-}
+        {
+            model: UserDetail,
+        },
+        {
+            model: Doctor,
+        },
+    ],
+})
 
 
 export const getPracticeStaffByDoctorId = async (
