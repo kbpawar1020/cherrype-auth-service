@@ -21,7 +21,7 @@ export const handleCreateUser = async (
     try {
         const { roleId } = req.body;
         const userData = await createUser(req.body);
-        if(userData?.data?.length > 0 && userData?.data[0] === 1){
+        if (userData?.data?.length > 0 && userData?.data[0] === 1) {
             res.status(200).json(userData);
             return;
         }
@@ -40,7 +40,7 @@ export const handleCreateUser = async (
             const s3UploadResponse = await uploadQuickResponseCodeToS3(`QR-${doctorId}`, qrCodeBuffer);
             if (s3UploadResponse?.Location) {
                 await addQuickResponseCode(s3UploadResponse.Location, doctorId, QR_TYPES.DOCTOR);
-                res.status(200).json({ userData });
+                res.status(200).json({ userData, s3UploadResponse });
                 return;
             }
         }
