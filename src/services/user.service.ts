@@ -125,7 +125,7 @@ export const createUser = async (body: any) => {
         message = 'User added successfully';
     }
     if (user) {
-        await User.update(
+        data = await User.update(
             {
                 firstName,
                 middleName,
@@ -144,7 +144,7 @@ export const createUser = async (body: any) => {
 
         await UserDetail.update(
             {
-                userId: user.userId,
+                userId: user.id,
                 gender,
                 profilePicture,
                 addressLine1,
