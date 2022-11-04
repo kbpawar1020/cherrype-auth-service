@@ -30,26 +30,3 @@ export const handleRegisterNewUser = async (
         next(ex);
     }
 }
-
-// export const handlePerformRegistration = async (
-//     req: Request,
-//     res: Response,
-//     next: NextFunction
-// ) => {
-//     try {
-//         const { code } = req.params;
-
-//         const secret: JWT.Secret = String(JWT_SECRET_FOR_REFRESH_TOKEN);
-//         const options: JWT.VerifyOptions = {
-//             algorithms: ['HS256'],
-//             issuer: JWT_ISSUER,
-//             audience: BASE_URL
-//         }
-//         JWT.verify(code, secret, options, async function (err: any, decoded: any) {
-//             console.log("Entered in POST CALL!!!                        ")
-//         });
-//     }
-//     catch (ex) {
-//         next(ex);
-//     }
-// }
