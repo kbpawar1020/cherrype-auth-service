@@ -14,7 +14,7 @@ export const handleRegisterNewUser = async (
         const specializations = SPECIALIZATION;
         res.render('user-registration-form', {
             locals: {
-                newUserAccountSuccessMessage: 'Form Submitted Successfully',
+                newUserAccountSuccessMessage: '',
                 linkErrorMessage: '',
                 errorMessage: '',
                 hospitalNames,
