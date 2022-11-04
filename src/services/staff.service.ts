@@ -13,6 +13,7 @@ const Staff: any = db.staff;
 const User: any = db.user;
 const UserDetail: any = db.userDetail;
 const Doctor: any = db.doctor;
+const QuickResponseCode: any = db.quickResponseCode;
 
 export const getStaff = async (
     roleType: string,
@@ -57,6 +58,11 @@ export const getStaff = async (
             },
             {
                 model: Doctor,
+                include: [
+                    {
+                        model: QuickResponseCode
+                    },
+                ]
             },
         ],
         offset,
@@ -74,26 +80,28 @@ export const getStaff = async (
     return data;
 };
 
-export const getDoctorsById = async (id: any) =>
-    await User.findAll({
-        where: {
-            typeOfUser: STAFF,
-            id,
-            roleId: 1,
-            deleted: false,
+export const getDoctorById = async (id: any) => await User.findOne({
+    where: {
+        id
+    },
+    include: [
+        {
+            model: Staff,
         },
-        include: [
-            {
-                model: Staff,
-            },
-            {
-                model: UserDetail,
-            },
-            {
-                model: Doctor,
-            },
-        ],
-    });
+        {
+            model: UserDetail,
+        },
+        {
+            model: Doctor,
+            include: [
+                {
+                    model: QuickResponseCode
+                },
+            ]
+        },
+    ],
+})
+
 
 export const getPracticeStaffByDoctorId = async (
     pageSize: number,

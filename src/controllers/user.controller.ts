@@ -21,13 +21,17 @@ export const handleCreateUser = async (
     try {
         const { roleId } = req.body;
         const userData = await createUser(req.body);
+        if (userData?.data?.length > 0 && userData?.data[0] === 1) {
+            res.status(200).json(userData);
+            return;
+        }
         if (!userData?.data?.dataValues?.id) {
             res.status(500).json({ message: "Error ocurred while creating user." });
             return;
         }
         const role = await getRoleByName(DOCTOR);
         if (roleId !== role.id) {
-            res.status(200).json({ message: "User created successfully." });
+            res.status(200).json(userData);
             return;
         }
         const doctorId = userData?.data?.dataValues?.id;
