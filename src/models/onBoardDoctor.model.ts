@@ -2,8 +2,8 @@ import { DataTypes, Sequelize } from "sequelize";
 import { auditColumns } from "../shared/utils/sequelize-model-helper";
 
 /* eslint @typescript-eslint/no-unused-vars: "off" */
-const RegistrationModel = (sequelize: Sequelize, _Sequelize: any) => {
-    const Registration = sequelize.define('registration', {
+const OnBoardDoctorModel = (sequelize: Sequelize, _Sequelize: any) => {
+    const OnBoardDoctor = sequelize.define('registration', {
         id: {
             type: DataTypes.UUID,
             defaultValue: DataTypes.UUIDV4,
@@ -21,8 +21,8 @@ const RegistrationModel = (sequelize: Sequelize, _Sequelize: any) => {
         email: {
             type: DataTypes.STRING,
         },
-        hospitalName: {
-            type: DataTypes.STRING,
+        hospitalId: {
+            type: DataTypes.UUID,
         },
         specialization: {
             type: DataTypes.STRING,
@@ -36,7 +36,7 @@ const RegistrationModel = (sequelize: Sequelize, _Sequelize: any) => {
         city: {
             type: DataTypes.STRING,
         },
-        pinCode: {
+        pincode: {
             type: DataTypes.INTEGER,
         },
         state: {
@@ -45,9 +45,39 @@ const RegistrationModel = (sequelize: Sequelize, _Sequelize: any) => {
         country: {
             type: DataTypes.STRING,
         },
+        accountNumber: {
+            type: DataTypes.STRING,
+        },
+        accountNumberFilePath: {
+            type: DataTypes.STRING,
+        },
+        ifsc: {
+            type: DataTypes.STRING,
+        },
+        ifscFilePath: {
+            type: DataTypes.STRING,
+        },
+        registrationDetail: {
+            type: DataTypes.STRING,
+        },
+        registrationDetailFilePath: {
+            type: DataTypes.STRING,
+        },
+        pancard: {
+            type: DataTypes.STRING,
+        },
+        pancardFilePath: {
+            type: DataTypes.STRING,
+        },
+        shopAct: {
+            type: DataTypes.STRING,
+        },
+        shopActFilePath: {
+            type: DataTypes.STRING,
+        },
         ...auditColumns,
     });
-    return Registration;
+    return OnBoardDoctor;
 }
 
-export default RegistrationModel;
+export default OnBoardDoctorModel;

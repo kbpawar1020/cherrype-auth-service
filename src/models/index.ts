@@ -11,7 +11,7 @@ import PatientModel from './patients.model';
 import DoctorModel from './doctor.model';
 import ReviewModel from './review.model';
 import QuickResponseCodeModel from './quick-response-code.model';
-import RegistrationModel from './registration.model';
+import OnBoardDoctorModel from './onBoardDoctor.model';
 
 const sequelize = new Sequelize(config.DB, config.USER, config.PASSWORD, {
     host: config.HOST,
@@ -38,7 +38,7 @@ const db = {
     doctor: DoctorModel(sequelize, Sequelize),
     review: ReviewModel(sequelize, Sequelize),
     quickResponseCode: QuickResponseCodeModel(sequelize, Sequelize),
-    registration:RegistrationModel(sequelize, Sequelize),
+    onBoardDoctor:OnBoardDoctorModel(sequelize, Sequelize),
 };
 
 db.role.belongsToMany(db.permission, { through: db.rolePermission });
