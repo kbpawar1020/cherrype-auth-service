@@ -1,9 +1,7 @@
-var axios = require('axios');
-var data = '';
-
+let axios = require('axios');
 
 export const getHospitalList = async () => {
-    var config = {
+    let config = {
         method: 'get',
         url: `${process.env.BOOKING_SERVICE_URL}/master-data/hospitals/`,
         headers: {

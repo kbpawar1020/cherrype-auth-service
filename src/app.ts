@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import passport from 'passport';
+import path from 'path';
 import { BASE_ROUTES, BASE_URL } from './shared/constants/url';
 import healthCheckRouter from './routes/health-check.route';
 import authRouter from './routes/auth.route';
@@ -10,7 +11,6 @@ import roleRouter from './routes/role.route';
 import uploadImageRouter from './routes/uploadImage.route';
 import reviewRouter from './routes/review.route';
 import registrationRouter from './routes/registration.route';
-import path from 'path';
 
 const {
     verifyAuth,

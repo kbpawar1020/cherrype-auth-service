@@ -1,11 +1,7 @@
 import { NextFunction, Request, Response } from 'express';
-import JWT from 'jsonwebtoken';
-import { JWT_ISSUER, JWT_SECRET_FOR_REFRESH_TOKEN } from '../config/env.config';
 import { getHospitalList } from '../services/booking-service.service';
 import { SPECIALIZATION } from '../shared/constants/common-constants';
-import { BASE_URL } from '../shared/constants/url';
-
-const es6Renderer = require('express-es6-template-engine');
+// const es6Renderer = require('express-es6-template-engine');
 
 export const handleRegisterNewUser = async (
     req: Request,
@@ -15,7 +11,7 @@ export const handleRegisterNewUser = async (
     try {
         const hospitals = await getHospitalList();
         const hospitalNames = hospitals?.data?.data?.map((item: any) => item.name);
-        let specializations = SPECIALIZATION;
+        const specializations = SPECIALIZATION;
         res.render('user-registration-form', {
             locals: {
                 newUserAccountSuccessMessage: 'Form Submitted Successfully',
