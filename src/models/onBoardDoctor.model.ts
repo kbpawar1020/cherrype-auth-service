@@ -57,7 +57,7 @@ const OnBoardDoctorModel = (sequelize: Sequelize, _Sequelize: any) => {
         ifscFilePath: {
             type: DataTypes.STRING,
         },
-        registrationDetail: {
+        registrationNumber: {
             type: DataTypes.STRING,
         },
         registrationDetailFilePath: {
@@ -69,7 +69,7 @@ const OnBoardDoctorModel = (sequelize: Sequelize, _Sequelize: any) => {
         pancardFilePath: {
             type: DataTypes.STRING,
         },
-        shopAct: {
+        shopActNumber: {
             type: DataTypes.STRING,
         },
         shopActFilePath: {
