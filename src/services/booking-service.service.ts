@@ -1,4 +1,4 @@
-let axios = require('axios');
+const axios = require('axios');
 
 export const getHospitalList = async () => {
     const config = {
