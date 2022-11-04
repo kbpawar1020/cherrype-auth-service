@@ -75,6 +75,9 @@ const OnBoardDoctorModel = (sequelize: Sequelize, _Sequelize: any) => {
         shopActFilePath: {
             type: DataTypes.STRING,
         },
+        status:{
+            type: DataTypes.STRING,
+        },
         ...auditColumns,
     });
     return OnBoardDoctor;
