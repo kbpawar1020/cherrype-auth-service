@@ -45,7 +45,7 @@ const RegistrationModel = (sequelize: Sequelize, _Sequelize: any) => {
         country: {
             type: DataTypes.STRING,
         },
-       ...auditColumns,
+        ...auditColumns,
     });
     return Registration;
 }
