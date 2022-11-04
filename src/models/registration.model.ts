@@ -1,6 +1,7 @@
 import { DataTypes, Sequelize } from "sequelize";
 import { auditColumns } from "../shared/utils/sequelize-model-helper";
 
+/* eslint @typescript-eslint/no-unused-vars: "off" */
 const RegistrationModel = (sequelize: Sequelize, _Sequelize: any) => {
     const Registration = sequelize.define('registration', {
         id: {
