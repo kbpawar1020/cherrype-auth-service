@@ -58,9 +58,11 @@ export const getStaff = async (
             },
             {
                 model: Doctor,
-            },
-            {
-                model: QuickResponseCode
+                include: [
+                    {
+                        model: QuickResponseCode
+                    },
+                ]
             },
         ],
         offset,
@@ -91,9 +93,11 @@ export const getDoctorById = async (id: any) => await User.findOne({
         },
         {
             model: Doctor,
-        },
-        {
-            model: QuickResponseCode
+            include: [
+                {
+                    model: QuickResponseCode
+                },
+            ]
         },
     ],
 })
