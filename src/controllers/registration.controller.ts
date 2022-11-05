@@ -30,3 +30,22 @@ export const handleRegisterNewUser = async (
         next(ex);
     }
 }
+
+export const handlePerformOnboardDoctorRegistrationForm = async (req: Request, res: Response, next: NextFunction) => {
+    const hospitals = await getHospitalList();
+    const hospitalNames = hospitals?.data?.data?.map((item: any) => item.name);
+    const specializations = SPECIALIZATION;
+    res.render('user-registration-form', {
+        locals: {
+            newUserAccountSuccessMessage: 'Registration Request ',
+            linkErrorMessage: '',
+            errorMessage: '',
+            hospitalNames,
+            emailId: '',
+            mobileNumberValue: '',
+            firstName: '',
+            lastName: '',
+            specializations
+        }
+    });
+}
