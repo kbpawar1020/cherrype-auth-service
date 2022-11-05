@@ -52,158 +52,115 @@ export const createUser = async (body: any) => {
         pgKeyId,
         pgKeySecrete,
         pgAccountId,
+        panNumber,
+        aadharNumber    
     } = body;
-    let hashedPassword = '';
-    if (password) {
-        hashedPassword = await getPasswordHash(password);
-    }
-    let message;
-    let patientData;
-    const user = await User.findOne({ where: { phoneNumber } });
-    let data;
-    if (!user) {
-        data = await User.create({
-            firstName,
-            middleName,
-            lastName,
-            phoneNumber,
-            email,
-            password: hashedPassword,
-            roleId,
-            typeOfUser,
-            active,
-            deleted: false,
-        });
-        await UserDetail.create({
-            userId: data.id,
-            gender,
-            profilePicture,
-            addressLine1,
-            addressLine2,
-            city,
-            pinCode: Number(pinCode),
-            state,
-            country,
-            dob,
-            maritalStatus,
-            emergencyContact,
-            deleted: false,
-        });
-
-        if (typeOfUser === PATIENT) {
-            patientData = await Patient.create({
-                userId: data.id,
-                bloodGroup,
-                height,
-                weight,
-                deleted: false,
-            });
+        let hashedPassword = '';
+        if (password) {
+            hashedPassword = await getPasswordHash(password);
         }
-
-        if (typeOfUser === STAFF) {
-            await Staff.create({
+        let message;
+        let patientData;
+        const user = await User.findOne({ where: { phoneNumber } });
+        let data;
+        if (!user) {
+            data = await User.create({
+                    firstName,
+                    middleName,
+                    lastName,
+                    phoneNumber,
+                    email,
+                    password: hashedPassword,
+                    roleId,
+                    typeOfUser,
+                    active,
+                    deleted: false,
+                });
+                await UserDetail.create({
                 userId: data.id,
-                specialization,
-                yearsOfExperience,
-                imaNo,
-                doctorId,
-                deleted: false,
-            });
-        }
-        const role = await getRoleByName(DOCTOR);
-        if (roleId === role.id) {
-            await Doctor.create({
-                userId: data.id,
-                consultationFee,
-                followUpFee,
-                pgKeyId,
-                pgKeySecrete,
-                pgAccountId,
-                deleted: false,
-            });
-        }
-        message = 'User added successfully';
-    }
-    if (user) {
-        data = await User.update(
-            {
-                firstName,
-                middleName,
-                lastName,
-                phoneNumber,
-                email,
-                roleId,
-                active,
-            },
-            {
-                where: {
-                    id: user.id,
-                },
-            }
-        );
-
-        await UserDetail.update(
-            {
-                userId: user.id,
                 gender,
                 profilePicture,
                 addressLine1,
                 addressLine2,
                 city,
+                pinCode: Number(pinCode),
                 state,
                 country,
                 dob,
                 maritalStatus,
                 emergencyContact,
-            },
-            {
-                where: {
-                    userId: user.id,
-                },
-            }
-        );
-
-        if (typeOfUser === PATIENT) {
-            patientData = await Patient.update(
-                {
-                    userId: user.id,
+                panNumber:panNumber||'',
+                aadharNumber:aadharNumber||'',
+                deleted: false,
+            });
+    
+            if (typeOfUser === PATIENT) {
+                patientData = await Patient.create({
+                    userId: data.id,
                     bloodGroup,
                     height,
                     weight,
-                },
-                {
-                    where: {
-                        userId: user.id,
-                    },
-                }
-            );
-        }
-        if (typeOfUser === STAFF) {
-            await Staff.update(
-                {
-                    userId: user.id,
+                    deleted: false,
+                });
+            }
+    
+            if (typeOfUser === STAFF) {
+                await Staff.create({
+                    userId: data.id,
                     specialization,
                     yearsOfExperience,
                     imaNo,
                     doctorId,
+                    deleted: false,
+                });
+            }
+                const role = await getRoleByName(DOCTOR);
+                if (roleId === role.id) {
+                    await Doctor.create({
+                        userId: data.id,
+                        consultationFee,
+                        followUpFee,
+                        pgKeyId,
+                        pgKeySecrete,
+                        pgAccountId,
+                        deleted: false,
+                    });
+                }
+            message = 'User added successfully';
+        }
+        if (user) {
+            data = await User.update(
+                {
+                    firstName,
+                    middleName,
+                    lastName,
+                    phoneNumber,
+                    email,
+                    roleId,
+                    active,
                 },
                 {
                     where: {
-                        userId: user.id,
+                        id: user.id,
                     },
                 }
             );
-        }
-        const role = await getRoleByName(DOCTOR);
-        if (roleId === role.id) {
-            await Doctor.update(
+    
+            await UserDetail.update(
                 {
                     userId: user.id,
-                    consultationFee,
-                    followUpFee,
-                    pgKeyId,
-                    pgKeySecrete,
-                    pgAccountId,
+                    gender,
+                    profilePicture,
+                    addressLine1,
+                    addressLine2,
+                    city,
+                    state,
+                    country,
+                    dob,
+                    maritalStatus,
+                    emergencyContact,
+                    panNumber:panNumber||'',
+                    aadharNumber:aadharNumber||'',
                 },
                 {
                     where: {
@@ -211,10 +168,59 @@ export const createUser = async (body: any) => {
                     },
                 }
             );
+    
+            if (typeOfUser === PATIENT) {
+                patientData = await Patient.update(
+                    {
+                        userId: user.id,
+                        bloodGroup,
+                        height,
+                        weight,
+                    },
+                    {
+                        where: {
+                            userId: user.id,
+                        },
+                    }
+                );
+            }
+            if (typeOfUser === STAFF) {
+                await Staff.update(
+                    {
+                        userId: user.id,
+                        specialization,
+                        yearsOfExperience,
+                        imaNo,
+                        doctorId,
+                    },
+                    {
+                        where: {
+                            userId: user.id,
+                        },
+                    }
+                );
+            }
+            const role = await getRoleByName(DOCTOR);
+            if (roleId === role.id) {
+                await Doctor.update(
+                    {
+                        userId: user.id,
+                        consultationFee,
+                        followUpFee,
+                        pgKeyId,
+                        pgKeySecrete,
+                        pgAccountId,
+                    },
+                    {
+                        where: {
+                            userId: user.id,
+                        },
+                    }
+                );
+            }
+            message = 'User Updated Successfully';
         }
-        message = 'User Updated Successfully';
-    }
-    return { message, patientData, data };
+        return { message, patientData, data };        
 };
 
 export const getAllUsers = async () =>
