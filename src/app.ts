@@ -10,7 +10,7 @@ import staffRouter from './routes/staff.route';
 import roleRouter from './routes/role.route';
 import uploadImageRouter from './routes/uploadImage.route';
 import reviewRouter from './routes/review.route';
-import registrationRouter from './routes/registration.route';
+import registrationRouter from './routes/on-board.route';
 
 const {
     verifyAuth,

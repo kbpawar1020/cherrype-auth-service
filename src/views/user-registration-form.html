@@ -78,7 +78,7 @@
                 <h4 class="login-title">Register</h4>
             </div>
             <form id="loginForm" class="formFields" method="POST" enctype="application/x-www-form-urlencoded">
-                <input type="hidden" name="state" value="00000000000000" />
+                <input type="hidden" name="state" value=${state} />
                 <input type="hidden" name="response_type" value="code" />
                 <div class="flex">
                     <div class="form-group">
@@ -100,7 +100,7 @@
                         <select type="text" id="selectNumber" class="form-control input-lg"
                             placeholder="Enter Hospital Name" name="hospitalNames" value="${hospitalNames}">
                                 ${hospitalNames.map(hospital => `
-                                  <option value="${hospital}">${hospital}</option>
+                                  <option value="${hospital.id}">${hospital.name}</option>
                                 `).join('')}                              
                             
                         </select>
@@ -120,39 +120,39 @@
                 <div class="flex">
                     <div class="form-group">
                         <label>Address Line 1</label>
-                        <input type="text" id="firstName" class="form-control input-lg" placeholder="Enter Address Line 1"
-                            name="firstName" value="${firstName}" />
+                        <input type="text" id="address1" class="form-control input-lg" placeholder="Enter Address Line 1"
+                            name="address1" value="${address1}" />
                     </div>
                     <div class="form-group">
                         <label>Address Line 2</label>
-                        <input type="text" id="lastName" class="form-control input-lg" placeholder="Enter Address Line 2"
-                            name="lastName" value="${lastName}" />
+                        <input type="text" id="address2" class="form-control input-lg" placeholder="Enter Address Line 2"
+                            name="address2" value="${address2}" />
                     </div>
                 </div>
 
                 <div class="flex">
                     <div class="form-group">
                         <label>City</label>
-                        <input type="text" id="firstName" class="form-control input-lg" placeholder="Enter City Name"
-                            name="firstName" value="${firstName}" />
+                        <input type="text" id="city" class="form-control input-lg" placeholder="Enter City Name"
+                            name="city" value="${city}" />
                     </div>
                     <div class="form-group">
                         <label>State</label>
-                        <input type="text" id="lastName" class="form-control input-lg" placeholder="Enter State Name"
-                            name="lastName" value="${lastName}" />
+                        <input type="text" id="state" class="form-control input-lg" placeholder="Enter State Name"
+                            name="state" value="${state}" />
                     </div>
                 </div>
 
                 <div class="flex">
                     <div class="form-group">
                         <label>Country</label>
-                        <input type="text" id="firstName" class="form-control input-lg" placeholder="Enter Country"
-                            name="firstName" value="${firstName}" />
+                        <input type="text" id="country" class="form-control input-lg" placeholder="Enter Country"
+                            name="country" value="${country}" />
                     </div>
                     <div class="form-group">
                         <label>Pin Code</label>
-                        <input type="text" id="lastName" class="form-control input-lg" placeholder="Enter Pincode Name"
-                            name="lastName" value="${lastName}" />
+                        <input type="text" id="pincode" class="form-control input-lg" placeholder="Enter Pincode Name"
+                            name="pincode" value="${pincode}" />
                     </div>
                 </div>
                 <div class="flex">
@@ -168,6 +168,15 @@
                             name="mobileNumber" maxlength="13" title="Enter correct mobile number" required />
                     </div>
                 </div>
+
+                <div class="flex">
+                    <div class="form-group">
+                        <label>Avg Ticket size</label>
+                        <input type="text" id="avgTicketSize" value="${avgTicketSize}" class="form-control input-lg"
+                            placeholder="Enter Avg Ticket Size" name="avgTicketSize" />
+                    </div>
+                </div>
+
                 <div class="toc">
                     <input type="checkbox" id="toc" name="toc" onclick="terms_changed(this)">
                     <label for="toc">I agree with the <span><a target="_blank"

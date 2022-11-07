@@ -1,5 +1,5 @@
 import express from 'express';
-import { handlePerformOnboardDoctorRegistrationForm, handleRegisterNewUser } from '../controllers/registration.controller';
+import { handlePerformOnboardDoctorRegistrationForm, handleRegisterNewUser } from '../controllers/on-board.controller';
 import { EMPTY_ROUTE } from '../shared/constants/url';
 
 const registrationRouter = express.Router();

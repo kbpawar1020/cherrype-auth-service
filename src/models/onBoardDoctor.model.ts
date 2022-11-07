@@ -3,7 +3,7 @@ import { auditColumns } from "../shared/utils/sequelize-model-helper";
 
 /* eslint @typescript-eslint/no-unused-vars: "off" */
 const OnBoardDoctorModel = (sequelize: Sequelize, _Sequelize: any) => {
-    const OnBoardDoctor = sequelize.define('registration', {
+    const OnBoardDoctor = sequelize.define('onBoardDoctor', {
         id: {
             type: DataTypes.UUID,
             defaultValue: DataTypes.UUIDV4,
@@ -44,6 +44,9 @@ const OnBoardDoctorModel = (sequelize: Sequelize, _Sequelize: any) => {
         },
         country: {
             type: DataTypes.STRING,
+        },
+        avgTicketSize:{
+            type: DataTypes.FLOAT,
         },
         accountNumber: {
             type: DataTypes.STRING,
