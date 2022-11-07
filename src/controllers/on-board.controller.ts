@@ -50,7 +50,7 @@ export const handleDoctorOnboardBasicFormSubmit = async (req: Request, res: Resp
             where: { phoneNumber }
         });
         if (!user) {
-            await OnboardDoctorModel.create({
+            const onboardData = await OnboardDoctorModel.create({
                 firstName,
                 lastName,
                 hospitalId: hospitalNames,
@@ -64,7 +64,50 @@ export const handleDoctorOnboardBasicFormSubmit = async (req: Request, res: Resp
                 email,
                 phoneNumber
             })
-            res.status(200).json({ message: 'Onboard Form Submitted Successfully.' });
+            if (onboardData) {
+                res.render('doctor-onboard-basic-form', {
+                    locals: {
+                        successMessage: 'Form Submitted Successfully.',
+                        linkErrorMessage: '',
+                        errorMessage: '',
+                        hospitalNames,
+                        emailId: '',
+                        mobileNumberValue: '',
+                        firstName: '',
+                        lastName: '',
+                        specializations,
+                        address1: '',
+                        address2: '',
+                        city: '',
+                        state: '',
+                        country: '',
+                        pincode: '',
+                        avgTicketSize: ''
+                    }
+                });
+            }
+            else {
+                res.render('doctor-onboard-basic-form', {
+                    locals: {
+                        successMessage: '',
+                        linkErrorMessage: '',
+                        errorMessage: 'Error while registering your account, try again later',
+                        hospitalNames,
+                        emailId: '',
+                        mobileNumberValue: '',
+                        firstName: '',
+                        lastName: '',
+                        specializations,
+                        address1: '',
+                        address2: '',
+                        city: '',
+                        state: '',
+                        country: '',
+                        pincode: '',
+                        avgTicketSize: ''
+                    }
+                });
+            }
         }
     }
     catch (ex) {
