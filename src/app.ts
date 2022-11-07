@@ -47,7 +47,7 @@ app.use(BASE_ROUTES.REVIEW, verifyAuth, reviewRouter);
 app.use(BASE_ROUTES.ROLE, roleRouter);
 app.use(BASE_ROUTES.UPLOAD, uploadImageRouter);
 
-app.use(BASE_ROUTES.REGISTER, onBoardDoctorRouter);
+app.use(BASE_ROUTES.ONBOARD, onBoardDoctorRouter);
 app.use(errorHandler);
 
 export { app };
