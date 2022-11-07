@@ -117,7 +117,11 @@ export const handleDoctorOnboardBasicFormSubmit = async (req: Request, res: Resp
 
 export const handleGetOnboardData = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const onBoardList = await getOnboardDoctorList();
+        const pageSize = Number(req.query.pageSize) || 10;
+        const pageNumber = Number(req.query.pageNumber) || 1;
+        const onBoardList = await getOnboardDoctorList(
+            pageSize,
+            pageNumber);
         res.status(200).json(onBoardList);
     }
     catch (ex) {
