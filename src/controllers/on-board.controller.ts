@@ -5,7 +5,7 @@ import db from '../models';
 import { getOnboardDoctorList } from '../services/on-board.service';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
-export const handleRegisterNewUser = async (
+export const handleDoctorOnboardBasicFormRender  = async (
     req: Request,
     res: Response,
     next: NextFunction
