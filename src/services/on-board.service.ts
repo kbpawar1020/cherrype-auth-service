@@ -1,4 +1,5 @@
 import db from '../models';
+
 const OnboardDoctorModel: any = db.onboardDoctor;
 
 export const getOnboardDoctorList = async () => {
