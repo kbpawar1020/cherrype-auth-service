@@ -50,7 +50,7 @@ export const handlePerformOnboardDoctorRegistrationForm = async (req: Request, r
             where: { phoneNumber }
         });
         if (!user) {
-            const onBoardDetails = await OnBoardDoctorModel.create({
+            await OnBoardDoctorModel.create({
                 firstName,
                 lastName,
                 hospitalId: hospitalNames,
