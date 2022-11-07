@@ -1,4 +1,3 @@
-import JWT from 'jsonwebtoken';
 import { NextFunction, Request, Response } from 'express';
 import { getHospitalList } from '../services/booking-service.service';
 import { SPECIALIZATION } from '../shared/constants/common-constants';
@@ -65,7 +64,7 @@ export const handlePerformOnboardDoctorRegistrationForm = async (req: Request, r
                 email,
                 phoneNumber
             })
-            return onBoardDetails;
+            res.status(200).json({ message: 'Form Submitted.' });
         }
     }
     catch (ex) {
