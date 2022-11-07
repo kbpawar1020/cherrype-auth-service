@@ -2,9 +2,9 @@ import express from 'express';
 import { handlePerformOnboardDoctorRegistrationForm, handleRegisterNewUser } from '../controllers/on-board.controller';
 import { EMPTY_ROUTE } from '../shared/constants/url';
 
-const registrationRouter = express.Router();
+const onBoardDoctorRouter = express.Router();
 
-registrationRouter.get(EMPTY_ROUTE, handleRegisterNewUser);
-registrationRouter.post(EMPTY_ROUTE, handlePerformOnboardDoctorRegistrationForm)
+onBoardDoctorRouter.get(EMPTY_ROUTE, handleRegisterNewUser);
+onBoardDoctorRouter.post(EMPTY_ROUTE, handlePerformOnboardDoctorRegistrationForm)
 
-export default registrationRouter;
+export default onBoardDoctorRouter;

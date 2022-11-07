@@ -14,7 +14,7 @@ export const handleRegisterNewUser = async (
         console.log("hospitals", hospitals?.data?.data);
         const hospitalNames = hospitals?.data?.data?.map((item: any) => ({ name: item.name, id: item.id }));
         const specializations = SPECIALIZATION;
-        res.render('user-registration-form', {
+        res.render('doctor-on-board-form', {
             locals: {
                 newUserAccountSuccessMessage: '',
                 linkErrorMessage: '',
