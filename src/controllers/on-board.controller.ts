@@ -11,7 +11,6 @@ export const handleRegisterNewUser = async (
 ) => {
     try {
         const hospitals = await getHospitalList();
-        console.log("hospitals", hospitals?.data?.data);
         const hospitalNames = hospitals?.data?.data?.map((item: any) => ({ name: item.name, id: item.id }));
         const specializations = SPECIALIZATION;
         res.render('doctor-on-board-form', {
@@ -64,7 +63,7 @@ export const handlePerformOnboardDoctorRegistrationForm = async (req: Request, r
                 email,
                 phoneNumber
             })
-            res.status(200).json({ message: 'Form Submitted.' });
+            res.status(200).json({ message: 'Onboard Form Submitted Successfully.' });
         }
     }
     catch (ex) {
