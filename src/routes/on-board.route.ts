@@ -1,10 +1,11 @@
 import express from 'express';
-import { handlePerformOnboardDoctorRegistrationForm, handleRegisterNewUser } from '../controllers/on-board.controller';
-import { EMPTY_ROUTE } from '../shared/constants/url';
+import { handleGetOnboardData, handlePerformOnboardDoctorRegistrationForm, handleRegisterNewUser } from '../controllers/on-board.controller';
+import { EMPTY_ROUTE, GET_ONBOARDING_LIST, ONBOARD_FORM } from '../shared/constants/url';
 
 const onBoardDoctorRouter = express.Router();
 
-onBoardDoctorRouter.get(EMPTY_ROUTE, handleRegisterNewUser);
-onBoardDoctorRouter.post(EMPTY_ROUTE, handlePerformOnboardDoctorRegistrationForm)
+onBoardDoctorRouter.get(ONBOARD_FORM, handleRegisterNewUser);
+onBoardDoctorRouter.post(ONBOARD_FORM, handlePerformOnboardDoctorRegistrationForm);
+onBoardDoctorRouter.get(GET_ONBOARDING_LIST, handleGetOnboardData);
 
 export default onBoardDoctorRouter;

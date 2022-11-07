@@ -12,7 +12,7 @@ export const QR_TYPES = {
     DOCTOR
 }
 
-export const SPECIALIZATION = [
+export const SPECIALIZATIONS = [
     "Orthopedics",
     "Internal Medicine",
     "Obstetrics and Gynecology",

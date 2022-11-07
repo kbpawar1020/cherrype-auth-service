@@ -1,9 +1,10 @@
 import { NextFunction, Request, Response } from 'express';
 import { getHospitalList } from '../services/booking-service.service';
-import { SPECIALIZATION } from '../shared/constants/common-constants';
+import { SPECIALIZATIONS } from '../shared/constants/common-constants';
 import db from '../models';
+import { getOnboardDoctorList } from '../services/on-board.service';
 
-const OnBoardDoctorModel: any = db.onBoardDoctor;
+const OnboardDoctorModel: any = db.onboardDoctor;
 export const handleRegisterNewUser = async (
     req: Request,
     res: Response,
@@ -12,10 +13,10 @@ export const handleRegisterNewUser = async (
     try {
         const hospitals = await getHospitalList();
         const hospitalNames = hospitals?.data?.data?.map((item: any) => ({ name: item.name, id: item.id }));
-        const specializations = SPECIALIZATION;
-        res.render('doctor-on-board-form', {
+        const specializations = SPECIALIZATIONS;
+        res.render('doctor-onboard-basic-form', {
             locals: {
-                newUserAccountSuccessMessage: '',
+                successMessage: '',
                 linkErrorMessage: '',
                 errorMessage: '',
                 hospitalNames,
@@ -45,11 +46,11 @@ export const handlePerformOnboardDoctorRegistrationForm = async (req: Request, r
     const phoneNumber = req.body.mobileNumber;
     const state = req.body.state[1];
     try {
-        const user = await OnBoardDoctorModel.findOne({
+        const user = await OnboardDoctorModel.findOne({
             where: { phoneNumber }
         });
         if (!user) {
-            await OnBoardDoctorModel.create({
+            await OnboardDoctorModel.create({
                 firstName,
                 lastName,
                 hospitalId: hospitalNames,
@@ -65,6 +66,16 @@ export const handlePerformOnboardDoctorRegistrationForm = async (req: Request, r
             })
             res.status(200).json({ message: 'Onboard Form Submitted Successfully.' });
         }
+    }
+    catch (ex) {
+        next(ex);
+    }
+}
+
+export const handleGetOnboardData = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const onBoardList = await getOnboardDoctorList();
+        res.status(200).json(onBoardList);
     }
     catch (ex) {
         next(ex);

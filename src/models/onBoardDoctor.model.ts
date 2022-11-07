@@ -2,8 +2,8 @@ import { DataTypes, Sequelize } from "sequelize";
 import { auditColumns } from "../shared/utils/sequelize-model-helper";
 
 /* eslint @typescript-eslint/no-unused-vars: "off" */
-const OnBoardDoctorModel = (sequelize: Sequelize, _Sequelize: any) => {
-    const OnBoardDoctor = sequelize.define('onBoardDoctor', {
+const OnboardDoctorModel = (sequelize: Sequelize, _Sequelize: any) => {
+    const OnboardDoctor = sequelize.define('onboardDoctor', {
         id: {
             type: DataTypes.UUID,
             defaultValue: DataTypes.UUIDV4,
@@ -45,7 +45,7 @@ const OnBoardDoctorModel = (sequelize: Sequelize, _Sequelize: any) => {
         country: {
             type: DataTypes.STRING,
         },
-        avgTicketSize:{
+        avgTicketSize: {
             type: DataTypes.FLOAT,
         },
         accountNumber: {
@@ -66,10 +66,10 @@ const OnBoardDoctorModel = (sequelize: Sequelize, _Sequelize: any) => {
         registrationDetailFilePath: {
             type: DataTypes.STRING,
         },
-        pancard: {
+        panCard: {
             type: DataTypes.STRING,
         },
-        pancardFilePath: {
+        panCardFilePath: {
             type: DataTypes.STRING,
         },
         shopActNumber: {
@@ -78,12 +78,12 @@ const OnBoardDoctorModel = (sequelize: Sequelize, _Sequelize: any) => {
         shopActFilePath: {
             type: DataTypes.STRING,
         },
-        status:{
+        status: {
             type: DataTypes.STRING,
         },
         ...auditColumns,
     });
-    return OnBoardDoctor;
+    return OnboardDoctor;
 }
 
-export default OnBoardDoctorModel;
+export default OnboardDoctorModel;
