@@ -2,7 +2,7 @@ import { NextFunction, Request, Response } from 'express';
 import { getHospitalList } from '../services/booking-service.service';
 import { SPECIALIZATIONS } from '../shared/constants/common-constants';
 import db from '../models';
-import { getOnboardDoctorList } from '../services/on-board.service';
+import { getOnboardDoctorList, sendAdvanceFormViaEmail } from '../services/on-board.service';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
 export const handleDoctorOnboardBasicFormRender = async (
@@ -125,6 +125,15 @@ export const handleGetOnboardData = async (req: Request, res: Response, next: Ne
         res.status(200).json(onBoardList);
     }
     catch (ex) {
+        next(ex);
+    }
+}
+
+export const handleAdvanceFormSendEmail = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const message = await sendAdvanceFormViaEmail();
+        res.status(200).json({ message });
+    } catch (ex) {
         next(ex);
     }
 }
