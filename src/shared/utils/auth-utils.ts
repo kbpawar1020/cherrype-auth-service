@@ -98,6 +98,22 @@ function getPasswordDeriveBytes(salt: string, iterations: number, len: number) {
     return Buffer.alloc(len, key);
 }
 
+export const encryption = (string: string) => {
+    const key = getPasswordDeriveBytes('', 100, 32);
+    const cipher = createCipheriv(AUTH_ENC_ALGO, key, ivString)
+    let encryptedData = cipher.update(string, "utf-8", "hex");
+    encryptedData += cipher.final("hex");
+    return encryptedData;
+};
+
+export const decryption = (string: string) => {
+    const key = getPasswordDeriveBytes('', 100, 32);
+    const decipher = createDecipheriv(AUTH_ENC_ALGO, key, ivString);
+    let decryptedData = decipher.update(string, "hex", "utf-8");
+    decryptedData += decipher.final("utf8");
+    return decryptedData
+};
+
 export const encode = (string: string) => {
     const key = getPasswordDeriveBytes('', 100, 32);
     const cipher = createCipheriv(AUTH_ENC_ALGO, key, ivString);

@@ -1,7 +1,7 @@
 import { Op, WhereOptions } from 'sequelize';
 import { NextFunction } from 'express';
 import db from '../models';
-import { getPasswordHash } from '../shared/utils/auth-utils';
+import {encryption, getPasswordHash } from '../shared/utils/auth-utils';
 import {
     STAFF,
     PATIENT,
@@ -63,6 +63,9 @@ export const createUser = async (body: any) => {
     let patientData;
     const user = await User.findOne({ where: { phoneNumber } });
     let data;
+     
+    const encryptedPanNumber = await encryption(panNumber)
+    const encryptedAadharNumber = await encryption(aadharNumber)   
     if (!user) {
         data = await User.create({
             firstName,
@@ -89,8 +92,8 @@ export const createUser = async (body: any) => {
             dob,
             maritalStatus,
             emergencyContact,
-            panNumber:panNumber||'',
-            aadharNumber:aadharNumber||'',
+            panNumber:encryptedPanNumber||'',
+            aadharNumber:encryptedAadharNumber||'',
             deleted: false,
         });
     
