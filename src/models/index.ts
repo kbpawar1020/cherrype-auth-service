@@ -11,6 +11,8 @@ import PatientModel from './patients.model';
 import DoctorModel from './doctor.model';
 import ReviewModel from './review.model';
 import QuickResponseCodeModel from './quick-response-code.model';
+import EnquiryModel from './enquiry.model';
+import SubscribeModel from './subscribe.model';
 
 const sequelize = new Sequelize(config.DB, config.USER, config.PASSWORD, {
     host: config.HOST,
@@ -36,7 +38,9 @@ const db = {
     patient: PatientModel(sequelize, Sequelize),
     doctor: DoctorModel(sequelize, Sequelize),
     review: ReviewModel(sequelize, Sequelize),
-    quickResponseCode: QuickResponseCodeModel(sequelize, Sequelize)
+    quickResponseCode: QuickResponseCodeModel(sequelize, Sequelize),
+    enquiry: EnquiryModel(sequelize, Sequelize),
+    subscribe: SubscribeModel(sequelize, Sequelize)
 };
 
 db.role.belongsToMany(db.permission, { through: db.rolePermission });
@@ -58,6 +62,6 @@ db.userDetail.belongsTo(db.user, { foreignKey: 'userId' });
 db.user.hasOne(db.doctor);
 db.doctor.belongsTo(db.user, { foreignKey: 'userId' });
 
-db.doctor.belongsTo(db.quickResponseCode, { foreignKey: 'userId',targetKey:"doctorId" })
+db.doctor.belongsTo(db.quickResponseCode, { foreignKey: 'userId', targetKey: "doctorId" })
 
 export default db;
