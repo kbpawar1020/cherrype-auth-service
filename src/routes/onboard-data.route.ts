@@ -2,8 +2,8 @@ import express from 'express';
 import { handleGetOnboardDetailsById } from '../controllers/on-board.controller';
 import { ID_ROUTE } from '../shared/constants/url';
 
-const onboardAuthRouter = express.Router();
+const onboardDataRouter = express.Router();
 
-onboardAuthRouter.get(ID_ROUTE, handleGetOnboardDetailsById)
+onboardDataRouter.get(ID_ROUTE, handleGetOnboardDetailsById)
 
-export default onboardAuthRouter;
+export default onboardDataRouter;

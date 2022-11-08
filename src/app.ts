@@ -11,7 +11,7 @@ import roleRouter from './routes/role.route';
 import uploadImageRouter from './routes/uploadImage.route';
 import reviewRouter from './routes/review.route';
 import onboardDoctorRouter from './routes/on-board.route';
-import onboardAuthRouter from './routes/onboard-auth.route';
+import onboardDataRouter from './routes/onboard-data.route';
 
 const {
     verifyAuth,
@@ -49,7 +49,7 @@ app.use(BASE_ROUTES.ROLE, roleRouter);
 app.use(BASE_ROUTES.UPLOAD, uploadImageRouter);
 
 app.use(BASE_ROUTES.ONBOARD, onboardDoctorRouter);
-app.use(BASE_ROUTES.ONBOARD_AUTH, verifyAuth, onboardAuthRouter)
+app.use(BASE_ROUTES.ONBOARD_DATA, verifyAuth, onboardDataRouter)
 app.use(errorHandler);
 
 export { app };
