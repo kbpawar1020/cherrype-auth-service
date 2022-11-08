@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import passport from 'passport';
+import path from 'path';
 import { BASE_ROUTES, BASE_URL } from './shared/constants/url';
 import healthCheckRouter from './routes/health-check.route';
 import authRouter from './routes/auth.route';
@@ -9,12 +10,14 @@ import staffRouter from './routes/staff.route';
 import roleRouter from './routes/role.route';
 import uploadImageRouter from './routes/uploadImage.route';
 import reviewRouter from './routes/review.route';
+import onboardDoctorRouter from './routes/on-board.route';
 
 const {
     verifyAuth,
     errorHandler,
     jwtStrategy,
 } = require('express-typescript-common');
+const es6Renderer = require('express-es6-template-engine');
 
 const app = express();
 
@@ -25,7 +28,10 @@ app.use(cors(corsOptions));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
+app.use(express.static(path.join(__dirname, 'views')));
+app.engine('html', es6Renderer);
+app.set('views', path.join(__dirname, 'views'));
+app.set('view engine', 'html');
 passport.use(jwtStrategy);
 app.use(passport.initialize());
 
@@ -41,6 +47,7 @@ app.use(BASE_ROUTES.REVIEW, verifyAuth, reviewRouter);
 app.use(BASE_ROUTES.ROLE, roleRouter);
 app.use(BASE_ROUTES.UPLOAD, uploadImageRouter);
 
+app.use(BASE_ROUTES.ONBOARD, onboardDoctorRouter);
 app.use(errorHandler);
 
 export { app };

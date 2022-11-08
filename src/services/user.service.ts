@@ -391,7 +391,7 @@ export const getUserDetailsByUserIds = async (userIds: string[]) => {
 
 export const getAdminList = async (pageSize: number, pageNumber: number) => {
     const offset = (pageNumber - 1) * pageSize;
-    const adminList = await User.findAll({
+    const adminList = await User.findAndCountAll({
         order: [['createdAt', 'DESC']],
         where: {
             deleted: false,

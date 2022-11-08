@@ -11,3 +11,18 @@ export const LIGHT = '#FFF'
 export const QR_TYPES = {
     DOCTOR
 }
+
+export const SPECIALIZATIONS = [
+    "Orthopedics",
+    "Internal Medicine",
+    "Obstetrics and Gynecology",
+    "Dermatology",
+    "Pediatrics",
+    "Radiology",
+    "General Surgery",
+    "Ophthalmology",
+    "Family Medicine",
+    "Chest Medicine",
+    "Anesthesia",
+    "Pathology"
+]
