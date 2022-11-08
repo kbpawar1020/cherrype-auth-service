@@ -131,7 +131,7 @@ export const handleGetOnboardData = async (req: Request, res: Response, next: Ne
 
 export const handleGetOnboardDetailsById = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const id = req.params.id;
+        const { id } = req.params;
         const data = await getOnboardDetailsById(id)
         const hospitals = await getHospitalById(data.hospitalId);
         const hospitalNames = hospitals?.data?.data?.name;
