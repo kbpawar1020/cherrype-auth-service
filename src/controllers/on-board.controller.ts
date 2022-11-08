@@ -132,11 +132,12 @@ export const handleGetOnboardData = async (req: Request, res: Response, next: Ne
 export const handleGetOnboardDetailsById = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const { id } = req.params;
-        const data = await getOnboardDetailsById(id);
-        const hospitals = await getHospitalById(data.hospitalId, req.headers.authorization!);
+        const onboardResponse = await getOnboardDetailsById(id);
+        const hospitals = await getHospitalById(onboardResponse.hospitalId, req.headers.authorization!);
         const hospitalName = hospitals?.data?.data?.name;
-        const onboardDetails = { data, hospitalName };
-        res.status(200).json({ data: onboardDetails });
+        const onboard = JSON.parse(JSON.stringify(onboardResponse));
+        onboard.hospitalName = hospitalName;
+        res.status(200).json({ data: onboard });
     }
     catch (ex) {
         next(ex);
