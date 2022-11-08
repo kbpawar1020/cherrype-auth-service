@@ -15,3 +15,11 @@ export const getOnboardDoctorList = async (pageSize: number,
     });
     return onBoardList;
 }
+
+
+export const getOnboardDetailsById = async (id: any) =>
+    await OnboardDoctorModel.findOne({
+        where: {
+            id
+        }
+    })

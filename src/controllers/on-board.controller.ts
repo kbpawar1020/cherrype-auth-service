@@ -1,8 +1,8 @@
 import { NextFunction, Request, Response } from 'express';
-import { getHospitalList } from '../services/booking-service.service';
+import { getHospitalById, getHospitalList } from '../services/booking-service.service';
 import { SPECIALIZATIONS } from '../shared/constants/common-constants';
 import db from '../models';
-import { getOnboardDoctorList } from '../services/on-board.service';
+import { getOnboardDetailsById, getOnboardDoctorList } from '../services/on-board.service';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
 export const handleDoctorOnboardBasicFormRender = async (
@@ -123,6 +123,20 @@ export const handleGetOnboardData = async (req: Request, res: Response, next: Ne
             pageSize,
             pageNumber);
         res.status(200).json(onBoardList);
+    }
+    catch (ex) {
+        next(ex);
+    }
+}
+
+export const handleGetOnboardDetailsById = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const id = req.params.id;
+        const data = await getOnboardDetailsById(id)
+        const hospitals = await getHospitalById(data.hospitalId);
+        const hospitalNames = hospitals?.data?.data?.name;
+        const onboardDetails = { data, hospitalNames };
+        res.status(200).json({ onboardDetails });
     }
     catch (ex) {
         next(ex);
