@@ -19,7 +19,8 @@ export const BASE_ROUTES = {
     ROLE: `${BASE_URL}roles`,
     UPLOAD: `${BASE_URL}upload`,
     REVIEW: `${BASE_URL}review`,
-    ONBOARD: `${BASE_URL}onboard`
+    ONBOARD: `${BASE_URL}onboard`,
+    ONBOARD_DATA: `${BASE_URL}onboard-doctor`
 };
 
 export const ROUTES = {
