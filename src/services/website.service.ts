@@ -3,7 +3,6 @@ import { sendMail } from '../shared/utils/email';
 
 const Enquiry: any = db.enquiry;
 const Subscribe: any = db.subscribe;
-const User: any = db.user;
 
 export const createUserEnquiry = async (body: any) => {
     const { name, email, phoneNumber, subject, message } = body;

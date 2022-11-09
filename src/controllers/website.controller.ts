@@ -21,7 +21,7 @@ export const handleSubscribe = async (
     next: NextFunction
 ) => {
     try {
-        const email = req.query.email
+        const {email} = req.query
         const resp = await createSubscribe(email);
         res.status(200).json({ message: resp });
     } catch (ex) {
