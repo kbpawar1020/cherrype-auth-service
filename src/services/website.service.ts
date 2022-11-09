@@ -4,16 +4,13 @@ import { sendMail } from '../shared/utils/email';
 const Enquiry: any = db.enquiry;
 const Subscribe: any = db.subscribe;
 
-export const createUserEnquiry = async (body: any) => {
-    const { name, email, phoneNumber, subject, message } = body;
-    return await Enquiry.create({
-        name,
-        email,
-        phoneNumber,
-        subject,
-        message
-    });
-}
+export const createUserEnquiry = async (name: string, email: string, phoneNumber: string, subject: string, message: string) => await Enquiry.create({
+    name,
+    email,
+    phoneNumber,
+    subject,
+    message
+})
 
 export const createSubscribe = async (email: any) => {
     await Subscribe.create({
@@ -31,12 +28,12 @@ export const createSubscribe = async (email: any) => {
     </b>
   `;
     let message;
-    const isMailSent = await sendMail(email, "CherryPe | Registration", mailBodyHTML, '');
+    const isMailSent = await sendMail(email, "CherryPe | Subscribe", mailBodyHTML, '');
     if (isMailSent) {
-        message = 'Email send successfully';
+        message = 'Email sent successfully';
     }
     else {
-        message = 'Error occured to send mail.';
+        message = 'Error occurred while sending mail.';
     }
     return message;
 }
