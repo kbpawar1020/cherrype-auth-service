@@ -1,10 +1,10 @@
 import { NextFunction, Request, Response } from 'express';
-import JWT, { Secret } from 'jsonwebtoken';
+import JWT from 'jsonwebtoken';
 import { getHospitalList } from '../services/booking-service.service';
 import { SPECIALIZATIONS } from '../shared/constants/common-constants';
 import db from '../models';
 import { getOnboardDoctorList, sendAdvanceFormViaEmail } from '../services/on-board.service';
-import { BOOKING_SERVICE_URL, JWT_ISSUER, JWT_SECRET_FOR_PASSWORD_RESET_TOKEN, JWT_SECRET_FOR_REFRESH_TOKEN } from '../config/env.config';
+import { BOOKING_SERVICE_URL, JWT_ISSUER, JWT_SECRET_FOR_PASSWORD_RESET_TOKEN } from '../config/env.config';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
 export const handleDoctorOnboardBasicFormRender = async (
