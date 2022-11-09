@@ -1,10 +1,8 @@
 import { NextFunction, Request, Response } from 'express';
-import JWT from 'jsonwebtoken';
 import { getHospitalById, getHospitalList } from '../services/booking-service.service';
 import { SPECIALIZATIONS } from '../shared/constants/common-constants';
 import db from '../models';
 import { getOnboardDetailsById, getOnboardDoctorList, sendAdvanceFormViaEmail } from '../services/on-board.service';
-import { BOOKING_SERVICE_URL, JWT_ISSUER, JWT_SECRET_FOR_ACCESS_TOKEN } from '../config/env.config';
 import { verifyRefreshToken } from '../shared/utils/auth-utils';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
