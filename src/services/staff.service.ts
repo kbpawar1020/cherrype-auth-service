@@ -60,9 +60,9 @@ export const getStaff = async (
                 model: Doctor,
                 include: [
                     {
-                        model: QuickResponseCode
+                        model: QuickResponseCode,
                     },
-                ]
+                ],
             },
         ],
         offset,
@@ -80,28 +80,28 @@ export const getStaff = async (
     return data;
 };
 
-export const getDoctorById = async (id: any) => await User.findOne({
-    where: {
-        id
-    },
-    include: [
-        {
-            model: Staff,
+export const getDoctorById = async (id: any) =>
+    await User.findOne({
+        where: {
+            id,
         },
-        {
-            model: UserDetail,
-        },
-        {
-            model: Doctor,
-            include: [
-                {
-                    model: QuickResponseCode
-                },
-            ]
-        },
-    ],
-})
-
+        include: [
+            {
+                model: Staff,
+            },
+            {
+                model: UserDetail,
+            },
+            {
+                model: Doctor,
+                include: [
+                    {
+                        model: QuickResponseCode,
+                    },
+                ],
+            },
+        ],
+    });
 
 export const getPracticeStaffByDoctorId = async (
     pageSize: number,

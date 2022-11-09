@@ -1,12 +1,16 @@
 import { Op, WhereOptions } from 'sequelize';
 import { NextFunction } from 'express';
 import db from '../models';
-import { getPasswordHash } from '../shared/utils/auth-utils';
+import {
+    decryptData,
+    encryptData,
+    getPasswordHash,
+} from '../shared/utils/auth-utils';
 import {
     STAFF,
     PATIENT,
     DOCTOR,
-    ADMIN
+    ADMIN,
 } from '../shared/constants/common-constants';
 import { getRoleByName } from './role.service';
 
@@ -52,6 +56,8 @@ export const createUser = async (body: any) => {
         pgKeyId,
         pgKeySecrete,
         pgAccountId,
+        panNumber,
+        aadharNumber,
     } = body;
     let hashedPassword = '';
     if (password) {
@@ -61,6 +67,8 @@ export const createUser = async (body: any) => {
     let patientData;
     const user = await User.findOne({ where: { phoneNumber } });
     let data;
+    const encryptedPanNumber = await encryptData(panNumber);
+    const encryptedAadharNumber = await encryptData(aadharNumber);
     if (!user) {
         data = await User.create({
             firstName,
@@ -87,6 +95,8 @@ export const createUser = async (body: any) => {
             dob,
             maritalStatus,
             emergencyContact,
+            panNumber: encryptedPanNumber || '',
+            aadharNumber: encryptedAadharNumber || '',
             deleted: false,
         });
 
@@ -155,6 +165,8 @@ export const createUser = async (body: any) => {
                 dob,
                 maritalStatus,
                 emergencyContact,
+                panNumber: encryptedPanNumber || '',
+                aadharNumber: encryptedAadharNumber || '',
             },
             {
                 where: {
@@ -233,17 +245,18 @@ export const getUser = async (filter: WhereOptions) =>
         ],
     });
 
-export const getCurrentUserPermission = async (roleId: any) => await RolePermission.findAll({
-    deleted: false,
-    where: {
-        roleId
-    },
-    include: [
-        {
-            model: Permission,
-        }
-    ],
-})
+export const getCurrentUserPermission = async (roleId: any) =>
+    await RolePermission.findAll({
+        deleted: false,
+        where: {
+            roleId,
+        },
+        include: [
+            {
+                model: Permission,
+            },
+        ],
+    });
 
 export const getUserDetails = async (filter: WhereOptions) => {
     let patientsDataResponse;
@@ -258,6 +271,14 @@ export const getUserDetails = async (filter: WhereOptions) => {
             },
         ],
     });
+
+    userDataResponse.userDetail.panNumber = userDataResponse.userDetail.panNumber
+        ? await decryptData(userDataResponse.userDetail.panNumber)
+        : '';
+    userDataResponse.userDetail.aadharNumber = userDataResponse.userDetail.aadharNumber
+        ? await decryptData(userDataResponse.userDetail.aadharNumber)
+        : '';
+
     if (userDataResponse?.dataValues?.typeOfUser === 'STAFF') {
         staffDataResponse = await Staff.findOne({
             where: { userId: userDataResponse?.dataValues?.id },
