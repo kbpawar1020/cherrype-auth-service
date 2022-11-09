@@ -7,6 +7,8 @@ export const NAME_ROUTE = '/get-userlist-by-userids';
 export const ADMIN_ROUTE = '/admin';
 export const REVIEW_COMMENT = '/review-comment/:doctorId';
 export const GET_RATING = '/rating/:doctorId';
+export const ONBOARD_FORM = '/doctor/basic-info'
+export const GET_ONBOARDING_LIST = '/get-onboard-list'
 
 export const BASE_ROUTES = {
     HEALTH_CHECK: `${BASE_URL}healthcheck`,
@@ -17,7 +19,9 @@ export const BASE_ROUTES = {
     ROLE: `${BASE_URL}roles`,
     UPLOAD: `${BASE_URL}upload`,
     REVIEW: `${BASE_URL}review`,
-    WEBSITE: `${BASE_URL}website`
+    WEBSITE: `${BASE_URL}website`,
+    ONBOARD: `${BASE_URL}onboard`,
+    ONBOARD_DATA: `${BASE_URL}onboard-doctor`
 };
 
 export const ROUTES = {
