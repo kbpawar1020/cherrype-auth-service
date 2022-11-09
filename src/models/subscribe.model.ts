@@ -9,8 +9,11 @@ const SubscribeModel = (sequelize: Sequelize, _Sequelize: any) => {
             defaultValue: DataTypes.UUIDV4,
             primaryKey: true,
         },
-        emailId: {
+        email: {
             type: DataTypes.STRING,
+        },
+        isSubscribe: {
+            type: DataTypes.BOOLEAN,
         },
         ...auditColumns,
     });

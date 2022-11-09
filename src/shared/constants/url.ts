@@ -9,6 +9,7 @@ export const REVIEW_COMMENT = '/review-comment/:doctorId';
 export const GET_RATING = '/rating/:doctorId';
 export const ONBOARD_FORM = '/doctor/basic-info'
 export const GET_ONBOARDING_LIST = '/get-onboard-list'
+export const SUBSCRIBE_ROUTE = '/subscribe'
 
 export const BASE_ROUTES = {
     HEALTH_CHECK: `${BASE_URL}healthcheck`,
