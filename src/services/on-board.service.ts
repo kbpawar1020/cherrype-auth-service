@@ -59,3 +59,9 @@ export const sendAdvanceFormViaEmail = async (id: any) => {
     }
     return message;
 }
+export const getOnboardDetailsById = async (id: any) =>
+    await OnboardDoctorModel.findOne({
+        where: {
+            id
+        }
+    })

@@ -1,9 +1,9 @@
 import { NextFunction, Request, Response } from 'express';
 import JWT from 'jsonwebtoken';
-import { getHospitalList } from '../services/booking-service.service';
+import { getHospitalById, getHospitalList } from '../services/booking-service.service';
 import { SPECIALIZATIONS } from '../shared/constants/common-constants';
 import db from '../models';
-import { getOnboardDoctorList, sendAdvanceFormViaEmail } from '../services/on-board.service';
+import { getOnboardDetailsById, getOnboardDoctorList, sendAdvanceFormViaEmail } from '../services/on-board.service';
 import { BOOKING_SERVICE_URL, JWT_ISSUER, JWT_SECRET_FOR_PASSWORD_RESET_TOKEN } from '../config/env.config';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
@@ -209,6 +209,20 @@ export const handleAdvanceFormSendEmail = async (req: Request, res: Response, ne
         const message = await sendAdvanceFormViaEmail(id);
         res.status(200).json({ message });
     } catch (ex) {
+        next(ex);
+    }
+}
+export const handleGetOnboardDetailsById = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const { id } = req.params;
+        const onboardResponse = await getOnboardDetailsById(id);
+        const hospitals = await getHospitalById(onboardResponse.hospitalId, req.headers.authorization!);
+        const hospitalName = hospitals?.data?.data?.name;
+        const onboard = JSON.parse(JSON.stringify(onboardResponse));
+        onboard.hospitalName = hospitalName;
+        res.status(200).json({ data: onboard });
+    }
+    catch (ex) {
         next(ex);
     }
 }
