@@ -3,6 +3,8 @@ import { getHospitalList } from '../services/booking-service.service';
 import { SPECIALIZATIONS } from '../shared/constants/common-constants';
 import db from '../models';
 import { getOnboardDoctorList, sendAdvanceFormViaEmail } from '../services/on-board.service';
+import JWT, { Secret } from 'jsonwebtoken';
+import { BOOKING_SERVICE_URL, JWT_ISSUER, JWT_SECRET_FOR_PASSWORD_RESET_TOKEN, JWT_SECRET_FOR_REFRESH_TOKEN } from '../config/env.config';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
 export const handleDoctorOnboardBasicFormRender = async (
@@ -129,9 +131,82 @@ export const handleGetOnboardData = async (req: Request, res: Response, next: Ne
     }
 }
 
+export const handleDoctorOnboardAdvanceFormRender = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        res.render('doctor-onboard-advance-form', {
+            locals: {
+                successMessage: '',
+                linkErrorMessage: '',
+                errorMessage: '',
+                newUserAccountSuccessMessage: '',
+                accountNumber: '',
+                registrationNumber: '',
+                shopAct: '',
+                panCard: '',
+                ifscCode: '',
+            }
+        });
+    }
+    catch (ex) {
+        next(ex);
+    }
+}
+
+export const handleDoctorOnboardAdvanceFormSubmit = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const { ifscCode, panCard, shopAct, registrationNumber, accountNumber } = req.body;
+        console.log("req.body", req.body);
+        const { token } = req.params;
+        console.log("token", token);
+        const secret: JWT.Secret = String(JWT_SECRET_FOR_PASSWORD_RESET_TOKEN);
+        const options: JWT.VerifyOptions = {
+            algorithms: ['HS256'],
+            issuer: JWT_ISSUER,
+            audience: BOOKING_SERVICE_URL
+        }
+
+        const verified = JWT.verify(token, secret, options);
+        console.log("verified", verified);
+        JWT.verify(token, secret, options, async function (err: any, decoded: any) {
+            try {
+                console.log("decoded", decoded);
+                console.log("err", err);
+
+                res.render('doctor-onboard-advance-form', {
+                    locals: {
+                        successMessage: '',
+                        linkErrorMessage: '',
+                        errorMessage: '',
+                        newUserAccountSuccessMessage: '',
+                        accountNumber: '',
+                        registrationNumber: '',
+                        shopAct: '',
+                        panCard: '',
+                        ifscCode: '',
+                    }
+                });
+            } catch (ex) {
+
+            }
+        })
+    }
+    catch (ex) {
+        next(ex);
+    }
+}
+
 export const handleAdvanceFormSendEmail = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const message = await sendAdvanceFormViaEmail();
+        const { id } = req.params;
+        const message = await sendAdvanceFormViaEmail(id);
         res.status(200).json({ message });
     } catch (ex) {
         next(ex);

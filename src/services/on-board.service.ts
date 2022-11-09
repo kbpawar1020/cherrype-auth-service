@@ -1,12 +1,16 @@
+import { JWT_ISSUER } from '../config/env.config';
 import db from '../models';
+import { generateAccessToken } from '../shared/utils/auth-utils';
 import { sendMail } from '../shared/utils/email';
+import JWT, { Secret } from 'jsonwebtoken';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
+const es6Renderer = require('express-es6-template-engine');
 
 export const getOnboardDoctorList = async (pageSize: number,
     pageNumber: number) => {
     const offset = (pageNumber - 1) * pageSize;
-    const onBoardList = await OnboardDoctorModel.findAll({
+    const onBoardList = await OnboardDoctorModel.findAndCountAll({
         order: [['createdAt', 'DESC']],
         where: {
             deleted: false
@@ -17,12 +21,29 @@ export const getOnboardDoctorList = async (pageSize: number,
     return onBoardList;
 }
 
-export const sendAdvanceFormViaEmail = async () => {
-    const emailId = 'chavanvaibhav17@gmail.com';
+export const sendAdvanceFormViaEmail = async (id: any) => {
+
+    const onboardedResponse = await OnboardDoctorModel.findOne({
+        where: {
+            id,
+            deleted: false
+        }
+    })
+    const emailId = onboardedResponse.email;
+    const firstName = onboardedResponse.firstName;
+    const lastName = onboardedResponse.lastName;
     let message;
+    const domain = JWT_ISSUER;
+    const token = generateAccessToken({ id });
+
+
+    // const token1 = JWT.sign(payload, secret, options);
+    console.log("token", token);
+    const advanceFormLink = `${domain}/v1/onboard/doctor/advance/${token}`;
+    // const precompiled = es6Renderer();
     const mailBodyHTML = `
-                      Hi ,<br/>
-                        This is Link to Form 2.
+                      Hi ,${firstName} ${lastName}<br/>
+                        Please fill this form ${advanceFormLink}.
                         <br/>
                         <b>
                       Thanks and Regards,<br/>
@@ -32,7 +53,7 @@ export const sendAdvanceFormViaEmail = async () => {
 
     const isMailSent = await sendMail(emailId, "CherryPe | Registration", mailBodyHTML, '');
     if (isMailSent) {
-        console.log("Main send successfully.");
+        console.log("Mail send successfully.");
         message = 'Email sent';
     }
     else {
