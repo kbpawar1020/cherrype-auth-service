@@ -45,6 +45,12 @@ const UserDetailModel = (sequelize: Sequelize, _Sequelize: any) => {
         emergencyContact: {
             type: DataTypes.STRING,
         },
+        panNumber: {
+            type: DataTypes.STRING,
+        },
+        aadharNumber: {
+            type: DataTypes.STRING,
+        },
         ...auditColumns,
     });
     return UserDetails;

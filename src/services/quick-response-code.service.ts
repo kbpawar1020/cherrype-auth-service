@@ -14,20 +14,25 @@ export const generateQR = async (dataToEncode: any) => {
         margin: 2,
         color: {
             DARK,
-            LIGHT
+            LIGHT,
         },
-    }
+    };
     const qrCodeDataUrl = await QRCode.toDataURL(dataToEncode, opts);
-    return Buffer.from(qrCodeDataUrl.replace(/^data:image\/\w+;base64,/, ""), 'base64');
-}
+    return Buffer.from(
+        qrCodeDataUrl.replace(/^data:image\/\w+;base64,/, ''),
+        'base64'
+    );
+};
 
-export const addQuickResponseCode = async (qrCodeLink: any, doctorId: any, qrType: any) => {
-    const res = await QuickResponseCode.create(
-        {
-            doctorId,
-            qrCodeLink,
-            qrType
-        }
-    )
+export const addQuickResponseCode = async (
+    qrCodeLink: any,
+    doctorId: any,
+    qrType: any
+) => {
+    const res = await QuickResponseCode.create({
+        doctorId,
+        qrCodeLink,
+        qrType,
+    });
     return res;
-}
+};

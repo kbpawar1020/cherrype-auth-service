@@ -8,8 +8,8 @@ export const ADMIN_ROUTE = '/admin';
 export const REVIEW_COMMENT = '/review-comment/:doctorId';
 export const GET_RATING = '/rating/:doctorId';
 export const ONBOARD_FORM = '/doctor/basic-info'
-export const GET_ONBOARDING_LIST = '/get-onboard-list'
 export const SUBSCRIBE_ROUTE = '/subscribe'
+export const GET_ONBOARDING_LIST = '/doctor/onboard-list'
 
 export const BASE_ROUTES = {
     HEALTH_CHECK: `${BASE_URL}healthcheck`,
@@ -33,5 +33,5 @@ export const ROUTES = {
     TOKEN_REFRESH: '/token/refresh',
     CURRENT_USER: '/currentuser',
     FORGOT_PASSWORD: '/forgot-password',
-    CURRENT_USER_PERMISSION: '/currentuser/permission'
+    CURRENT_USER_PERMISSION: '/currentuser/permission',
 };

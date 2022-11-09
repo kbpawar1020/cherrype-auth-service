@@ -1,5 +1,5 @@
-import { DataTypes, Sequelize } from "sequelize";
-import { auditColumns } from "../shared/utils/sequelize-model-helper";
+import { DataTypes, Sequelize } from 'sequelize';
+import { auditColumns } from '../shared/utils/sequelize-model-helper';
 
 /* eslint @typescript-eslint/no-unused-vars: "off" */
 const OnboardDoctorModel = (sequelize: Sequelize, _Sequelize: any) => {
@@ -84,6 +84,6 @@ const OnboardDoctorModel = (sequelize: Sequelize, _Sequelize: any) => {
         ...auditColumns,
     });
     return OnboardDoctor;
-}
+};
 
 export default OnboardDoctorModel;

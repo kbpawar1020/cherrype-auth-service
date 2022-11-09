@@ -1,6 +1,9 @@
 import { NextFunction, Request, Response } from 'express';
 import { uploadQuickResponseCodeToS3 } from '../services/aws.service';
-import { addQuickResponseCode, generateQR } from '../services/quick-response-code.service';
+import {
+    addQuickResponseCode,
+    generateQR,
+} from '../services/quick-response-code.service';
 import { getRoleByName } from '../services/role.service';
 import {
     createUser,
@@ -26,7 +29,9 @@ export const handleCreateUser = async (
             return;
         }
         if (!userData?.data?.dataValues?.id) {
-            res.status(500).json({ message: "Error ocurred while creating user." });
+            res.status(500).json({
+                message: 'Error ocurred while creating user.',
+            });
             return;
         }
         const role = await getRoleByName(DOCTOR);
@@ -37,14 +42,23 @@ export const handleCreateUser = async (
         const doctorId = userData?.data?.dataValues?.id;
         const qrCodeBuffer = await generateQR(JSON.stringify({ doctorId }));
         if (qrCodeBuffer) {
-            const s3UploadResponse = await uploadQuickResponseCodeToS3(`QR-${doctorId}`, qrCodeBuffer);
+            const s3UploadResponse = await uploadQuickResponseCodeToS3(
+                `QR-${doctorId}`,
+                qrCodeBuffer
+            );
             if (s3UploadResponse?.Location) {
-                await addQuickResponseCode(s3UploadResponse.Location, doctorId, QR_TYPES.DOCTOR);
+                await addQuickResponseCode(
+                    s3UploadResponse.Location,
+                    doctorId,
+                    QR_TYPES.DOCTOR
+                );
                 res.status(200).json({ userData });
                 return;
             }
         }
-        res.status(500).json({ message: "User created but error in generating QR code." });
+        res.status(500).json({
+            message: 'User created but error in generating QR code.',
+        });
     } catch (ex) {
         next(ex);
     }
