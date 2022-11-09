@@ -19,5 +19,5 @@ export const {
     TWILIO_ACCOUNT_SID,
     TWILIO_AUTH_TOKEN,
     TWILIO_PHONE_NUMBER,
-    BOOKING_SERVICE_URL
+    BOOKING_SERVICE_URL,
 } = process.env;

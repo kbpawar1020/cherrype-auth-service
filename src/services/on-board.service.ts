@@ -1,7 +1,7 @@
-import { JWT_ISSUER } from '../config/env.config';
+import { JWT_ACCESS_TOKEN_EXPIRY_SECONDS, JWT_ISSUER, JWT_SECRET_FOR_ACCESS_TOKEN } from '../config/env.config';
 import db from '../models';
-import { generateAccessToken } from '../shared/utils/auth-utils';
 import { sendMail } from '../shared/utils/email';
+import JWT from 'jsonwebtoken';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
 
@@ -31,12 +31,20 @@ export const sendAdvanceFormViaEmail = async (id: any) => {
     const { firstName } = onboardedResponse;
     const { lastName } = onboardedResponse;
     let message;
+
     const domain = JWT_ISSUER;
-    const token = generateAccessToken({ id });
+    const payload = {
+        id: id
+    }
 
-
-    // const token1 = JWT.sign(payload, secret, options);
-    console.log("token", token);
+    const secret = String(JWT_SECRET_FOR_ACCESS_TOKEN);
+    // const token = JWT.sign(payload, secret, options);
+    const options: JWT.SignOptions = {
+        algorithm: 'HS256',
+        expiresIn: JWT_ACCESS_TOKEN_EXPIRY_SECONDS,
+        issuer: JWT_ISSUER,
+    };
+    const token = JWT.sign(payload, secret, options);
     const advanceFormLink = `${domain}/v1/onboard/doctor/advance/${token}`;
     // const precompiled = es6Renderer();
     const mailBodyHTML = `

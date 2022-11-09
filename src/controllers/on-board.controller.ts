@@ -4,7 +4,8 @@ import { getHospitalById, getHospitalList } from '../services/booking-service.se
 import { SPECIALIZATIONS } from '../shared/constants/common-constants';
 import db from '../models';
 import { getOnboardDetailsById, getOnboardDoctorList, sendAdvanceFormViaEmail } from '../services/on-board.service';
-import { BOOKING_SERVICE_URL, JWT_ISSUER, JWT_SECRET_FOR_PASSWORD_RESET_TOKEN } from '../config/env.config';
+import { BOOKING_SERVICE_URL, JWT_ISSUER, JWT_SECRET_FOR_ACCESS_TOKEN, JWT_SECRET_FOR_PASSWORD_RESET_TOKEN, JWT_SECRET_FOR_REFRESH_TOKEN } from '../config/env.config';
+import { verifyRefreshToken } from '../shared/utils/auth-utils';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
 export const handleDoctorOnboardBasicFormRender = async (
@@ -166,19 +167,23 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
         console.log("req.body", req.body);
         const { token } = req.params;
         console.log("token", token);
-        const secret: JWT.Secret = String(JWT_SECRET_FOR_PASSWORD_RESET_TOKEN);
+        const secret: JWT.Secret = String(JWT_SECRET_FOR_ACCESS_TOKEN);
         const options: JWT.VerifyOptions = {
             algorithms: ['HS256'],
             issuer: JWT_ISSUER,
             audience: BOOKING_SERVICE_URL
         }
 
-        const verified = JWT.verify(token, secret, options);
+        // const privateKey: Secret = String(JWT_SECRET_FOR_REFRESH_TOKEN);
+        const verified = await verifyRefreshToken(token)
+        // const verified = JWT.verify(token, privateKey);
         console.log("verified", verified);
-        JWT.verify(token, secret, options, async (err: any, decoded: any) => {
+        // JWT.verify(token, secret, options, async (err: any, decoded: any) => {
+
+        if (verified) {
             try {
-                console.log("decoded", decoded);
-                console.log("err", err);
+                console.log("verified", verified);
+                // console.log("err", err);
 
                 res.render('doctor-onboard-advance-form', {
                     locals: {
@@ -193,10 +198,12 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
                         ifscCode: '',
                     }
                 });
+
             } catch (ex) {
                 next(ex);
             }
-        })
+        }
+        // })
     }
     catch (ex) {
         next(ex);

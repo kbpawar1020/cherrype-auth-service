@@ -10,6 +10,7 @@ export const GET_RATING = '/rating/:doctorId';
 export const ONBOARD_FORM = '/doctor/basic-info';
 export const ONBOARD_ADV_FORM = '/doctor/advance/:token';
 export const SEND_EMAIL = '/send-email/:id'
+export const ONBOARD_DOCTOR_LIST = '/doctors'
 
 export const BASE_ROUTES = {
     HEALTH_CHECK: `${BASE_URL}healthcheck`,
