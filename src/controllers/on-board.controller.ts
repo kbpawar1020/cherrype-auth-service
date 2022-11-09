@@ -4,7 +4,7 @@ import { getHospitalById, getHospitalList } from '../services/booking-service.se
 import { SPECIALIZATIONS } from '../shared/constants/common-constants';
 import db from '../models';
 import { getOnboardDetailsById, getOnboardDoctorList, sendAdvanceFormViaEmail } from '../services/on-board.service';
-import { BOOKING_SERVICE_URL, JWT_ISSUER, JWT_SECRET_FOR_ACCESS_TOKEN, JWT_SECRET_FOR_PASSWORD_RESET_TOKEN, JWT_SECRET_FOR_REFRESH_TOKEN } from '../config/env.config';
+import { BOOKING_SERVICE_URL, JWT_ISSUER, JWT_SECRET_FOR_ACCESS_TOKEN } from '../config/env.config';
 import { verifyRefreshToken } from '../shared/utils/auth-utils';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
