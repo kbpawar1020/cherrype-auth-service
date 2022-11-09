@@ -295,7 +295,6 @@ export const getUserDetails = async (filter: WhereOptions) => {
         staffDataResponse,
         userDataResponse,
     };
-
     return dataResponse;
 };
 
@@ -402,7 +401,6 @@ export const getUserDetailsByUserIds = async (userIds: string[]) => {
             },
         ],
     });
-
     return data;
 };
 
