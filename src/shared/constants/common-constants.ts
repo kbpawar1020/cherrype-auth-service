@@ -6,23 +6,23 @@ export const RECEPTIONIST = 'RECEPTIONIST';
 export const PRACTICESTAFF = 'PRACTICESTAFF';
 export const ADMIN = 'ADMIN';
 export const DARK = '#208698';
-export const LIGHT = '#FFF'
+export const LIGHT = '#FFF';
 
 export const QR_TYPES = {
-    DOCTOR
-}
+    DOCTOR,
+};
 
 export const SPECIALIZATIONS = [
-    "Orthopedics",
-    "Internal Medicine",
-    "Obstetrics and Gynecology",
-    "Dermatology",
-    "Pediatrics",
-    "Radiology",
-    "General Surgery",
-    "Ophthalmology",
-    "Family Medicine",
-    "Chest Medicine",
-    "Anesthesia",
-    "Pathology"
-]
+    'Orthopedics',
+    'Internal Medicine',
+    'Obstetrics and Gynecology',
+    'Dermatology',
+    'Pediatrics',
+    'Radiology',
+    'General Surgery',
+    'Ophthalmology',
+    'Family Medicine',
+    'Chest Medicine',
+    'Anesthesia',
+    'Pathology',
+];

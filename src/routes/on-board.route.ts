@@ -1,5 +1,9 @@
 import express from 'express';
-import { handleGetOnboardData, handleDoctorOnboardBasicFormSubmit, handleDoctorOnboardBasicFormRender } from '../controllers/on-board.controller';
+import {
+    handleGetOnboardData,
+    handleDoctorOnboardBasicFormSubmit,
+    handleDoctorOnboardBasicFormRender,
+} from '../controllers/on-board.controller';
 import { GET_ONBOARDING_LIST, ONBOARD_FORM } from '../shared/constants/url';
 
 const onboardDoctorRouter = express.Router();

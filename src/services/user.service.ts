@@ -1,12 +1,16 @@
 import { Op, WhereOptions } from 'sequelize';
 import { NextFunction } from 'express';
 import db from '../models';
-import {encryption, getPasswordHash } from '../shared/utils/auth-utils';
+import {
+    decryptData,
+    encryptData,
+    getPasswordHash,
+} from '../shared/utils/auth-utils';
 import {
     STAFF,
     PATIENT,
     DOCTOR,
-    ADMIN
+    ADMIN,
 } from '../shared/constants/common-constants';
 import { getRoleByName } from './role.service';
 
@@ -53,7 +57,7 @@ export const createUser = async (body: any) => {
         pgKeySecrete,
         pgAccountId,
         panNumber,
-        aadharNumber    
+        aadharNumber,
     } = body;
     let hashedPassword = '';
     if (password) {
@@ -63,9 +67,8 @@ export const createUser = async (body: any) => {
     let patientData;
     const user = await User.findOne({ where: { phoneNumber } });
     let data;
-     
-    const encryptedPanNumber = await encryption(panNumber)
-    const encryptedAadharNumber = await encryption(aadharNumber)   
+    const encryptedPanNumber = await encryptData(panNumber);
+    const encryptedAadharNumber = await encryptData(aadharNumber);
     if (!user) {
         data = await User.create({
             firstName,
@@ -92,11 +95,11 @@ export const createUser = async (body: any) => {
             dob,
             maritalStatus,
             emergencyContact,
-            panNumber:encryptedPanNumber||'',
-            aadharNumber:encryptedAadharNumber||'',
+            panNumber: encryptedPanNumber || '',
+            aadharNumber: encryptedAadharNumber || '',
             deleted: false,
         });
-    
+
         if (typeOfUser === PATIENT) {
             patientData = await Patient.create({
                 userId: data.id,
@@ -106,7 +109,7 @@ export const createUser = async (body: any) => {
                 deleted: false,
             });
         }
-    
+
         if (typeOfUser === STAFF) {
             await Staff.create({
                 userId: data.id,
@@ -148,7 +151,7 @@ export const createUser = async (body: any) => {
                 },
             }
         );
-    
+
         await UserDetail.update(
             {
                 userId: user.id,
@@ -162,8 +165,8 @@ export const createUser = async (body: any) => {
                 dob,
                 maritalStatus,
                 emergencyContact,
-                panNumber:panNumber||'',
-                aadharNumber:aadharNumber||'',
+                panNumber: encryptedPanNumber || '',
+                aadharNumber: encryptedAadharNumber || '',
             },
             {
                 where: {
@@ -171,7 +174,7 @@ export const createUser = async (body: any) => {
                 },
             }
         );
-    
+
         if (typeOfUser === PATIENT) {
             patientData = await Patient.update(
                 {
@@ -223,7 +226,7 @@ export const createUser = async (body: any) => {
         }
         message = 'User Updated Successfully';
     }
-    return { message, patientData, data };        
+    return { message, patientData, data };
 };
 
 export const getAllUsers = async () =>
@@ -242,17 +245,18 @@ export const getUser = async (filter: WhereOptions) =>
         ],
     });
 
-export const getCurrentUserPermission = async (roleId: any) => await RolePermission.findAll({
-    deleted: false,
-    where: {
-        roleId
-    },
-    include: [
-        {
-            model: Permission,
-        }
-    ],
-})
+export const getCurrentUserPermission = async (roleId: any) =>
+    await RolePermission.findAll({
+        deleted: false,
+        where: {
+            roleId,
+        },
+        include: [
+            {
+                model: Permission,
+            },
+        ],
+    });
 
 export const getUserDetails = async (filter: WhereOptions) => {
     let patientsDataResponse;
@@ -267,6 +271,14 @@ export const getUserDetails = async (filter: WhereOptions) => {
             },
         ],
     });
+
+    userDataResponse.userDetail.panNumber = userDataResponse.userDetail.panNumber
+        ? await decryptData(userDataResponse.userDetail.panNumber)
+        : '';
+    userDataResponse.userDetail.aadharNumber = userDataResponse.userDetail.aadharNumber
+        ? await decryptData(userDataResponse.userDetail.aadharNumber)
+        : '';
+
     if (userDataResponse?.dataValues?.typeOfUser === 'STAFF') {
         staffDataResponse = await Staff.findOne({
             where: { userId: userDataResponse?.dataValues?.id },
@@ -283,6 +295,7 @@ export const getUserDetails = async (filter: WhereOptions) => {
         staffDataResponse,
         userDataResponse,
     };
+
     return dataResponse;
 };
 
@@ -389,6 +402,7 @@ export const getUserDetailsByUserIds = async (userIds: string[]) => {
             },
         ],
     });
+
     return data;
 };
 

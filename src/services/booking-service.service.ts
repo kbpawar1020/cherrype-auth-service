@@ -10,4 +10,4 @@ export const getHospitalList = async () => {
     };
 
     return await axios(config);
-}
+};
