@@ -7,7 +7,7 @@ export const getOnboardDoctorList = async (
     pageNumber: number
 ) => {
     const offset = (pageNumber - 1) * pageSize;
-    const onBoardList = await OnboardDoctorModel.findAll({
+    const onBoardList = await OnboardDoctorModel.findAndCountAll({
         order: [['createdAt', 'DESC']],
         where: {
             deleted: false,
@@ -16,4 +16,11 @@ export const getOnboardDoctorList = async (
         limit: pageSize,
     });
     return onBoardList;
-};
+}
+
+export const getOnboardDetailsById = async (id: any) =>
+    await OnboardDoctorModel.findOne({
+        where: {
+            id
+        }
+    })

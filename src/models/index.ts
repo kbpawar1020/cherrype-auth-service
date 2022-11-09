@@ -11,7 +11,7 @@ import PatientModel from './patients.model';
 import DoctorModel from './doctor.model';
 import ReviewModel from './review.model';
 import QuickResponseCodeModel from './quick-response-code.model';
-import OnboardDoctorModel from './onboardDoctor.model';
+import OnboardDoctorModel from './onBoardDoctor.model';
 
 const sequelize = new Sequelize(config.DB, config.USER, config.PASSWORD, {
     host: config.HOST,

@@ -20,6 +20,7 @@ export const BASE_ROUTES = {
     UPLOAD: `${BASE_URL}upload`,
     REVIEW: `${BASE_URL}review`,
     ONBOARD: `${BASE_URL}onboard`,
+    ONBOARD_DATA: `${BASE_URL}onboard-doctor`
 };
 
 export const ROUTES = {

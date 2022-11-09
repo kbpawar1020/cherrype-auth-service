@@ -10,4 +10,16 @@ export const getHospitalList = async () => {
     };
 
     return await axios(config);
-};
+}
+
+export const getHospitalById = async (hospitalId: any, authorizationToken: string) => {
+    const config = {
+        method: 'get',
+        url: `${process.env.BOOKING_SERVICE_URL}/hospitals/${hospitalId}`,
+        headers: {
+            Authorization: authorizationToken,
+        },
+    };
+
+    return await axios(config);
+}
