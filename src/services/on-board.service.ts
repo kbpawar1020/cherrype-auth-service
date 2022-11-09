@@ -28,8 +28,8 @@ export const sendAdvanceFormViaEmail = async (id: any) => {
         }
     })
     const emailId = onboardedResponse.email;
-    const {firstName} = onboardedResponse;
-    const {lastName} = onboardedResponse;
+    const { firstName } = onboardedResponse;
+    const { lastName } = onboardedResponse;
     let message;
     const domain = JWT_ISSUER;
     const token = generateAccessToken({ id });
@@ -59,6 +59,7 @@ export const sendAdvanceFormViaEmail = async (id: any) => {
     }
     return message;
 }
+
 export const getOnboardDetailsById = async (id: any) =>
     await OnboardDoctorModel.findOne({
         where: {
