@@ -2,10 +2,8 @@ import { JWT_ISSUER } from '../config/env.config';
 import db from '../models';
 import { generateAccessToken } from '../shared/utils/auth-utils';
 import { sendMail } from '../shared/utils/email';
-import JWT, { Secret } from 'jsonwebtoken';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
-const es6Renderer = require('express-es6-template-engine');
 
 export const getOnboardDoctorList = async (pageSize: number,
     pageNumber: number) => {
@@ -30,8 +28,8 @@ export const sendAdvanceFormViaEmail = async (id: any) => {
         }
     })
     const emailId = onboardedResponse.email;
-    const firstName = onboardedResponse.firstName;
-    const lastName = onboardedResponse.lastName;
+    const {firstName} = onboardedResponse;
+    const {lastName} = onboardedResponse;
     let message;
     const domain = JWT_ISSUER;
     const token = generateAccessToken({ id });

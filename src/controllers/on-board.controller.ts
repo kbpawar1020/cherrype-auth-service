@@ -1,9 +1,9 @@
 import { NextFunction, Request, Response } from 'express';
+import JWT, { Secret } from 'jsonwebtoken';
 import { getHospitalList } from '../services/booking-service.service';
 import { SPECIALIZATIONS } from '../shared/constants/common-constants';
 import db from '../models';
 import { getOnboardDoctorList, sendAdvanceFormViaEmail } from '../services/on-board.service';
-import JWT, { Secret } from 'jsonwebtoken';
 import { BOOKING_SERVICE_URL, JWT_ISSUER, JWT_SECRET_FOR_PASSWORD_RESET_TOKEN, JWT_SECRET_FOR_REFRESH_TOKEN } from '../config/env.config';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
@@ -162,7 +162,7 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
     next: NextFunction
 ) => {
     try {
-        const { ifscCode, panCard, shopAct, registrationNumber, accountNumber } = req.body;
+        // const { ifscCode, panCard, shopAct, registrationNumber, accountNumber } = req.body;
         console.log("req.body", req.body);
         const { token } = req.params;
         console.log("token", token);
@@ -175,7 +175,7 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
 
         const verified = JWT.verify(token, secret, options);
         console.log("verified", verified);
-        JWT.verify(token, secret, options, async function (err: any, decoded: any) {
+        JWT.verify(token, secret, options, async (err: any, decoded: any) => {
             try {
                 console.log("decoded", decoded);
                 console.log("err", err);
@@ -194,7 +194,7 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
                     }
                 });
             } catch (ex) {
-
+                next(ex);
             }
         })
     }
