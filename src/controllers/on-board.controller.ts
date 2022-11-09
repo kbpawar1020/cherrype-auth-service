@@ -12,7 +12,10 @@ export const handleDoctorOnboardBasicFormRender = async (
 ) => {
     try {
         const hospitals = await getHospitalList();
-        const hospitalNames = hospitals?.data?.data?.map((item: any) => ({ name: item.name, id: item.id }));
+        const hospitalNames = hospitals?.data?.data?.map((item: any) => ({
+            name: item.name,
+            id: item.id,
+        }));
         const specializations = SPECIALIZATIONS;
         res.render('doctor-onboard-basic-form', {
             locals: {
@@ -31,23 +34,36 @@ export const handleDoctorOnboardBasicFormRender = async (
                 state: '',
                 country: '',
                 pincode: '',
-                avgTicketSize: ''
-            }
+                avgTicketSize: '',
+            },
         });
-    }
-    catch (ex) {
+    } catch (ex) {
         next(ex);
     }
-}
+};
 
-export const handleDoctorOnboardBasicFormSubmit = async (req: Request, res: Response, next: NextFunction) => {
-    const { firstName, lastName, hospitalNames, specializations, address1, address2, city, country, pincode } = req.body;
+export const handleDoctorOnboardBasicFormSubmit = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    const {
+        firstName,
+        lastName,
+        hospitalNames,
+        specializations,
+        address1,
+        address2,
+        city,
+        country,
+        pincode,
+    } = req.body;
     const email = req.body.emailId;
     const phoneNumber = req.body.mobileNumber;
     const state = req.body.state[1];
     try {
         const user = await OnboardDoctorModel.findOne({
-            where: { phoneNumber }
+            where: { phoneNumber },
         });
         if (!user) {
             const onboardData = await OnboardDoctorModel.create({
@@ -62,8 +78,8 @@ export const handleDoctorOnboardBasicFormSubmit = async (req: Request, res: Resp
                 country,
                 pincode,
                 email,
-                phoneNumber
-            })
+                phoneNumber,
+            });
             if (onboardData) {
                 res.render('doctor-onboard-basic-form', {
                     locals: {
@@ -82,16 +98,16 @@ export const handleDoctorOnboardBasicFormSubmit = async (req: Request, res: Resp
                         state: '',
                         country: '',
                         pincode: '',
-                        avgTicketSize: ''
-                    }
+                        avgTicketSize: '',
+                    },
                 });
-            }
-            else {
+            } else {
                 res.render('doctor-onboard-basic-form', {
                     locals: {
                         successMessage: '',
                         linkErrorMessage: '',
-                        errorMessage: 'Error while registering your account, try again later',
+                        errorMessage:
+                            'Error while registering your account, try again later',
                         hospitalNames,
                         emailId: '',
                         mobileNumberValue: '',
@@ -104,27 +120,27 @@ export const handleDoctorOnboardBasicFormSubmit = async (req: Request, res: Resp
                         state: '',
                         country: '',
                         pincode: '',
-                        avgTicketSize: ''
-                    }
+                        avgTicketSize: '',
+                    },
                 });
             }
         }
-    }
-    catch (ex) {
+    } catch (ex) {
         next(ex);
     }
-}
+};
 
-export const handleGetOnboardData = async (req: Request, res: Response, next: NextFunction) => {
+export const handleGetOnboardData = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
     try {
         const pageSize = Number(req.query.pageSize) || 10;
         const pageNumber = Number(req.query.pageNumber) || 1;
-        const onBoardList = await getOnboardDoctorList(
-            pageSize,
-            pageNumber);
+        const onBoardList = await getOnboardDoctorList(pageSize, pageNumber);
         res.status(200).json(onBoardList);
-    }
-    catch (ex) {
+    } catch (ex) {
         next(ex);
     }
 }
