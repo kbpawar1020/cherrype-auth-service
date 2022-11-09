@@ -1,7 +1,7 @@
+import JWT from 'jsonwebtoken';
 import { JWT_ACCESS_TOKEN_EXPIRY_SECONDS, JWT_ISSUER, JWT_SECRET_FOR_ACCESS_TOKEN } from '../config/env.config';
 import db from '../models';
 import { sendMail } from '../shared/utils/email';
-import JWT from 'jsonwebtoken';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
 
@@ -36,7 +36,7 @@ export const sendAdvanceFormViaEmail = async (id: any) => {
 
     const domain = JWT_ISSUER;
     const payload = {
-        id: id
+        id
     }
 
     const secret = String(JWT_SECRET_FOR_ACCESS_TOKEN);

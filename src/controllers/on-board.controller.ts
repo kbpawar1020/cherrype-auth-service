@@ -183,12 +183,12 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
         console.log("req.body", req.body);
         const { token } = req.params;
         console.log("token", token);
-        const secret: JWT.Secret = String(JWT_SECRET_FOR_ACCESS_TOKEN);
-        const options: JWT.VerifyOptions = {
-            algorithms: ['HS256'],
-            issuer: JWT_ISSUER,
-            audience: BOOKING_SERVICE_URL
-        }
+        // const secret: JWT.Secret = String(JWT_SECRET_FOR_ACCESS_TOKEN);
+        // const options: JWT.VerifyOptions = {
+        //     algorithms: ['HS256'],
+        //     issuer: JWT_ISSUER,
+        //     audience: BOOKING_SERVICE_URL
+        // }
 
         // const privateKey: Secret = String(JWT_SECRET_FOR_REFRESH_TOKEN);
         const verified = await verifyRefreshToken(token)
