@@ -11,6 +11,8 @@ import PatientModel from './patients.model';
 import DoctorModel from './doctor.model';
 import ReviewModel from './review.model';
 import QuickResponseCodeModel from './quick-response-code.model';
+import EnquiryModel from './enquiry.model';
+import SubscribeModel from './subscribe.model';
 import OnboardDoctorModel from './onBoardDoctor.model';
 
 const sequelize = new Sequelize(config.DB, config.USER, config.PASSWORD, {
@@ -38,6 +40,8 @@ const db = {
     doctor: DoctorModel(sequelize, Sequelize),
     review: ReviewModel(sequelize, Sequelize),
     quickResponseCode: QuickResponseCodeModel(sequelize, Sequelize),
+    enquiry: EnquiryModel(sequelize, Sequelize),
+    subscribe: SubscribeModel(sequelize, Sequelize),
     onboardDoctor: OnboardDoctorModel(sequelize, Sequelize),
 };
 

@@ -11,6 +11,8 @@ export const ONBOARD_FORM = '/doctor/basic-info';
 export const ONBOARD_ADV_FORM = '/doctor/advance/:token';
 export const SEND_EMAIL = '/send-email/:id'
 export const ONBOARD_DOCTOR_LIST = '/doctors'
+export const SUBSCRIBE_ROUTE = '/subscribe'
+export const GET_ONBOARDING_LIST = '/doctor/onboard-list'
 
 export const BASE_ROUTES = {
     HEALTH_CHECK: `${BASE_URL}healthcheck`,
@@ -21,6 +23,7 @@ export const BASE_ROUTES = {
     ROLE: `${BASE_URL}roles`,
     UPLOAD: `${BASE_URL}upload`,
     REVIEW: `${BASE_URL}review`,
+    WEBSITE: `${BASE_URL}website`,
     ONBOARD: `${BASE_URL}onboard`,
     ONBOARD_DATA: `${BASE_URL}onboard-doctor`
 };
