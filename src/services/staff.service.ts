@@ -131,13 +131,14 @@ export const getPracticeStaffByDoctorId = async (
     return data;
 };
 
-export const getDoctorBasedOnFilter = async (searchKey: string) =>
-    await User.findAll({
+export const getDoctorBasedOnFilter = async (searchKey: string) => {
+    const role = await getRoleByName(DOCTOR);
+    return await User.findAll({
         where: {
             [Op.and]: [
                 {
                     typeOfUser: STAFF,
-                    roleId: 1,
+                    roleId: role.id,
                     deleted: false,
                 },
                 {
@@ -198,3 +199,4 @@ export const getDoctorBasedOnFilter = async (searchKey: string) =>
             },
         ],
     });
+}

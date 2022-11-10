@@ -8,11 +8,11 @@ export const handleCreateEnquiry = async (
     next: NextFunction
 ) => {
     try {
-        const {name} = req.body;
-        const {email} = req.body;
-        const {phoneNumber} = req.body;
-        const {subject} = req.body;
-        const {message} = req.body;
+        const { name } = req.body;
+        const { email } = req.body;
+        const { phoneNumber } = req.body;
+        const { subject } = req.body;
+        const { message } = req.body;
         const resp = await createUserEnquiry(name, email, phoneNumber, subject, message);
         res.status(200).json(resp);
     } catch (ex) {
