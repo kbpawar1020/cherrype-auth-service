@@ -21,8 +21,7 @@ export const getOnboardDoctorList = async (
     return onBoardList;
 }
 
-export const sendAdvanceFormViaEmail = async (id: any) => {
-
+export const sendOnboardAdvanceFormViaEmail = async (id: string) => {
     const onboardedResponse = await OnboardDoctorModel.findOne({
         where: {
             id,
@@ -30,8 +29,7 @@ export const sendAdvanceFormViaEmail = async (id: any) => {
         }
     })
     const emailId = onboardedResponse.email;
-    const { firstName } = onboardedResponse;
-    const { lastName } = onboardedResponse;
+    const { firstName, lastName } = onboardedResponse;
     let message;
 
     const domain = JWT_ISSUER;
@@ -45,7 +43,7 @@ export const sendAdvanceFormViaEmail = async (id: any) => {
         issuer: JWT_ISSUER,
     };
     const token = JWT.sign(payload, secret, options);
-    const advanceFormLink = `${domain}/v1/onboard/doctor/advance/${token}`;
+    const advanceFormLink = `${domain}/onboard/doctor/advance/${token}`;
     const mailBodyHTML = `
                       Hi ,${firstName} ${lastName}<br/>
                         Please fill this form ${advanceFormLink}.
@@ -58,7 +56,6 @@ export const sendAdvanceFormViaEmail = async (id: any) => {
 
     const isMailSent = await sendMail(emailId, "CherryPe | Registration", mailBodyHTML, '');
     if (isMailSent) {
-        console.log("Mail send successfully.");
         message = 'Email sent';
     }
     else {

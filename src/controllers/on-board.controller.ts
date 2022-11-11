@@ -3,7 +3,7 @@ import { NextFunction, Request, Response } from 'express';
 import { getHospitalById, getHospitalList } from '../services/booking-service.service';
 import { SPECIALIZATIONS } from '../shared/constants/common-constants';
 import db from '../models';
-import { getOnboardDetailsById, getOnboardDoctorList, sendAdvanceFormViaEmail } from '../services/on-board.service';
+import { getOnboardDetailsById, getOnboardDoctorList, sendOnboardAdvanceFormViaEmail } from '../services/on-board.service';
 import { JWT_ISSUER, ONBOARD_DOCTOR_ACCESS_TOKEN, ONBOARD_DOCTOR_EXPIRY_SECONDS } from '../config/env.config';
 import { onboardUploadFile } from './uploadImage.controller';
 
@@ -159,13 +159,11 @@ export const handleDoctorOnboardAdvanceFormRender = async (
                 successMessage: '',
                 linkErrorMessage: '',
                 errorMessage: '',
-                newUserAccountSuccessMessage: '',
                 accountNumber: '',
                 registrationNumber: '',
                 shopAct: '',
                 panCard: '',
                 ifscCode: '',
-                accountFile: []
             }
         });
     }
@@ -191,11 +189,11 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
         JWT.verify(token, secret, options, async (err: any, decoded: any) => {
             try {
                 if (err || !decoded || !decoded.id) {
-                    // const linkErrorMessage = err?.message === 'jwt expired' ? 'New customer account setup link has been expired.' : 'Invalid new customer account setup link.';
+                    const linkErrorMessage = err?.message === 'jwt expired' ? 'New customer account setup link has been expired.' : 'Invalid new customer account setup link.';
                     res.render('doctor-onboard-advance-form', {
                         locals: {
                             successMessage: '',
-                            linkErrorMessage: 'Invalid new customer account setup link.',
+                            linkErrorMessage,
                             errorMessage: '',
                             newUserAccountSuccessMessage: '',
                             accountNumber: '',
@@ -209,25 +207,28 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
                 }
                 else {
                     const uploadResponse = await onboardUploadFile(req);
-                    await OnboardDoctorModel.update(
-                        {
-                            ifsc: ifscCode,
-                            panCard,
-                            shopActNumber: shopAct,
-                            registrationNumber,
-                            accountNumber,
-                            accountNumberFilePath: uploadResponse[0].accountFilePath,
-                            ifscFilePath: uploadResponse[1].ifscFilePath,
-                            panCardFilePath: uploadResponse[2].panCardFilePath,
-                            registrationDetailFilePath: uploadResponse[3].registrationFilePath,
-                            shopActFilePath: uploadResponse[4].shopActFilePath
-                        },
-                        {
-                            where: {
-                                id: decoded.id
+                    if (uploadResponse[0].accountFilePath && uploadResponse[1].ifscFilePath && uploadResponse[2].panCardFilePath
+                        && uploadResponse[3].registrationFilePath && uploadResponse[4].shopActFilePath)
+                        await OnboardDoctorModel.update(
+                            {
+                                ifsc: ifscCode,
+                                panCard,
+                                shopActNumber: shopAct,
+                                registrationNumber,
+                                accountNumber,
+                                accountNumberFilePath: uploadResponse[0].accountFilePath,
+                                ifscFilePath: uploadResponse[1].ifscFilePath,
+                                panCardFilePath: uploadResponse[2].panCardFilePath,
+                                registrationDetailFilePath: uploadResponse[3].registrationFilePath,
+                                shopActFilePath: uploadResponse[4].shopActFilePath
                             },
-                        }
-                    );
+                            {
+                                where: {
+                                    id: decoded.id
+                                },
+                            }
+                        );
+
                     res.render('doctor-onboard-advance-form', {
                         locals: {
                             successMessage: 'Successfully submitted.',
@@ -256,7 +257,7 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
 export const handleAdvanceFormSendEmail = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const { id } = req.params;
-        const message = await sendAdvanceFormViaEmail(id);
+        const message = await sendOnboardAdvanceFormViaEmail(id);
         res.status(200).json({ message });
     } catch (ex) {
         next(ex);

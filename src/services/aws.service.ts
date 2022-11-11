@@ -94,7 +94,7 @@ export const uploadOnboardDoctorsFilesToS3 = async (file: any) => {
     const data = await fs.readFileSync(`./uploads/${file.filename}`);
     const params = {
         Bucket: process.env.AWS_PUBLIC_LINK_BUCKET_ONBOARD,
-        Key: `healthOk-${new Date().getTime()}.${file.filename
+        Key: `CherryPe-${new Date().getTime()}.${file.filename
             .split('.')
             .pop()}`,
         ContentType: file.mimetype,

@@ -1,3 +1,5 @@
+import { onboardUploadStorage } from "../../services/aws.service";
+
 export const EMPTY_ROUTE = '/';
 export const ID_ROUTE = '/:id';
 export const BASE_URL = '/v1/';
@@ -38,3 +40,6 @@ export const ROUTES = {
     FORGOT_PASSWORD: '/forgot-password',
     CURRENT_USER_PERMISSION: '/currentuser/permission',
 };
+
+export const cpUpload = onboardUploadStorage.fields([{ name: 'accountFile', maxCount: 1 }, { name: 'ifscFile', maxCount: 1 }
+    , { name: 'registrationFile', maxCount: 1 }, { name: 'panCardFile', maxCount: 1 }, { name: 'shopActFile', maxCount: 1 }])
