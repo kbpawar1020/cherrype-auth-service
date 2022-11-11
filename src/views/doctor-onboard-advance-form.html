@@ -108,12 +108,12 @@
         <div class="login-section login-register-section">
             <div class="register-title">
                 <h1>CherryPe Doctor Portal</h1>
+                ${
+                linkErrorMessage ? `<div class="error-message">${linkErrorMessage}</div>` :
+                successMessage ?
+                `
+                <div class="password-reset-success-message">${successMessage}</div>
             </div>
-            ${
-            linkErrorMessage ? `<div class="error-message">${linkErrorMessage}</div>` :
-            newUserAccountSuccessMessage ?
-            `
-            <div class="password-reset-success-message">${newUserAccountSuccessMessage}</div>
             <div class="flex justify-evenly">
                 <a href="/customer/login" class="btn btn-primary">Sign In</a>
             </div>
@@ -211,32 +211,6 @@
     <script
         src='https://intl-tel-input.com/node_modules/intl-tel-input/build/js/intlTelInput.js?1549804213570'></script>
     <script>
-        var countryData = window.intlTelInputGlobals.getCountryData(),
-            input = document.querySelector("#mobileNumber"),
-            addressDropdown = document.querySelector("#country");
-
-        var iti = window.intlTelInput(input, {
-            hiddenInput: "full_phone",
-            preferredCountries: ["in", "us", "sg", "hk", "cn"],
-            utilsScript: "https://intl-tel-input.com/node_modules/intl-tel-input/build/js/utils.js?1549804213570"
-        });
-
-        for (var i = 0; i < countryData.length; i++) {
-            var country = countryData[i];
-            var optionNode = document.createElement("option");
-            optionNode.value = country.iso2;
-            var textNode = document.createTextNode(country.name);
-            optionNode.appendChild(textNode);
-            addressDropdown.appendChild(optionNode);
-        }
-        addressDropdown.value = iti.getSelectedCountryData().iso2;
-
-        input.addEventListener('countrychange', function (e) {
-            addressDropdown.value = iti.getSelectedCountryData().iso2;
-        });
-        addressDropdown.addEventListener('change', function () {
-            iti.setCountry(this.value);
-        });
     </script>
     <script type="text/javascript">
         function terms_changed(termsCheckBox) {
@@ -245,12 +219,6 @@
             } else {
                 document.getElementById("submit_button").disabled = true;
             }
-        }
-
-        function uploadFiles(id){
-            const element = document.getElementById(id);
-            console.log("files", element.files[0]);
-            id = element.files[0].file;
         }
     </script>
     <script>

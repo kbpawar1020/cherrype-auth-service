@@ -195,13 +195,11 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
                             successMessage: '',
                             linkErrorMessage,
                             errorMessage: '',
-                            newUserAccountSuccessMessage: '',
                             accountNumber: '',
                             registrationNumber: '',
                             shopAct: '',
                             panCard: '',
                             ifscCode: '',
-                            accountFile: []
                         }
                     });
                 }
@@ -231,16 +229,14 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
 
                     res.render('doctor-onboard-advance-form', {
                         locals: {
-                            successMessage: 'Successfully submitted.',
+                            successMessage: 'Form submitted successfully.',
                             linkErrorMessage: '',
                             errorMessage: '',
-                            newUserAccountSuccessMessage: '',
                             accountNumber: '',
                             registrationNumber: '',
                             shopAct: '',
                             panCard: '',
                             ifscCode: '',
-                            accountFile: []
                         }
                     });
                 }
