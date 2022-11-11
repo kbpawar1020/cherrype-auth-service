@@ -67,8 +67,8 @@ export const createUser = async (body: any) => {
     let patientData;
     const user = await User.findOne({ where: { phoneNumber } });
     let data;
-    const encryptedPanNumber = await encryptData(panNumber);
-    const encryptedAadharNumber = await encryptData(aadharNumber);
+    const encryptedPanNumber = panNumber ? await encryptData(panNumber) : '';
+    const encryptedAadharNumber = aadharNumber ? await encryptData(aadharNumber) : '';
     if (!user) {
         data = await User.create({
             firstName,
