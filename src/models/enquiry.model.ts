@@ -11,6 +11,12 @@ const EnquiryModel = (sequelize: Sequelize, _Sequelize: any) => {
         },
         name: {
             type: DataTypes.STRING,
+            allowNull: false,
+            validate: {
+                notNull: {
+                    msg: 'Please enter your name'
+                }
+            },
         },
         email: {
             type: DataTypes.STRING,
@@ -23,6 +29,12 @@ const EnquiryModel = (sequelize: Sequelize, _Sequelize: any) => {
         },
         message: {
             type: DataTypes.STRING,
+            allowNull: false,
+            validate: {
+                notNull: {
+                    msg: 'Please enter message'
+                }
+            }
         },
         ...auditColumns,
     });
