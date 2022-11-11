@@ -134,7 +134,7 @@
                             placeholder="Enter Account Number" name="accountNumber" value="${accountNumber}" />
                         <div class="upload-button">
                             <div class="input-group">
-                                <input type="file" name="accountFile">
+                                <input type="file" id="accountFile" name="accountFile" onchange="uploadFiles('accountFile')">
                             </div>
                         </div>
                     </div>
@@ -145,7 +145,7 @@
                             name="ifscCode" value="${ifscCode}" />
                         <div class="upload-button">
                             <div class="input-group">
-                                <input type="file" name="ifscFile">
+                                <input type="file" id="ifscCode" name="ifscFile">
                             </div>
                         </div>
                     </div>
@@ -161,7 +161,7 @@
                             value="${registrationNumber}" />
                         <div class="upload-button">
                             <div class="input-group">
-                                <input type="file" name="registrationFile">
+                                <input type="file" id='registrationFile' name="registrationFile">
                             </div>
                         </div>
                     </div>
@@ -171,7 +171,7 @@
                             name="panCard" value="${panCard}" />
                         <div class="upload-button">
                             <div class="input-group">
-                                <input type="file" name="panCardFile">
+                                <input type="file" id="panCardFile" name="panCardFile">
                             </div>
                         </div>
                     </div>
@@ -184,7 +184,7 @@
                             name="shopAct" value="${shopAct}" />
                         <div class="upload-button">
                             <div class="input-group">
-                                <input type="file" name="shopActFile">
+                                <input type="file" id="shopActFile" name="shopActFile">
                             </div>
                         </div>
                     </div>
@@ -246,6 +246,16 @@
                 document.getElementById("submit_button").disabled = true;
             }
         }
+
+        function uploadFiles(id){
+            const element = document.getElementById(id);
+            console.log("files", element.files[0]);
+            id = element.files[0].file;
+        }
+    </script>
+    <script>
+        const files = document.getElementById("accountFile");
+        console.log("files", files);
     </script>
 </body>
 

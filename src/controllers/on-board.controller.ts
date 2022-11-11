@@ -1,9 +1,11 @@
+import JWT from 'jsonwebtoken';
 import { NextFunction, Request, Response } from 'express';
 import { getHospitalById, getHospitalList } from '../services/booking-service.service';
 import { SPECIALIZATIONS } from '../shared/constants/common-constants';
 import db from '../models';
 import { getOnboardDetailsById, getOnboardDoctorList, sendAdvanceFormViaEmail } from '../services/on-board.service';
-import { verifyRefreshToken } from '../shared/utils/auth-utils';
+import { JWT_ISSUER, ONBOARD_DOCTOR_ACCESS_TOKEN, ONBOARD_DOCTOR_EXPIRY_SECONDS } from '../config/env.config';
+import { onboardUploadFile } from './uploadImage.controller';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
 export const handleDoctorOnboardBasicFormRender = async (
@@ -163,6 +165,7 @@ export const handleDoctorOnboardAdvanceFormRender = async (
                 shopAct: '',
                 panCard: '',
                 ifscCode: '',
+                accountFile: []
             }
         });
     }
@@ -177,47 +180,66 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
     next: NextFunction
 ) => {
     try {
-        // const { ifscCode, panCard, shopAct, registrationNumber, accountNumber } = req.body;
-        console.log("req.body", req.body);
+        console.log('here------------>')
+        const { ifscCode, panCard, shopAct, registrationNumber, accountNumber, accountFile, ifscFile, registrationFile, panCardFile, shopActFile } = req.body;
+        // const {accountFile, ifscFile, registrationFile, panCardFile, shopActFile} = req;
+        console.log("req.file", req.file);
         const { token } = req.params;
-        console.log("token", token);
-        // const secret: JWT.Secret = String(JWT_SECRET_FOR_ACCESS_TOKEN);
-        // const options: JWT.VerifyOptions = {
-        //     algorithms: ['HS256'],
-        //     issuer: JWT_ISSUER,
-        //     audience: BOOKING_SERVICE_URL
-        // }
-
-        // const privateKey: Secret = String(JWT_SECRET_FOR_REFRESH_TOKEN);
-        const verified = await verifyRefreshToken(token)
-        // const verified = JWT.verify(token, privateKey);
-        console.log("verified", verified);
-        // JWT.verify(token, secret, options, async (err: any, decoded: any) => {
-
-        if (verified) {
+        const secret: JWT.Secret = String(ONBOARD_DOCTOR_ACCESS_TOKEN);
+        const options: JWT.SignOptions = {
+            algorithm: 'HS256',
+            expiresIn: ONBOARD_DOCTOR_EXPIRY_SECONDS,
+            issuer: JWT_ISSUER,
+        };
+        JWT.verify(token, secret, options, async (err: any, decoded: any) => {
+            console.log("decoded", decoded);
             try {
-                console.log("verified", verified);
-                // console.log("err", err);
+                if (err || !decoded || !decoded.id) {
+                    // const linkErrorMessage = err?.message === 'jwt expired' ? 'New customer account setup link has been expired.' : 'Invalid new customer account setup link.';
+                    res.render('doctor-onboard-advance-form', {
+                        locals: {
+                            successMessage: '',
+                            linkErrorMessage: '',
+                            errorMessage: '',
+                            newUserAccountSuccessMessage: '',
+                            accountNumber: '',
+                            registrationNumber: '',
+                            shopAct: '',
+                            panCard: '',
+                            ifscCode: '',
+                        }
+                    });
+                }
+                else {
+                    console.log("req.files==>", req?.files);
+                    console.log("req.body", req.body)
+                    const uploadResponse = onboardUploadFile(req, res, next);
+                    console.log("uploadResponse", uploadResponse);
 
-                res.render('doctor-onboard-advance-form', {
-                    locals: {
-                        successMessage: '',
-                        linkErrorMessage: '',
-                        errorMessage: '',
-                        newUserAccountSuccessMessage: '',
-                        accountNumber: '',
-                        registrationNumber: '',
-                        shopAct: '',
-                        panCard: '',
-                        ifscCode: '',
-                    }
-                });
-
+                    await OnboardDoctorModel.update(
+                        {
+                            ifsc: ifscCode,
+                            panCard,
+                            shopActNumber: shopAct,
+                            registrationNumber,
+                            accountNumber,
+                            accountFile,
+                            ifscFile,
+                            registrationFile,
+                            panCardFile,
+                            shopActFile
+                        },
+                        {
+                            where: {
+                                id: decoded.id
+                            },
+                        }
+                    );
+                }
             } catch (ex) {
                 next(ex);
             }
-        }
-        // })
+        })
     }
     catch (ex) {
         next(ex);

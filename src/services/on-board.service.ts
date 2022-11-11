@@ -1,5 +1,5 @@
 import JWT from 'jsonwebtoken';
-import { JWT_ACCESS_TOKEN_EXPIRY_SECONDS, JWT_ISSUER, JWT_SECRET_FOR_ACCESS_TOKEN } from '../config/env.config';
+import { JWT_ISSUER, ONBOARD_DOCTOR_ACCESS_TOKEN, ONBOARD_DOCTOR_EXPIRY_SECONDS } from '../config/env.config';
 import db from '../models';
 import { sendMail } from '../shared/utils/email';
 
@@ -38,17 +38,14 @@ export const sendAdvanceFormViaEmail = async (id: any) => {
     const payload = {
         id
     }
-
-    const secret = String(JWT_SECRET_FOR_ACCESS_TOKEN);
-    // const token = JWT.sign(payload, secret, options);
+    const secret = String(ONBOARD_DOCTOR_ACCESS_TOKEN);
     const options: JWT.SignOptions = {
         algorithm: 'HS256',
-        expiresIn: JWT_ACCESS_TOKEN_EXPIRY_SECONDS,
+        expiresIn: ONBOARD_DOCTOR_EXPIRY_SECONDS,
         issuer: JWT_ISSUER,
     };
     const token = JWT.sign(payload, secret, options);
     const advanceFormLink = `${domain}/v1/onboard/doctor/advance/${token}`;
-    // const precompiled = es6Renderer();
     const mailBodyHTML = `
                       Hi ,${firstName} ${lastName}<br/>
                         Please fill this form ${advanceFormLink}.
@@ -76,3 +73,19 @@ export const getOnboardDetailsById = async (id: any) =>
             id
         }
     })
+
+export const uploadImage = async (
+    profilePicture: string,
+    userId: any) => {
+    const res = await OnboardDoctorModel.update(
+        {
+            profilePicture,
+        },
+        {
+            where: {
+                userId,
+            },
+        }
+    );
+    return res;
+};
