@@ -73,9 +73,9 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                 firstName,
                 lastName,
                 hospitalId: hospitalNames,
-                specializations,
-                address1,
-                address2,
+                specialization: specializations,
+                addressLine1: address1,
+                addressLine2: address2,
                 city,
                 state,
                 country,
@@ -180,10 +180,8 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
     next: NextFunction
 ) => {
     try {
-        console.log('here------------>')
         const { ifscCode, panCard, shopAct, registrationNumber, accountNumber, accountFile, ifscFile, registrationFile, panCardFile, shopActFile } = req.body;
         // const {accountFile, ifscFile, registrationFile, panCardFile, shopActFile} = req;
-        console.log("req.file", req.file);
         const { token } = req.params;
         const secret: JWT.Secret = String(ONBOARD_DOCTOR_ACCESS_TOKEN);
         const options: JWT.SignOptions = {
@@ -192,13 +190,48 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
             issuer: JWT_ISSUER,
         };
         JWT.verify(token, secret, options, async (err: any, decoded: any) => {
-            console.log("decoded", decoded);
             try {
                 if (err || !decoded || !decoded.id) {
                     // const linkErrorMessage = err?.message === 'jwt expired' ? 'New customer account setup link has been expired.' : 'Invalid new customer account setup link.';
                     res.render('doctor-onboard-advance-form', {
                         locals: {
                             successMessage: '',
+                            linkErrorMessage: 'Invalid new customer account setup link.',
+                            errorMessage: '',
+                            newUserAccountSuccessMessage: '',
+                            accountNumber: '',
+                            registrationNumber: '',
+                            shopAct: '',
+                            panCard: '',
+                            ifscCode: '',
+                            accountFile: []
+                        }
+                    });
+                }
+                else {
+                    const uploadResponse = await onboardUploadFile(req, res, next);
+                    await OnboardDoctorModel.update(
+                        {
+                            ifsc: ifscCode,
+                            panCard,
+                            shopActNumber: shopAct,
+                            registrationNumber,
+                            accountNumber,
+                            accountNumberFilePath: uploadResponse[0].accountFilePath,
+                            ifscFilePath: uploadResponse[1].ifscFilePath,
+                            panCardFilePath: uploadResponse[2].panCardFilePath,
+                            registrationDetailFilePath: uploadResponse[3].registrationFilePath,
+                            shopActFilePath: uploadResponse[4].shopActFilePath
+                        },
+                        {
+                            where: {
+                                id: decoded.id
+                            },
+                        }
+                    );
+                    res.render('doctor-onboard-advance-form', {
+                        locals: {
+                            successMessage: 'Successfully submitted.',
                             linkErrorMessage: '',
                             errorMessage: '',
                             newUserAccountSuccessMessage: '',
@@ -207,34 +240,9 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
                             shopAct: '',
                             panCard: '',
                             ifscCode: '',
+                            accountFile: []
                         }
                     });
-                }
-                else {
-                    console.log("req.files==>", req?.files);
-                    console.log("req.body", req.body)
-                    const uploadResponse = onboardUploadFile(req, res, next);
-                    console.log("uploadResponse", uploadResponse);
-
-                    await OnboardDoctorModel.update(
-                        {
-                            ifsc: ifscCode,
-                            panCard,
-                            shopActNumber: shopAct,
-                            registrationNumber,
-                            accountNumber,
-                            accountFile,
-                            ifscFile,
-                            registrationFile,
-                            panCardFile,
-                            shopActFile
-                        },
-                        {
-                            where: {
-                                id: decoded.id
-                            },
-                        }
-                    );
                 }
             } catch (ex) {
                 next(ex);

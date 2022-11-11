@@ -125,7 +125,7 @@
             <div>
                 <h4 class="login-title">Register</h4>
             </div>
-            <form id="loginForm" class="formFields" method="POST" enctype="application/x-www-form-urlencoded">
+            <form id="loginForm" class="formFields" method="POST" enctype="multipart/form-data">
                 <input type="hidden" name="response_type" value="code" />
                 <div class="flex">
                     <div class="form-group">
@@ -134,7 +134,7 @@
                             placeholder="Enter Account Number" name="accountNumber" value="${accountNumber}" />
                         <div class="upload-button">
                             <div class="input-group">
-                                <input type="file" id="accountFile" name="accountFile" onchange="uploadFiles('accountFile')">
+                                <input type="file" id="accountFile" name="accountFile">
                             </div>
                         </div>
                     </div>
@@ -145,7 +145,7 @@
                             name="ifscCode" value="${ifscCode}" />
                         <div class="upload-button">
                             <div class="input-group">
-                                <input type="file" id="ifscCode" name="ifscFile">
+                                <input type="file" id="ifscFile" name="ifscFile">
                             </div>
                         </div>
                     </div>

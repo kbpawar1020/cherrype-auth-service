@@ -32,17 +32,28 @@ export const onboardUploadFile = async (
     try {
         const imagepath: any = [];
         const files: any = req.files ?? [];
-        console.log("files", files);
+        const accountFilePath = await uploadOnboardDoctorsFilesToS3(files.accountFile[0]);
+        await deleteOnboardFile(files.accountFile[0]);
+        imagepath.push({ accountFilePath: accountFilePath.Location });
 
-        /* eslint-disable no-await-in-loop */
-        for (let i = 0; i < files.length; i++) {
-            const file = files[i];
-            console.log("file", file);
-            const data = await uploadOnboardDoctorsFilesToS3(file);
-            await deleteOnboardFile(file);
-            imagepath.push(data.key)
-        }
-        res.send(200).json({ imagepath })
+        const ifscFilePath = await uploadOnboardDoctorsFilesToS3(files.ifscFile[0]);
+        await deleteOnboardFile(files.ifscFile[0]);
+        imagepath.push({ ifscFilePath: ifscFilePath.Location });
+
+        const panCardFilePath = await uploadOnboardDoctorsFilesToS3(files.panCardFile[0]);
+        await deleteOnboardFile(files.panCardFile[0]);
+        imagepath.push({ panCardFilePath: panCardFilePath.Location });
+
+        const registrationFilePath = await uploadOnboardDoctorsFilesToS3(files.registrationFile[0]);
+        await deleteOnboardFile(files.registrationFile[0]);
+        imagepath.push({ registrationFilePath: registrationFilePath.Location });
+
+        const shopActFilePath = await uploadOnboardDoctorsFilesToS3(files.shopActFile[0]);
+        await deleteOnboardFile(files.shopActFile[0]);
+        imagepath.push({ shopActFilePath: shopActFilePath.Location });
+
+        return imagepath;
+        // res.send(200).json({ imagepath })
     } catch (ex) {
         next(ex);
     }

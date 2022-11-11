@@ -72,18 +72,18 @@ export const uploadQuickResponseCodeToS3 = async (
 
 const onboardStorage = multer.diskStorage({
     destination(req: any, file: any, cb: any) {
-        cb(null, './Onboard-files');
+        cb(null, './uploads');
     },
     filename(req: any, file: any, cb: any) {
-        cb(null, `${file.fieldname  }-${  Date.now()  }${file.originalname}`)
+        cb(null, `${file.fieldname}-${Date.now()}${file.originalname}`)
     },
 });
-export const onboardUploadStorage = multer({ onboardStorage });
+export const onboardUploadStorage = multer({ storage: onboardStorage });
 
 export const deleteOnboardFile = async (file: any) => {
     try {
-        if (fs.existsSync(file.path)) {
-            await unlink(file.path);
+        if (fs.existsSync(`./uploads/${file.filename}`)) {
+            await unlink(`./uploads/${file.filename}`);
         }
     } catch (error: any) {
         console.error('there was an error:', error.message);
@@ -91,11 +91,10 @@ export const deleteOnboardFile = async (file: any) => {
 };
 
 export const uploadOnboardDoctorsFilesToS3 = async (file: any) => {
-    const data = await fs.readFileSync(file.path);
-    console.log("data", data);
+    const data = await fs.readFileSync(`./uploads/${file.filename}`);
     const params = {
         Bucket: process.env.AWS_PUBLIC_LINK_BUCKET_ONBOARD,
-        Key: `healthOk-${new Date().getTime()}.${file.originalname
+        Key: `healthOk-${new Date().getTime()}.${file.filename
             .split('.')
             .pop()}`,
         ContentType: file.mimetype,
