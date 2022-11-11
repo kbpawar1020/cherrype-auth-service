@@ -26,8 +26,6 @@ export const uploadFile = async (
 
 export const onboardUploadFile = async (
     req: Request,
-    res: Response,
-    next: NextFunction
 ) => {
     try {
         const imagepath: any = [];
@@ -53,8 +51,7 @@ export const onboardUploadFile = async (
         imagepath.push({ shopActFilePath: shopActFilePath.Location });
 
         return imagepath;
-        // res.send(200).json({ imagepath })
     } catch (ex) {
-        next(ex);
+        return ex;
     }
 };

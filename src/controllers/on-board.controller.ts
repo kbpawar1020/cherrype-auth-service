@@ -208,7 +208,7 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
                     });
                 }
                 else {
-                    const uploadResponse = await onboardUploadFile(req, res, next);
+                    const uploadResponse = await onboardUploadFile(req);
                     await OnboardDoctorModel.update(
                         {
                             ifsc: ifscCode,
