@@ -242,6 +242,9 @@ export const getUser = async (filter: WhereOptions) =>
             {
                 model: Doctor,
             },
+            {
+                model: UserDetail,
+            },
         ],
     });
 
