@@ -180,8 +180,7 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
     next: NextFunction
 ) => {
     try {
-        const { ifscCode, panCard, shopAct, registrationNumber, accountNumber, accountFile, ifscFile, registrationFile, panCardFile, shopActFile } = req.body;
-        // const {accountFile, ifscFile, registrationFile, panCardFile, shopActFile} = req;
+        const { ifscCode, panCard, shopAct, registrationNumber, accountNumber } = req.body;
         const { token } = req.params;
         const secret: JWT.Secret = String(ONBOARD_DOCTOR_ACCESS_TOKEN);
         const options: JWT.SignOptions = {
