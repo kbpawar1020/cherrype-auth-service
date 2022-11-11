@@ -3,7 +3,6 @@ import {
     handleGetOnboardData, handleDoctorOnboardBasicFormSubmit,
     handleDoctorOnboardBasicFormRender, handleAdvanceFormSendEmail, handleDoctorOnboardAdvanceFormRender, handleDoctorOnboardAdvanceFormSubmit
 } from '../controllers/on-board.controller';
-import { onboardUploadStorage } from '../services/aws.service';
 import { cpUpload, ONBOARD_ADV_FORM, ONBOARD_DOCTOR_LIST, ONBOARD_FORM, SEND_EMAIL } from '../shared/constants/url';
 
 const onboardDoctorRouter = express.Router();
