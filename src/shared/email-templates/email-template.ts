@@ -541,7 +541,7 @@ export const emailTemplate = (firstName: string, advanceFormLink: any, headerMes
                                         <p class="f-fallback sub align-center">&copy; 2021 CherryPe. All rights reserved.
                                         </p>
                                         <p class="f-fallback sub align-center">
-                                            <a href="https://www.kuulie.com" target="_blank">https://www.cherrype.com</a>
+                                            <a href="https://www.cherrype.com" target="_blank">https://www.cherrype.com</a>
                                         </p>
                                     </td>
                                 </tr>

@@ -3,7 +3,7 @@ import { NextFunction, Request, Response } from 'express';
 import { getHospitalById, getHospitalList } from '../services/booking-service.service';
 import { SPECIALIZATIONS } from '../shared/constants/common-constants';
 import db from '../models';
-import { getOnboardDetailsById, getOnboardDoctorList, sendOnboardAdvanceFormViaEmail } from '../services/on-board.service';
+import { getOnboardDetailsById, getOnboardDoctorList, OnboardConfirmedDoctor, sendOnboardAdvanceFormViaEmail } from '../services/on-board.service';
 import { JWT_ISSUER, ONBOARD_DOCTOR_ACCESS_TOKEN, ONBOARD_DOCTOR_EXPIRY_SECONDS } from '../config/env.config';
 import { onboardUploadFile } from './uploadImage.controller';
 
@@ -157,7 +157,7 @@ export const handleGetOnboardData = async (
                 onBoardList.rows[i].hospital = hospital?.data?.data?.name;
             }
         }
-        res.status(200).json({ onBoardList });
+        res.status(200).json({ data: onBoardList });
     } catch (ex) {
         next(ex);
     }
@@ -283,6 +283,16 @@ export const handleGetOnboardDetailsById = async (req: Request, res: Response, n
         const onboard = JSON.parse(JSON.stringify(onboardResponse));
         onboard.hospitalName = hospitalName;
         res.status(200).json({ data: onboard });
+    }
+    catch (ex) {
+        next(ex);
+    }
+}
+
+export const handleConfirmDoctor = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const response = await OnboardConfirmedDoctor(req.body);
+        res.status(200).json({ data: response })
     }
     catch (ex) {
         next(ex);

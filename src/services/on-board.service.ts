@@ -3,6 +3,9 @@ import { JWT_ISSUER, ONBOARD_DOCTOR_ACCESS_TOKEN, ONBOARD_DOCTOR_EXPIRY_SECONDS 
 import db from '../models';
 import { sendMail } from '../shared/utils/email';
 import { emailTemplate } from '../shared/email-templates/email-template';
+import { createUser } from './user.service';
+import { DOCTOR, STAFF } from '../shared/constants/common-constants';
+import { getRoleByName } from './role.service';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
 
@@ -79,3 +82,20 @@ export const uploadImage = async (
     );
     return res;
 };
+
+export const OnboardConfirmedDoctor = async (body: any) => {
+    const { pgKeyId, pgKeySecrete, pgAccountId, id } = body;
+    const onboardResponse = await getOnboardDetailsById(id);
+    const role = await getRoleByName(DOCTOR);
+    const onboardPayload = {
+        ...onboardResponse?.dataValues,
+        pgKeyId, pgKeySecrete, pgAccountId, active: true, roleId: role.id, typeOfUser: STAFF,
+        gender: '', profilePicture: '',
+        dob: '', maritalStatus: '',
+        emergencyContact: '',
+        middle: '', password: '', pinCode: 0, bloodGroup: '', height: '', weight: '', yearsOfExperience: '', imaNo: '',
+        consultationFee: 0.0, followUpFee: 0.0, panNumber: '', aadharNumber: '', about: ' ',
+    }
+    const createUserResponse = await createUser(onboardPayload);
+    return { createUserResponse };
+}
