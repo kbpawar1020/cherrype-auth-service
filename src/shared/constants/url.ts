@@ -22,7 +22,8 @@ export const BASE_ROUTES = {
     REVIEW: `${BASE_URL}review`,
     WEBSITE: `${BASE_URL}website`,
     ONBOARD: `${BASE_URL}onboard`,
-    ONBOARD_DATA: `${BASE_URL}onboard-doctor`
+    ONBOARD_DATA: `${BASE_URL}onboard-doctor`,
+    PUSHNOTIFICATION: `${BASE_URL}push-notification`
 };
 
 export const ROUTES = {

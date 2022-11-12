@@ -13,6 +13,7 @@ import reviewRouter from './routes/review.route';
 import websiteRouter from './routes/website.route';
 import onboardDoctorRouter from './routes/on-board.route';
 import onboardDataRouter from './routes/onboard-data.route';
+import pushNotificationRouter from './routes/push-notification-token.route';
 
 const {
     verifyAuth,
@@ -51,7 +52,8 @@ app.use(BASE_ROUTES.UPLOAD, uploadImageRouter);
 app.use(BASE_ROUTES.WEBSITE, websiteRouter);
 
 app.use(BASE_ROUTES.ONBOARD, onboardDoctorRouter);
-app.use(BASE_ROUTES.ONBOARD_DATA, verifyAuth, onboardDataRouter)
+app.use(BASE_ROUTES.ONBOARD_DATA, verifyAuth, onboardDataRouter);
+app.use(BASE_ROUTES.PUSHNOTIFICATION, pushNotificationRouter);
 app.use(errorHandler);
 
 export { app };
