@@ -53,7 +53,7 @@ app.use(BASE_ROUTES.WEBSITE, websiteRouter);
 
 app.use(BASE_ROUTES.ONBOARD, onboardDoctorRouter);
 app.use(BASE_ROUTES.ONBOARD_DATA, verifyAuth, onboardDataRouter);
-app.use(BASE_ROUTES.PUSHNOTIFICATION, pushNotificationRouter);
+app.use(BASE_ROUTES.PUSH_NOTIFICATION, pushNotificationRouter);
 app.use(errorHandler);
 
 export { app };
