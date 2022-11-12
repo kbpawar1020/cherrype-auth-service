@@ -60,6 +60,7 @@ export const handleDoctorOnboardBasicFormSubmit = async (
         city,
         country,
         pincode,
+        avgTicketSize
     } = req.body;
     const email = req.body.emailId;
     const phoneNumber = req.body.mobileNumber;
@@ -82,6 +83,7 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                 pincode,
                 email,
                 phoneNumber,
+                avgTicketSize
             });
             if (onboardData) {
                 res.render('doctor-onboard-basic-form', {
