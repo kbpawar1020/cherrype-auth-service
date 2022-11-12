@@ -66,6 +66,7 @@ export const handleDoctorOnboardBasicFormSubmit = async (
     const phoneNumber = req.body.mobileNumber;
     const state = req.body.state[1];
     try {
+        const status = "Received";
         const user = await OnboardDoctorModel.findOne({
             where: { phoneNumber },
         });
@@ -83,7 +84,8 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                 pincode,
                 email,
                 phoneNumber,
-                avgTicketSize
+                avgTicketSize,
+                status
             });
             if (onboardData) {
                 res.render('doctor-onboard-basic-form', {
