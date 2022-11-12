@@ -30,7 +30,7 @@ export const sendOnboardAdvanceFormViaEmail = async (id: string) => {
         }
     })
     const emailId = onboardedResponse.email;
-    const { firstName, lastName } = onboardedResponse;
+    const { firstName } = onboardedResponse;
     let message;
 
     const domain = JWT_ISSUER;
