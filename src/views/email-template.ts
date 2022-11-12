@@ -475,7 +475,7 @@ export const emailTemplate = (firstName: string, advanceFormLink: any, headerMes
                     <tr>
                         <td class="email-masthead">
                         <a href="https://www.cherrype.com/" class="f-fallback email-masthead_name">
-                        <img src="https://healthok-public.s3.ap-south-1.amazonaws.com/Onboard-files/CherryPe-1668237188345.png"height="100" width="200" alt=""/>
+                        <img src="https://healthok-public.s3.ap-south-1.amazonaws.com/Onboard-files/CherryPe-1668237188345.png" width="27%" alt=""/>
                     </a>
                         </td>
                     </tr>
