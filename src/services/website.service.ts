@@ -30,7 +30,7 @@ export const createSubscribe = async (email: any) => {
       <br/>
       <b>
     Thanks and Regards,<br/>
-    The Cherry Pe Team
+    The CherryPe Team
     </b>
   `;
     let message;
