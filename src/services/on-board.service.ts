@@ -45,7 +45,7 @@ export const sendOnboardAdvanceFormViaEmail = async (id: string) => {
     };
     const token = JWT.sign(payload, secret, options);
     const advanceFormLink = `${domain}/onboard/doctor/advance/${token}`;
-    const headerMessage = `You recently Submitted Request to join CherryPe. Please To go this link and fill your details for next procedure.`
+    const headerMessage = `You recently Submitted Request to join CherryPe. Kindly click on the link given below to fill the details for the next process of Onboarding.`
 
     const isMailSent = await sendMail(emailId, "CherryPe | Registration", emailTemplate(firstName, advanceFormLink, headerMessage), '');
     if (isMailSent) {

@@ -108,8 +108,8 @@
                     <div class="form-group">
                         <label>Hospital Name</label>
                         <select type="text" id="selectNumber" class="form-control input-lg"
-                            placeholder="Enter Hospital Name" name="hospitalNames" value="${hospitalNames}">
-                            ${hospitalNames.map(hospital => `
+                            placeholder="Select hospitalList" name="hospitalList" value="${hospitalList}">
+                            ${hospitalList.map(hospital => `
                             <option value="${hospital.id}">${hospital.name}</option>
                             `).join('')}
 
@@ -118,7 +118,7 @@
                     <div class="form-group">
                         <label>Specialization</label>
                         <select type="text" id="specializations" class="form-control input-lg"
-                            placeholder="Enter Specialization" name="specializations" value="${specializations}">
+                            placeholder="Select Specialization" name="specializations" value="${specializations}">
                             ${specializations.map((specialization)=>`
                             <option value="${specialization}">${specialization}</option>
                             `).join('')}</option>
