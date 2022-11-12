@@ -7,9 +7,7 @@ export const handleAddUpdateNotificationToken = async (
     next: NextFunction
 ) => {
     try {
-        const { userId } = req.body;
-        const { token } = req.body;
-        const { deviceId } = req.body;
+        const { userId, token, deviceId } = req.body;
         const pushNotification = await addUpdatePushNotification(userId, token, deviceId);
         res.status(200).json({ data: pushNotification });
     } catch (ex) {
