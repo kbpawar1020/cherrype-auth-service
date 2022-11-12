@@ -2,7 +2,7 @@ import JWT from 'jsonwebtoken';
 import { JWT_ISSUER, ONBOARD_DOCTOR_ACCESS_TOKEN, ONBOARD_DOCTOR_EXPIRY_SECONDS } from '../config/env.config';
 import db from '../models';
 import { sendMail } from '../shared/utils/email';
-import { emailTemplate } from '../views/email-template';
+import { emailTemplate } from '../shared/email-templates/email-template';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
 
