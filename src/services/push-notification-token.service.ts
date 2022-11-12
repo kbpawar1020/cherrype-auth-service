@@ -5,7 +5,6 @@ const PushNotification: any = db.pushNotification;
 export const addUpdatePushNotification = async (userId: any, token: any, deviceId: any) => {
     let message;
     const pushNotification = await PushNotification.findOne({ where: { userId } });
-    let data;
     if (!pushNotification) {
         await PushNotification.create({
             userId,
@@ -21,11 +20,11 @@ export const addUpdatePushNotification = async (userId: any, token: any, deviceI
             token,
             deviceId
         },
-            {
-                where: {
-                    userId
-                }
-            });
+        {
+            where: {
+                userId
+            }
+        });
         message = 'PushNotification Updated Successfully';
     }
     return message;
