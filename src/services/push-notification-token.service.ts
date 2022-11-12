@@ -7,7 +7,7 @@ export const addUpdatePushNotification = async (userId: any, token: any, deviceI
     const pushNotification = await PushNotification.findOne({ where: { userId } });
     let data;
     if (!pushNotification) {
-        data = await PushNotification.create({
+        await PushNotification.create({
             userId,
             token,
             deviceId
@@ -16,7 +16,7 @@ export const addUpdatePushNotification = async (userId: any, token: any, deviceI
     }
 
     if (pushNotification) {
-        data = await PushNotification.update({
+        await PushNotification.update({
             userId,
             token,
             deviceId
