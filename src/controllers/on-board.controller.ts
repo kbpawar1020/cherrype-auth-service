@@ -142,7 +142,18 @@ export const handleGetOnboardData = async (
         const pageSize = Number(req.query.pageSize) || 10;
         const pageNumber = Number(req.query.pageNumber) || 1;
         const onBoardList = await getOnboardDoctorList(pageSize, pageNumber);
-        res.status(200).json(onBoardList);
+        /* eslint-disable no-await-in-loop */
+        for (let i = 0; i < onBoardList.rows.length; i++) {
+            const { hospitalId } = onBoardList.rows[i];
+            let hospital;
+            if (hospitalId != null) {
+                hospital = await getHospitalById(hospitalId, req.headers.authorization!);
+            }
+            if (onBoardList.rows[i].hospitalId != null && hospital?.data?.data?.name != null && onBoardList.rows[i].hospitalId) {
+                onBoardList.rows[i].hospital = hospital?.data?.data?.name;
+            }
+        }
+        res.status(200).json({ onBoardList });
     } catch (ex) {
         next(ex);
     }
