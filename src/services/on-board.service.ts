@@ -2,6 +2,7 @@ import JWT from 'jsonwebtoken';
 import { JWT_ISSUER, ONBOARD_DOCTOR_ACCESS_TOKEN, ONBOARD_DOCTOR_EXPIRY_SECONDS } from '../config/env.config';
 import db from '../models';
 import { sendMail } from '../shared/utils/email';
+import { emailTemplate } from '../shared/email-templates/email-template';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
 
@@ -29,7 +30,7 @@ export const sendOnboardAdvanceFormViaEmail = async (id: string) => {
         }
     })
     const emailId = onboardedResponse.email;
-    const { firstName, lastName } = onboardedResponse;
+    const { firstName } = onboardedResponse;
     let message;
 
     const domain = JWT_ISSUER;
@@ -44,17 +45,9 @@ export const sendOnboardAdvanceFormViaEmail = async (id: string) => {
     };
     const token = JWT.sign(payload, secret, options);
     const advanceFormLink = `${domain}/onboard/doctor/advance/${token}`;
-    const mailBodyHTML = `
-                      Hi ,${firstName} ${lastName}<br/>
-                        Please fill this form ${advanceFormLink}.
-                        <br/>
-                        <b>
-                      Thanks and Regards,<br/>
-                      The Cherry Pe Team
-                      </b>
-                    `;
+    const headerMessage = `You recently Submitted Request to join CherryPe. Kindly click on the link given below to fill the details for the next process of Onboarding.`
 
-    const isMailSent = await sendMail(emailId, "CherryPe | Registration", mailBodyHTML, '');
+    const isMailSent = await sendMail(emailId, "CherryPe | Registration", emailTemplate(firstName, advanceFormLink, headerMessage), '');
     if (isMailSent) {
         message = 'Email sent';
     }

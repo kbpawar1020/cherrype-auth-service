@@ -15,7 +15,7 @@ export const handleDoctorOnboardBasicFormRender = async (
 ) => {
     try {
         const hospitals = await getHospitalList();
-        const hospitalNames = hospitals?.data?.data?.map((item: any) => ({
+        const hospitalList = hospitals?.data?.data?.map((item: any) => ({
             name: item.name,
             id: item.id,
         }));
@@ -25,7 +25,7 @@ export const handleDoctorOnboardBasicFormRender = async (
                 successMessage: '',
                 linkErrorMessage: '',
                 errorMessage: '',
-                hospitalNames,
+                hospitalList,
                 emailId: '',
                 mobileNumberValue: '',
                 firstName: '',
@@ -53,18 +53,20 @@ export const handleDoctorOnboardBasicFormSubmit = async (
     const {
         firstName,
         lastName,
-        hospitalNames,
+        hospitalList,
         specializations,
         address1,
         address2,
         city,
         country,
         pincode,
+        avgTicketSize
     } = req.body;
     const email = req.body.emailId;
     const phoneNumber = req.body.mobileNumber;
     const state = req.body.state[1];
     try {
+        const status = "Received";
         const user = await OnboardDoctorModel.findOne({
             where: { phoneNumber },
         });
@@ -72,7 +74,7 @@ export const handleDoctorOnboardBasicFormSubmit = async (
             const onboardData = await OnboardDoctorModel.create({
                 firstName,
                 lastName,
-                hospitalId: hospitalNames,
+                hospitalId: hospitalList,
                 specialization: specializations,
                 addressLine1: address1,
                 addressLine2: address2,
@@ -82,6 +84,8 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                 pincode,
                 email,
                 phoneNumber,
+                avgTicketSize,
+                status
             });
             if (onboardData) {
                 res.render('doctor-onboard-basic-form', {
@@ -89,7 +93,7 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                         successMessage: 'Form Submitted Successfully.',
                         linkErrorMessage: '',
                         errorMessage: '',
-                        hospitalNames,
+                        hospitalList,
                         emailId: '',
                         mobileNumberValue: '',
                         firstName: '',
@@ -111,7 +115,7 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                         linkErrorMessage: '',
                         errorMessage:
                             'Error while registering your account, try again later',
-                        hospitalNames,
+                        hospitalList,
                         emailId: '',
                         mobileNumberValue: '',
                         firstName: '',
