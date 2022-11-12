@@ -58,6 +58,7 @@ export const createUser = async (body: any) => {
         pgAccountId,
         panNumber,
         aadharNumber,
+        about,
     } = body;
     let hashedPassword = '';
     if (password) {
@@ -117,6 +118,7 @@ export const createUser = async (body: any) => {
                 yearsOfExperience,
                 imaNo,
                 doctorId,
+                about,
                 deleted: false,
             });
         }
@@ -198,6 +200,7 @@ export const createUser = async (body: any) => {
                     yearsOfExperience,
                     imaNo,
                     doctorId,
+                    about,
                 },
                 {
                     where: {
