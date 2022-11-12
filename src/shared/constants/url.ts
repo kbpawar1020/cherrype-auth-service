@@ -1,3 +1,5 @@
+import { onboardUploadStorage } from "../../services/aws.service";
+
 export const EMPTY_ROUTE = '/';
 export const ID_ROUTE = '/:id';
 export const BASE_URL = '/v1/';
@@ -7,7 +9,10 @@ export const NAME_ROUTE = '/get-userlist-by-userids';
 export const ADMIN_ROUTE = '/admin';
 export const REVIEW_COMMENT = '/review-comment/:doctorId';
 export const GET_RATING = '/rating/:doctorId';
-export const ONBOARD_FORM = '/doctor/basic-info'
+export const ONBOARD_FORM = '/doctor/basic-info';
+export const ONBOARD_ADV_FORM = '/doctor/advance/:token';
+export const SEND_EMAIL = '/send-email/:id'
+export const ONBOARD_DOCTOR_LIST = '/doctors'
 export const SUBSCRIBE_ROUTE = '/subscribe'
 export const GET_ONBOARDING_LIST = '/doctor/onboard-list'
 
@@ -35,3 +40,6 @@ export const ROUTES = {
     FORGOT_PASSWORD: '/forgot-password',
     CURRENT_USER_PERMISSION: '/currentuser/permission',
 };
+
+export const cpUpload = onboardUploadStorage.fields([{ name: 'accountFile', maxCount: 1 }, { name: 'ifscFile', maxCount: 1 }
+    , { name: 'registrationFile', maxCount: 1 }, { name: 'panCardFile', maxCount: 1 }, { name: 'shopActFile', maxCount: 1 }])

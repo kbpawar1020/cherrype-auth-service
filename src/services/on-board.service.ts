@@ -1,4 +1,7 @@
+import JWT from 'jsonwebtoken';
+import { JWT_ISSUER, ONBOARD_DOCTOR_ACCESS_TOKEN, ONBOARD_DOCTOR_EXPIRY_SECONDS } from '../config/env.config';
 import db from '../models';
+import { sendMail } from '../shared/utils/email';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
 
@@ -18,9 +21,68 @@ export const getOnboardDoctorList = async (
     return onBoardList;
 }
 
+export const sendOnboardAdvanceFormViaEmail = async (id: string) => {
+    const onboardedResponse = await OnboardDoctorModel.findOne({
+        where: {
+            id,
+            deleted: false
+        }
+    })
+    const emailId = onboardedResponse.email;
+    const { firstName, lastName } = onboardedResponse;
+    let message;
+
+    const domain = JWT_ISSUER;
+    const payload = {
+        id
+    }
+    const secret = String(ONBOARD_DOCTOR_ACCESS_TOKEN);
+    const options: JWT.SignOptions = {
+        algorithm: 'HS256',
+        expiresIn: ONBOARD_DOCTOR_EXPIRY_SECONDS,
+        issuer: JWT_ISSUER,
+    };
+    const token = JWT.sign(payload, secret, options);
+    const advanceFormLink = `${domain}/onboard/doctor/advance/${token}`;
+    const mailBodyHTML = `
+                      Hi ,${firstName} ${lastName}<br/>
+                        Please fill this form ${advanceFormLink}.
+                        <br/>
+                        <b>
+                      Thanks and Regards,<br/>
+                      The Cherry Pe Team
+                      </b>
+                    `;
+
+    const isMailSent = await sendMail(emailId, "CherryPe | Registration", mailBodyHTML, '');
+    if (isMailSent) {
+        message = 'Email sent';
+    }
+    else {
+        message = 'Error occured to send mail.';
+    }
+    return message;
+}
+
 export const getOnboardDetailsById = async (id: any) =>
     await OnboardDoctorModel.findOne({
         where: {
             id
         }
     })
+
+export const uploadImage = async (
+    profilePicture: string,
+    userId: any) => {
+    const res = await OnboardDoctorModel.update(
+        {
+            profilePicture,
+        },
+        {
+            where: {
+                userId,
+            },
+        }
+    );
+    return res;
+};

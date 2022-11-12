@@ -69,3 +69,36 @@ export const uploadQuickResponseCodeToS3 = async (
     };
     return await s3.upload(params).promise();
 };
+
+const onboardStorage = multer.diskStorage({
+    destination(req: any, file: any, cb: any) {
+        cb(null, './uploads');
+    },
+    filename(req: any, file: any, cb: any) {
+        cb(null, `${file.fieldname}-${Date.now()}${file.originalname}`)
+    },
+});
+export const onboardUploadStorage = multer({ storage: onboardStorage });
+
+export const deleteOnboardFile = async (file: any) => {
+    try {
+        if (fs.existsSync(`./uploads/${file.filename}`)) {
+            await unlink(`./uploads/${file.filename}`);
+        }
+    } catch (error: any) {
+        console.error('there was an error:', error.message);
+    }
+};
+
+export const uploadOnboardDoctorsFilesToS3 = async (file: any) => {
+    const data = await fs.readFileSync(`./uploads/${file.filename}`);
+    const params = {
+        Bucket: process.env.AWS_PUBLIC_LINK_BUCKET_ONBOARD,
+        Key: `CherryPe-${new Date().getTime()}.${file.filename
+            .split('.')
+            .pop()}`,
+        ContentType: file.mimetype,
+        Body: data,
+    };
+    return await s3.upload(params).promise();
+};

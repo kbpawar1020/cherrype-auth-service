@@ -1,8 +1,11 @@
+import JWT from 'jsonwebtoken';
 import { NextFunction, Request, Response } from 'express';
 import { getHospitalById, getHospitalList } from '../services/booking-service.service';
 import { SPECIALIZATIONS } from '../shared/constants/common-constants';
 import db from '../models';
-import { getOnboardDetailsById, getOnboardDoctorList } from '../services/on-board.service';
+import { getOnboardDetailsById, getOnboardDoctorList, sendOnboardAdvanceFormViaEmail } from '../services/on-board.service';
+import { JWT_ISSUER, ONBOARD_DOCTOR_ACCESS_TOKEN, ONBOARD_DOCTOR_EXPIRY_SECONDS } from '../config/env.config';
+import { onboardUploadFile } from './uploadImage.controller';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
 export const handleDoctorOnboardBasicFormRender = async (
@@ -70,9 +73,9 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                 firstName,
                 lastName,
                 hospitalId: hospitalNames,
-                specializations,
-                address1,
-                address2,
+                specialization: specializations,
+                addressLine1: address1,
+                addressLine2: address2,
                 city,
                 state,
                 country,
@@ -145,6 +148,117 @@ export const handleGetOnboardData = async (
     }
 }
 
+export const handleDoctorOnboardAdvanceFormRender = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        res.render('doctor-onboard-advance-form', {
+            locals: {
+                successMessage: '',
+                linkErrorMessage: '',
+                errorMessage: '',
+                accountNumber: '',
+                registrationNumber: '',
+                shopAct: '',
+                panCard: '',
+                ifscCode: '',
+            }
+        });
+    }
+    catch (ex) {
+        next(ex);
+    }
+}
+
+export const handleDoctorOnboardAdvanceFormSubmit = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const { ifscCode, panCard, shopAct, registrationNumber, accountNumber } = req.body;
+        const { token } = req.params;
+        const secret: JWT.Secret = String(ONBOARD_DOCTOR_ACCESS_TOKEN);
+        const options: JWT.SignOptions = {
+            algorithm: 'HS256',
+            expiresIn: ONBOARD_DOCTOR_EXPIRY_SECONDS,
+            issuer: JWT_ISSUER,
+        };
+        JWT.verify(token, secret, options, async (err: any, decoded: any) => {
+            try {
+                if (err || !decoded || !decoded.id) {
+                    const linkErrorMessage = err?.message === 'jwt expired' ? 'New customer account setup link has been expired.' : 'Invalid new customer account setup link.';
+                    res.render('doctor-onboard-advance-form', {
+                        locals: {
+                            successMessage: '',
+                            linkErrorMessage,
+                            errorMessage: '',
+                            accountNumber: '',
+                            registrationNumber: '',
+                            shopAct: '',
+                            panCard: '',
+                            ifscCode: '',
+                        }
+                    });
+                }
+                else {
+                    const uploadResponse = await onboardUploadFile(req);
+                    if (uploadResponse[0].accountFilePath && uploadResponse[1].ifscFilePath && uploadResponse[2].panCardFilePath
+                        && uploadResponse[3].registrationFilePath && uploadResponse[4].shopActFilePath)
+                        await OnboardDoctorModel.update(
+                            {
+                                ifsc: ifscCode,
+                                panCard,
+                                shopActNumber: shopAct,
+                                registrationNumber,
+                                accountNumber,
+                                accountNumberFilePath: uploadResponse[0].accountFilePath,
+                                ifscFilePath: uploadResponse[1].ifscFilePath,
+                                panCardFilePath: uploadResponse[2].panCardFilePath,
+                                registrationDetailFilePath: uploadResponse[3].registrationFilePath,
+                                shopActFilePath: uploadResponse[4].shopActFilePath
+                            },
+                            {
+                                where: {
+                                    id: decoded.id
+                                },
+                            }
+                        );
+
+                    res.render('doctor-onboard-advance-form', {
+                        locals: {
+                            successMessage: 'Form submitted successfully.',
+                            linkErrorMessage: '',
+                            errorMessage: '',
+                            accountNumber: '',
+                            registrationNumber: '',
+                            shopAct: '',
+                            panCard: '',
+                            ifscCode: '',
+                        }
+                    });
+                }
+            } catch (ex) {
+                next(ex);
+            }
+        })
+    }
+    catch (ex) {
+        next(ex);
+    }
+}
+
+export const handleAdvanceFormSendEmail = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const { id } = req.params;
+        const message = await sendOnboardAdvanceFormViaEmail(id);
+        res.status(200).json({ message });
+    } catch (ex) {
+        next(ex);
+    }
+}
 export const handleGetOnboardDetailsById = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const { id } = req.params;
