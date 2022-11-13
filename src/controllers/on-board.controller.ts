@@ -4,10 +4,12 @@ import { getHospitalById, getHospitalList } from '../services/booking-service.se
 import { SPECIALIZATIONS } from '../shared/constants/common-constants';
 import db from '../models';
 import { getOnboardDetailsById, getOnboardDoctorList, OnboardConfirmedDoctor, sendOnboardAdvanceFormViaEmail } from '../services/on-board.service';
-import { JWT_ISSUER, ONBOARD_DOCTOR_ACCESS_TOKEN, ONBOARD_DOCTOR_EXPIRY_SECONDS } from '../config/env.config';
+import { JWT_ISSUER, ONBOARD_DOCTOR_ACCESS_TOKEN, ONBOARD_DOCTOR_EXPIRY_SECONDS, ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN, ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS } from '../config/env.config';
 import { onboardUploadFile } from './uploadImage.controller';
+import { getPasswordHash } from '../shared/utils/auth-utils';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
+const User: any = db.user;
 export const handleDoctorOnboardBasicFormRender = async (
     req: Request,
     res: Response,
@@ -295,6 +297,110 @@ export const handleConfirmDoctor = async (req: Request, res: Response, next: Nex
         res.status(200).json({ data: response })
     }
     catch (ex) {
+        next(ex);
+    }
+}
+
+export const handleSetPasswordRender = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        res.render('password-set', {
+            locals: {
+                successMessage: '',
+                linkErrorMessage: '',
+                errorMessage: '',
+                password: '',
+                rePassword: ''
+            },
+        });
+    }
+    catch (ex) {
+        next(ex);
+    }
+}
+
+export const handleSubminSetPassword = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const { password, rePassword } = req.body;
+        const { token } = req.params;
+        let hashedPassword = '';
+        const secret: JWT.Secret = String(ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN);
+        const options: JWT.SignOptions = {
+            algorithm: 'HS256',
+            expiresIn: ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS,
+            issuer: JWT_ISSUER,
+        };
+        if (!token) {
+            res.render('password-set', {
+                locals: {
+                    successMessage: '',
+                    linkErrorMessage: 'Invalid Password reset link.',
+                    errorMessage: '',
+                    password: '',
+                    rePassword: ''
+                },
+            });
+        }
+        JWT.verify(token, secret, options, async (err: any, decoded: any) => {
+            try {
+                if (err || !decoded || !decoded.id) {
+                    console.log("DSDFSDFSFS")
+                    const linkErrorMessage = err?.message === 'jwt expired' ? 'New customer account setup link has been expired.' : 'Invalid new customer account setup link.';
+                    res.render('password-set', {
+                        locals: {
+                            successMessage: '',
+                            linkErrorMessage,
+                            errorMessage: '',
+                            password: '',
+                            rePassword: ''
+                        },
+                    });
+                }
+                else {
+                    const onboardDetailsResponse = await getOnboardDetailsById(decoded.id);
+                    const phoneNumber = onboardDetailsResponse?.phoneNumber;
+                    if (password !== rePassword) {
+                        res.render('password-set', {
+                            locals: {
+                                successMessage: '',
+                                linkErrorMessage: 'Password Is Not Matching.',
+                                errorMessage: '',
+                                password: '',
+                                rePassword: ''
+                            },
+                        });
+                    }
+                    else {
+                        hashedPassword = await getPasswordHash(password);
+                        const userResponse = await User.update(
+                            {
+                                password: hashedPassword,
+                            },
+                            {
+                                where: {
+                                    phoneNumber
+                                },
+                            }
+                        );
+                        if (userResponse) {
+                            res.render('password-set', {
+                                locals: {
+                                    successMessage: 'Form submitted successfully. You can login with your credentials.',
+                                    linkErrorMessage: '',
+                                    errorMessage: '',
+                                    password: '',
+                                    rePassword: ''
+                                }
+                            });
+                        }
+                    }
+
+                }
+            } catch (ex) {
+                next(ex);
+            }
+        })
+
+    } catch (ex) {
         next(ex);
     }
 }

@@ -1,5 +1,5 @@
 import JWT from 'jsonwebtoken';
-import { JWT_ISSUER, ONBOARD_DOCTOR_ACCESS_TOKEN, ONBOARD_DOCTOR_EXPIRY_SECONDS } from '../config/env.config';
+import { JWT_ISSUER, ONBOARD_DOCTOR_ACCESS_TOKEN, ONBOARD_DOCTOR_EXPIRY_SECONDS, ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN, ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS } from '../config/env.config';
 import db from '../models';
 import { sendMail } from '../shared/utils/email';
 import { emailTemplate } from '../shared/email-templates/email-template';
@@ -97,5 +97,30 @@ export const OnboardConfirmedDoctor = async (body: any) => {
         consultationFee: 0.0, followUpFee: 0.0, panNumber: '', aadharNumber: '', about: ' ',
     }
     const createUserResponse = await createUser(onboardPayload);
-    return { createUserResponse };
+    const domain = JWT_ISSUER;
+    const email = onboardResponse?.email;
+    const firstName = onboardResponse?.firstName;
+
+    const payload = {
+        id: onboardResponse.id
+    }
+
+    const secret = String(ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN);
+    const options: JWT.SignOptions = {
+        algorithm: 'HS256',
+        expiresIn: ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS,
+        issuer: JWT_ISSUER,
+    };
+    const token = JWT.sign(payload, secret, options);
+    let message;
+    const advanceFormLink = `${domain}/onboard/doctor/set-password/${token}`;
+    const headerMessage = 'Last step of Onboarding Process. Please SetUp Password.';
+    const isMailSent = await sendMail(email, "CherryPe | Registration", emailTemplate(firstName, advanceFormLink, headerMessage), '');
+    if (isMailSent) {
+        message = 'Email sent';
+    }
+    else {
+        message = 'Error occured to send mail.';
+    }
+    return { onboardResponse, message, createUserResponse };
 }
