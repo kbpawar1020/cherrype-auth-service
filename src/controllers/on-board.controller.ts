@@ -3,7 +3,7 @@ import { NextFunction, Request, Response } from 'express';
 import { getHospitalById, getHospitalList } from '../services/booking-service.service';
 import { SPECIALIZATIONS } from '../shared/constants/common-constants';
 import db from '../models';
-import { getOnboardDetailsById, getOnboardDoctorList, OnboardConfirmedDoctor, sendOnboardAdvanceFormViaEmail } from '../services/on-board.service';
+import { getOnboardDetailsById, getOnboardDoctorList, OnboardConfirmDoctor, sendOnboardAdvanceFormViaEmail } from '../services/on-board.service';
 import { JWT_ISSUER, ONBOARD_DOCTOR_ACCESS_TOKEN, ONBOARD_DOCTOR_EXPIRY_SECONDS, ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN, ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS } from '../config/env.config';
 import { onboardUploadFile } from './uploadImage.controller';
 import { getPasswordHash } from '../shared/utils/auth-utils';
@@ -293,8 +293,8 @@ export const handleGetOnboardDetailsById = async (req: Request, res: Response, n
 
 export const handleConfirmDoctor = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const response = await OnboardConfirmedDoctor(req.body);
-        res.status(200).json({ data: response })
+        const response = await OnboardConfirmDoctor(req.body);
+        res.status(200).json({ message: response })
     }
     catch (ex) {
         next(ex);

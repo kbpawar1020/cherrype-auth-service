@@ -83,12 +83,14 @@ export const uploadImage = async (
     return res;
 };
 
-export const OnboardConfirmedDoctor = async (body: any) => {
+export const OnboardConfirmDoctor = async (body: any) => {
     const { pgKeyId, pgKeySecrete, pgAccountId, id } = body;
+    let message;
     const onboardResponse = await getOnboardDetailsById(id);
     const role = await getRoleByName(DOCTOR);
+    const onboard = JSON.parse(JSON.stringify(onboardResponse));
     const onboardPayload = {
-        ...onboardResponse?.dataValues,
+        ...onboard,
         pgKeyId, pgKeySecrete, pgAccountId, active: true, roleId: role.id, typeOfUser: STAFF,
         gender: '', profilePicture: '',
         dob: '', maritalStatus: '',
@@ -97,30 +99,29 @@ export const OnboardConfirmedDoctor = async (body: any) => {
         consultationFee: 0.0, followUpFee: 0.0, panNumber: '', aadharNumber: '', about: ' ',
     }
     const createUserResponse = await createUser(onboardPayload);
-    const domain = JWT_ISSUER;
-    const email = onboardResponse?.email;
-    const firstName = onboardResponse?.firstName;
-
-    const payload = {
-        id: onboardResponse.id
+    if (createUserResponse) {
+        const domain = JWT_ISSUER;
+        const email = onboardResponse?.email;
+        const firstName = onboardResponse?.firstName;
+        const payload = {
+            id: onboardResponse.id
+        }
+        const secret = String(ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN);
+        const options: JWT.SignOptions = {
+            algorithm: 'HS256',
+            expiresIn: ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS,
+            issuer: JWT_ISSUER,
+        };
+        const token = JWT.sign(payload, secret, options);
+        const advanceFormLink = `${domain}/onboard/doctor/set-password/${token}`;
+        const headerMessage = 'Last step of Onboarding Process. Please SetUp Password.';
+        const isMailSent = await sendMail(email, "CherryPe | Registration", emailTemplate(firstName, advanceFormLink, headerMessage), '');
+        if (isMailSent) {
+            message = 'Email sent';
+        }
+        else {
+            message = 'Error occured to send mail.';
+        }
     }
-
-    const secret = String(ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN);
-    const options: JWT.SignOptions = {
-        algorithm: 'HS256',
-        expiresIn: ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS,
-        issuer: JWT_ISSUER,
-    };
-    const token = JWT.sign(payload, secret, options);
-    let message;
-    const advanceFormLink = `${domain}/onboard/doctor/set-password/${token}`;
-    const headerMessage = 'Last step of Onboarding Process. Please SetUp Password.';
-    const isMailSent = await sendMail(email, "CherryPe | Registration", emailTemplate(firstName, advanceFormLink, headerMessage), '');
-    if (isMailSent) {
-        message = 'Email sent';
-    }
-    else {
-        message = 'Error occured to send mail.';
-    }
-    return { onboardResponse, message, createUserResponse };
+    return message;
 }
