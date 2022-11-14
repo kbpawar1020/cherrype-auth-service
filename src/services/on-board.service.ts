@@ -2,7 +2,7 @@ import JWT from 'jsonwebtoken';
 import { JWT_ISSUER, ONBOARD_DOCTOR_ACCESS_TOKEN, ONBOARD_DOCTOR_EXPIRY_SECONDS, ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN, ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS } from '../config/env.config';
 import db from '../models';
 import { sendMail } from '../shared/utils/email';
-import { emailTemplate } from '../shared/email-templates/email-template';
+import { getAccountSetupEmailBody } from '../shared/email-templates/email-template';
 import { createUser } from './user.service';
 import { DOCTOR, ONBOARDED, PENDING, STAFF } from '../shared/constants/common-constants';
 import { getRoleByName } from './role.service';
@@ -50,7 +50,7 @@ export const sendOnboardAdvanceFormViaEmail = async (id: string) => {
     const advanceFormLink = `${domain}/onboard/doctor/advance/${token}`;
     const headerMessage = `You recently Submitted Request to join CherryPe. Kindly click on the link given below to fill the details for the next process of Onboarding.`
 
-    const isMailSent = await sendMail(emailId, "CherryPe | Registration", emailTemplate(firstName, advanceFormLink, headerMessage), '');
+    const isMailSent = await sendMail(emailId, "CherryPe | Registration", getAccountSetupEmailBody(firstName, advanceFormLink, headerMessage), '');
     if (isMailSent) {
         message = 'Email sent';
         await OnboardDoctorModel.update(
@@ -122,7 +122,7 @@ export const OnboardConfirmDoctor = async (pgKeyId: string, pgKeySecrete: string
         const token = JWT.sign(payload, secret, options);
         const advanceFormLink = `${domain}/onboard/doctor/setup-account/${token}`;
         const headerMessage = 'Last step of Onboarding Process. Please SetUp Password.';
-        const isMailSent = await sendMail(email, "CherryPe | Setup Account", emailTemplate(firstName, advanceFormLink, headerMessage), '');
+        const isMailSent = await sendMail(email, "CherryPe | Setup Account", getAccountSetupEmailBody(firstName, advanceFormLink, headerMessage), '');
         if (isMailSent) {
             message = 'Email sent';
             await OnboardDoctorModel.update(
