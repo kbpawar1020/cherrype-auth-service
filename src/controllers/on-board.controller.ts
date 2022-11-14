@@ -310,7 +310,7 @@ export const handleConfirmDoctor = async (req: Request, res: Response, next: Nex
 
 export const handleSetPasswordRender = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        res.render('password-set', {
+        res.render('account-setup-form', {
             locals: {
                 successMessage: '',
                 linkErrorMessage: '',
@@ -337,7 +337,7 @@ export const handleSubmitSetPassword = async (req: Request, res: Response, next:
             issuer: JWT_ISSUER,
         };
         if (!token) {
-            res.render('password-set', {
+            res.render('account-setup-form', {
                 locals: {
                     successMessage: '',
                     linkErrorMessage: 'Invalid password reset link.',
@@ -351,7 +351,7 @@ export const handleSubmitSetPassword = async (req: Request, res: Response, next:
             try {
                 if (err || !decoded || !decoded.id) {
                     const linkErrorMessage = err?.message === 'jwt expired' ? 'New customer account setup link has been expired.' : 'Invalid new customer account setup link.';
-                    res.render('password-set', {
+                    res.render('account-setup-form', {
                         locals: {
                             successMessage: '',
                             linkErrorMessage,
@@ -365,7 +365,7 @@ export const handleSubmitSetPassword = async (req: Request, res: Response, next:
                     const onboardDetailsResponse = await getOnboardDetailsById(decoded.id);
                     const phoneNumber = onboardDetailsResponse?.phoneNumber;
                     if (password !== rePassword) {
-                        res.render('password-set', {
+                        res.render('account-setup-form', {
                             locals: {
                                 successMessage: '',
                                 linkErrorMessage: 'Password Is Not Matching.',
@@ -388,7 +388,7 @@ export const handleSubmitSetPassword = async (req: Request, res: Response, next:
                             }
                         );
                         if (userResponse) {
-                            res.render('password-set', {
+                            res.render('account-setup-form', {
                                 locals: {
                                     successMessage: 'Form submitted successfully. You can login with your credentials.',
                                     linkErrorMessage: '',
