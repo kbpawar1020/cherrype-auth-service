@@ -53,6 +53,14 @@ export const sendOnboardAdvanceFormViaEmail = async (id: string) => {
     const isMailSent = await sendMail(emailId, "CherryPe | Registration", emailTemplate(firstName, advanceFormLink, headerMessage), '');
     if (isMailSent) {
         message = 'Email sent';
+        await OnboardDoctorModel.update(
+            {
+                status: 'Pending'
+            },
+            {
+                where: { id }
+            }
+        )
     }
     else {
         message = 'Error occured to send mail.';
@@ -118,6 +126,15 @@ export const OnboardConfirmDoctor = async (body: any) => {
         const isMailSent = await sendMail(email, "CherryPe | Registration", emailTemplate(firstName, advanceFormLink, headerMessage), '');
         if (isMailSent) {
             message = 'Email sent';
+            await OnboardDoctorModel.update(
+                {
+                    status: 'Onboarded'
+                },
+                {
+                    where: {
+                        id
+                    }
+                })
         }
         else {
             message = 'Error occured to send mail.';

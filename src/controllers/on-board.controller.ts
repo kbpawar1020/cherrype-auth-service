@@ -240,7 +240,8 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
                                 ifscFilePath: uploadResponse[1].ifscFilePath,
                                 panCardFilePath: uploadResponse[2].panCardFilePath,
                                 registrationDetailFilePath: uploadResponse[3].registrationFilePath,
-                                shopActFilePath: uploadResponse[4].shopActFilePath
+                                shopActFilePath: uploadResponse[4].shopActFilePath,
+                                status: 'Onboard Pending'
                             },
                             {
                                 where: {
