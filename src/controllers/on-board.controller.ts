@@ -390,7 +390,7 @@ export const handleSubmitSetPassword = async (req: Request, res: Response, next:
                         if (userResponse) {
                             res.render('account-setup-form', {
                                 locals: {
-                                    successMessage: 'Form submitted successfully. You can login with your credentials.',
+                                    successMessage: 'Password set successfully. You can login now.',
                                     linkErrorMessage: '',
                                     errorMessage: '',
                                     password: '',
