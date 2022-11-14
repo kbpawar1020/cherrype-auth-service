@@ -350,7 +350,7 @@ export const handleSubmitSetPassword = async (req: Request, res: Response, next:
         JWT.verify(token, secret, options, async (err: any, decoded: any) => {
             try {
                 if (err || !decoded || !decoded.id) {
-                    const linkErrorMessage = err?.message === 'jwt expired' ? 'New customer account setup link has been expired.' : 'Invalid new customer account setup link.';
+                    const linkErrorMessage = err?.message === 'jwt expired' ? 'Doctor onboard link setup link has been expired.' : 'Invalid doctor onboard link setup link.';
                     res.render('account-setup-form', {
                         locals: {
                             successMessage: '',
