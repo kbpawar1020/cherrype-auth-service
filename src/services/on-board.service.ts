@@ -120,7 +120,7 @@ export const OnboardConfirmDoctor = async (pgKeyId: string, pgKeySecrete: string
             issuer: JWT_ISSUER,
         };
         const token = JWT.sign(payload, secret, options);
-        const advanceFormLink = `${domain}/onboard/doctor/set-password/${token}`;
+        const advanceFormLink = `${domain}/onboard/doctor/setup-account/${token}`;
         const headerMessage = 'Last step of Onboarding Process. Please SetUp Password.';
         const isMailSent = await sendMail(email, "CherryPe | Set Password", emailTemplate(firstName, advanceFormLink, headerMessage), '');
         if (isMailSent) {
