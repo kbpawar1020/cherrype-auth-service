@@ -159,7 +159,12 @@ export const handleGetOnboardData = async (
                 onBoardList.rows[i].hospital = hospital?.data?.data?.name;
             }
         }
-        res.status(200).json({ data: onBoardList });
+        const pagination = {
+            pageSize,
+            pageNumber,
+            totle: onBoardList?.count
+        }
+        res.status(200).json({ data: onBoardList?.rows, pagination, message: 'Get all onboard list.' });
     } catch (ex) {
         next(ex);
     }
@@ -293,8 +298,8 @@ export const handleGetOnboardDetailsById = async (req: Request, res: Response, n
 
 export const handleConfirmDoctor = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const response = await OnboardConfirmDoctor(req.body);
-        res.status(200).json({ message: response })
+        const message = await OnboardConfirmDoctor(req.body);
+        res.status(200).json({ message })
     }
     catch (ex) {
         next(ex);
@@ -333,7 +338,7 @@ export const handleSubmitSetPassword = async (req: Request, res: Response, next:
             res.render('password-set', {
                 locals: {
                     successMessage: '',
-                    linkErrorMessage: 'Invalid Password reset link.',
+                    linkErrorMessage: 'Invalid password reset link.',
                     errorMessage: '',
                     password: '',
                     rePassword: ''
@@ -369,7 +374,7 @@ export const handleSubmitSetPassword = async (req: Request, res: Response, next:
                         });
                     }
                     else {
-                        hashedPassword = await getPasswordHash(password);
+                        hashedPassword = password ? await getPasswordHash(password) : '';
                         const userResponse = await User.update(
                             {
                                 password: hashedPassword,
