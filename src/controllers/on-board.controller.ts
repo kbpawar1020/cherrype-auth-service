@@ -318,7 +318,7 @@ export const handleSetPasswordRender = async (req: Request, res: Response, next:
     }
 }
 
-export const handleSubminSetPassword = async (req: Request, res: Response, next: NextFunction) => {
+export const handleSubmitSetPassword = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const { password, rePassword } = req.body;
         const { token } = req.params;
@@ -343,7 +343,6 @@ export const handleSubminSetPassword = async (req: Request, res: Response, next:
         JWT.verify(token, secret, options, async (err: any, decoded: any) => {
             try {
                 if (err || !decoded || !decoded.id) {
-                    console.log("DSDFSDFSFS")
                     const linkErrorMessage = err?.message === 'jwt expired' ? 'New customer account setup link has been expired.' : 'Invalid new customer account setup link.';
                     res.render('password-set', {
                         locals: {
