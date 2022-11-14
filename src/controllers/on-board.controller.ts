@@ -1,7 +1,7 @@
 import JWT from 'jsonwebtoken';
 import { NextFunction, Request, Response } from 'express';
 import { getHospitalById, getHospitalList } from '../services/booking-service.service';
-import { SPECIALIZATIONS } from '../shared/constants/common-constants';
+import { ONBOARDPENDING, RECEIVED, SPECIALIZATIONS } from '../shared/constants/common-constants';
 import db from '../models';
 import { getOnboardDetailsById, getOnboardDoctorList, OnboardConfirmDoctor, sendOnboardAdvanceFormViaEmail } from '../services/on-board.service';
 import { JWT_ISSUER, ONBOARD_DOCTOR_ACCESS_TOKEN, ONBOARD_DOCTOR_EXPIRY_SECONDS, ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN, ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS } from '../config/env.config';
@@ -68,7 +68,7 @@ export const handleDoctorOnboardBasicFormSubmit = async (
     const phoneNumber = req.body.mobileNumber;
     const state = req.body.state[1];
     try {
-        const status = "Received";
+        const status = RECEIVED;
         const user = await OnboardDoctorModel.findOne({
             where: { phoneNumber },
         });
@@ -241,7 +241,7 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
                                 panCardFilePath: uploadResponse[2].panCardFilePath,
                                 registrationDetailFilePath: uploadResponse[3].registrationFilePath,
                                 shopActFilePath: uploadResponse[4].shopActFilePath,
-                                status: 'Onboard Pending'
+                                status: ONBOARDPENDING
                             },
                             {
                                 where: {

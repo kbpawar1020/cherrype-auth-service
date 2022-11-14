@@ -4,7 +4,7 @@ import db from '../models';
 import { sendMail } from '../shared/utils/email';
 import { emailTemplate } from '../shared/email-templates/email-template';
 import { createUser } from './user.service';
-import { DOCTOR, STAFF } from '../shared/constants/common-constants';
+import { DOCTOR, ONBOARDED, PENDING, STAFF } from '../shared/constants/common-constants';
 import { getRoleByName } from './role.service';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
@@ -55,7 +55,7 @@ export const sendOnboardAdvanceFormViaEmail = async (id: string) => {
         message = 'Email sent';
         await OnboardDoctorModel.update(
             {
-                status: 'Pending'
+                status: PENDING
             },
             {
                 where: { id }
@@ -128,7 +128,7 @@ export const OnboardConfirmDoctor = async (body: any) => {
             message = 'Email sent';
             await OnboardDoctorModel.update(
                 {
-                    status: 'Onboarded'
+                    status: ONBOARDED
                 },
                 {
                     where: {
