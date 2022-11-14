@@ -123,7 +123,7 @@ export const OnboardConfirmDoctor = async (body: any) => {
         const token = JWT.sign(payload, secret, options);
         const advanceFormLink = `${domain}/onboard/doctor/set-password/${token}`;
         const headerMessage = 'Last step of Onboarding Process. Please SetUp Password.';
-        const isMailSent = await sendMail(email, "CherryPe | Registration", emailTemplate(firstName, advanceFormLink, headerMessage), '');
+        const isMailSent = await sendMail(email, "CherryPe | Set Password", emailTemplate(firstName, advanceFormLink, headerMessage), '');
         if (isMailSent) {
             message = 'Email sent';
             await OnboardDoctorModel.update(
