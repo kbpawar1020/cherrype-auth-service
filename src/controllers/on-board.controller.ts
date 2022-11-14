@@ -3,7 +3,7 @@ import { NextFunction, Request, Response } from 'express';
 import { getHospitalById, getHospitalList } from '../services/booking-service.service';
 import { ONBOARDPENDING, RECEIVED, SPECIALIZATIONS } from '../shared/constants/common-constants';
 import db from '../models';
-import { getOnboardDetailsById, getOnboardDoctorList, OnboardConfirmDoctor, sendOnboardAdvanceFormViaEmail } from '../services/on-board.service';
+import { getDoctorOnboardDetailsById, getOnboardDoctorList, OnboardConfirmDoctor, sendOnboardAdvanceFormViaEmail } from '../services/on-board.service';
 import { JWT_ISSUER, ONBOARD_DOCTOR_ACCESS_TOKEN, ONBOARD_DOCTOR_EXPIRY_SECONDS, ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN, ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS } from '../config/env.config';
 import { onboardUploadFile } from './uploadImage.controller';
 import { getPasswordHash } from '../shared/utils/auth-utils';
@@ -285,7 +285,7 @@ export const handleAdvanceFormSendEmail = async (req: Request, res: Response, ne
 export const handleGetOnboardDetailsById = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const { id } = req.params;
-        const onboardResponse = await getOnboardDetailsById(id);
+        const onboardResponse = await getDoctorOnboardDetailsById(id);
         const hospitals = await getHospitalById(onboardResponse.hospitalId, req.headers.authorization!);
         const hospitalName = hospitals?.data?.data?.name;
         const onboard = JSON.parse(JSON.stringify(onboardResponse));
@@ -362,7 +362,7 @@ export const handleSubmitSetPassword = async (req: Request, res: Response, next:
                     });
                 }
                 else {
-                    const onboardDetailsResponse = await getOnboardDetailsById(decoded.id);
+                    const onboardDetailsResponse = await getDoctorOnboardDetailsById(decoded.id);
                     const phoneNumber = onboardDetailsResponse?.phoneNumber;
                     if (password !== rePassword) {
                         res.render('account-setup-form', {

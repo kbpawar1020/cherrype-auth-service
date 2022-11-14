@@ -68,7 +68,7 @@ export const sendOnboardAdvanceFormViaEmail = async (id: string) => {
     return message;
 }
 
-export const getOnboardDetailsById = async (id: any) =>
+export const getDoctorOnboardDetailsById = async (id: any) =>
     await OnboardDoctorModel.findOne({
         where: {
             id
@@ -93,7 +93,7 @@ export const uploadImage = async (
 
 export const OnboardConfirmDoctor = async (pgKeyId: string, pgKeySecrete: string, pgAccountId: string, id: string) => {
     let message;
-    const onboardResponse = await getOnboardDetailsById(id);
+    const onboardResponse = await getDoctorOnboardDetailsById(id);
     const role = await getRoleByName(DOCTOR);
     const onboard = JSON.parse(JSON.stringify(onboardResponse));
     const onboardPayload = {
