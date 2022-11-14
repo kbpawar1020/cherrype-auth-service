@@ -164,7 +164,7 @@ export const handleGetOnboardData = async (
             pageNumber,
             total: onBoardList?.count
         }
-        res.status(200).json({ data: onBoardList?.rows, pagination, message: 'Get all onboard list.' });
+        res.status(200).json({ data: onBoardList?.rows, pagination });
     } catch (ex) {
         next(ex);
     }
