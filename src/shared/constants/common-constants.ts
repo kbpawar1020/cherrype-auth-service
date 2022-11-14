@@ -26,3 +26,8 @@ export const SPECIALIZATIONS = [
     'Anesthesia',
     'Pathology',
 ];
+
+export const PENDING = 'PENDING';
+export const ONBOARD_PENDING = 'ONBOARD_PENDING';
+export const RECEIVED = 'RECEIVED';
+export const ONBOARDED = 'ONBOARDED';

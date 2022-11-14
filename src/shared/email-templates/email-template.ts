@@ -1,4 +1,4 @@
-export const emailTemplate = (firstName: string, advanceFormLink: any, headerMessage: string) =>
+export const getAccountSetupEmailBody = (firstName: string, advanceFormLink: any, headerMessage: string) =>
     `<!DOCTYPE html
     PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -541,7 +541,7 @@ export const emailTemplate = (firstName: string, advanceFormLink: any, headerMes
                                         <p class="f-fallback sub align-center">&copy; 2021 CherryPe. All rights reserved.
                                         </p>
                                         <p class="f-fallback sub align-center">
-                                            <a href="https://www.kuulie.com" target="_blank">https://www.cherrype.com</a>
+                                            <a href="https://www.cherrype.com" target="_blank">https://www.cherrype.com</a>
                                         </p>
                                     </td>
                                 </tr>
