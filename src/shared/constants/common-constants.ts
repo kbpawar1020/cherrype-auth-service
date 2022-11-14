@@ -28,6 +28,6 @@ export const SPECIALIZATIONS = [
 ];
 
 export const PENDING = 'PENDING';
-export const ONBOARDPENDING = 'ONBOARDPENDING';
+export const ONBOARD_PENDING = 'ONBOARD_PENDING';
 export const RECEIVED = 'RECEIVED';
 export const ONBOARDED = 'ONBOARDED';
