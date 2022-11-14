@@ -299,7 +299,8 @@ export const handleGetOnboardDetailsById = async (req: Request, res: Response, n
 
 export const handleConfirmDoctor = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const message = await OnboardConfirmDoctor(req.body);
+        const { pgKeyId, pgKeySecrete, pgAccountId, id } = req.body;
+        const message = await OnboardConfirmDoctor(pgKeyId, pgKeySecrete, pgAccountId, id);
         res.status(200).json({ message })
     }
     catch (ex) {

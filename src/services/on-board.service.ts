@@ -91,8 +91,7 @@ export const uploadImage = async (
     return res;
 };
 
-export const OnboardConfirmDoctor = async (body: any) => {
-    const { pgKeyId, pgKeySecrete, pgAccountId, id } = body;
+export const OnboardConfirmDoctor = async (pgKeyId: string, pgKeySecrete: string, pgAccountId: string, id: string) => {
     let message;
     const onboardResponse = await getOnboardDetailsById(id);
     const role = await getRoleByName(DOCTOR);
