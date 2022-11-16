@@ -79,7 +79,6 @@ export const getStaff = async (
             ).avgRating;
         }
     }
-
     const filterData = data?.rows.filter((item: any) => item?.staff?.avgRating != null);
     filterData.sort((a: any, b: any) => b.staff.avgRating - a.staff.avgRating);
     const slicedArray = await filterData.slice(0, 5);
