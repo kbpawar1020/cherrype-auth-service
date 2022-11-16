@@ -70,10 +70,11 @@ export const getStaff = async (
     });
 
     /* eslint-disable no-await-in-loop */
-    for (let index = 0; index < data.length; index++) {
-        if (data[index] && data[index]?.staff) {
-            data[index].staff.avgRating = (
-                await getDoctorTotalRating(data[index].id)
+    for (let index = 0; index < data.rows.length; index++) {
+        if (data.rows[index] && data.rows[index]?.staff) {
+
+            data.rows[index].staff.avgRating = (
+                await getDoctorTotalRating(data.rows[index].id)
             ).avgRating;
         }
     }
