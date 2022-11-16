@@ -18,9 +18,11 @@ const QuickResponseCode: any = db.quickResponseCode;
 export const getStaff = async (
     roleType: string,
     pageSize: number,
-    pageNumber: number
+    pageNumber: number,
+    topFiveRatedFlag: boolean
 ) => {
     const offset = (pageNumber - 1) * pageSize;
+    const pagination = topFiveRatedFlag ? `offset : ${offset}, limit: ${pageSize}` : ''
     let whereClause: WhereOptions = {
         typeOfUser: STAFF,
         deleted: false,
@@ -65,20 +67,22 @@ export const getStaff = async (
                 ],
             },
         ],
-        offset,
-        limit: pageSize,
+        pagination
     });
 
     /* eslint-disable no-await-in-loop */
-    for (let index = 0; index < data.rows.length; index++) {
-        if (data.rows[index] && data.rows[index]?.staff) {
+    for (let index = 0; index < data?.rows?.length; index++) {
+        if (data?.rows[index] && data?.rows[index]?.staff) {
 
             data.rows[index].staff.avgRating = (
-                await getDoctorTotalRating(data.rows[index].id)
+                await getDoctorTotalRating(data?.rows[index].id)
             ).avgRating;
         }
     }
-    return data;
+    const filterData = data?.rows.filter((item: any) => item?.staff?.avgRating != null);
+    filterData.sort((a: any, b: any) => b.staff.avgRating - a.staff.avgRating);
+    const slicedArray = await filterData.slice(0, 5);
+    return topFiveRatedFlag ? slicedArray : data;
 };
 
 export const getDoctorById = async (id: any) =>
