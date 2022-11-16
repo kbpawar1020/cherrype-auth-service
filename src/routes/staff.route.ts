@@ -10,7 +10,6 @@ import {
     ID_ROUTE,
     SEARCH_ROUTE,
     STAFF_ROUTE,
-    TOP_FIVE_RATED_ROUTE,
 } from '../shared/constants/url';
 
 const staffRouter = express.Router();

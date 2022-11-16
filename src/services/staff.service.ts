@@ -80,12 +80,8 @@ export const getStaff = async (
         }
     }
 
-    const filterData = data?.rows.filter(function (item: any) {
-        return item?.staff?.avgRating != null
-    });
-    filterData.sort((a: any, b: any) => {
-        return b.staff.avgRating - a.staff.avgRating
-    });
+    const filterData = data?.rows.filter((item: any) => item?.staff?.avgRating != null);
+    filterData.sort((a: any, b: any) => b.staff.avgRating - a.staff.avgRating);
     const slicedArray = await filterData.slice(0, 5);
     return topFiveRatedFlag ? slicedArray : data;
 };
