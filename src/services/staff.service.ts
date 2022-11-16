@@ -18,9 +18,11 @@ const QuickResponseCode: any = db.quickResponseCode;
 export const getStaff = async (
     roleType: string,
     pageSize: number,
-    pageNumber: number
+    pageNumber: number,
+    topFiveRatedFlag: boolean 
 ) => {
     const offset = (pageNumber - 1) * pageSize;
+    const pagination = topFiveRatedFlag ? `offset : ${offset}, limit: ${pageSize}` : ''
     let whereClause: WhereOptions = {
         typeOfUser: STAFF,
         deleted: false,
@@ -65,8 +67,7 @@ export const getStaff = async (
                 ],
             },
         ],
-        offset,
-        limit: pageSize,
+        pagination
     });
 
     /* eslint-disable no-await-in-loop */
@@ -78,8 +79,79 @@ export const getStaff = async (
             ).avgRating;
         }
     }
+
+    // data.rows.sort((a:any, b:any) => {
+     
+    //     if(a.staff && b.staff){
+    //         return a.staff.avgRating - b.staff.avgRating
+    //     }
+    // });
+    // const slicedArray = await data.rows.slice(0, 5);
     return data;
 };
+
+export const getTopFiveRatedStaff = async (
+    roleType: string,
+) => {
+    let whereClause: WhereOptions = {
+        typeOfUser: STAFF,
+        deleted: false,
+    };
+    if (roleType === DOCTOR) {
+        const role = await getRoleByName(DOCTOR);
+        whereClause = {
+            ...whereClause,
+            roleId: role.id,
+        };
+    }
+    if (roleType === RECEPTIONIST) {
+        const role = await getRoleByName(RECEPTIONIST);
+        whereClause = {
+            ...whereClause,
+            roleId: role.id,
+        };
+    }
+    if (roleType === PRACTICESTAFF) {
+        const role = await getRoleByName(PRACTICESTAFF);
+        whereClause = {
+            ...whereClause,
+            roleId: role.id,
+        };
+    }
+    const data = await User.findAll({
+        where: whereClause,
+        order: [['createdAt', 'DESC']],
+        include: [
+            {
+                model: Staff,
+            },
+            {
+                model: UserDetail,
+            },
+            {
+                model: Doctor,
+                include: [
+                    {
+                        model: QuickResponseCode,
+                    },
+                ],
+            },
+        ]
+    });
+
+    /* eslint-disable no-await-in-loop */
+    for (let index = 0; index < data.length; index++) {
+        if (data[index] && data[index]?.staff) {
+
+            data[index].staff.avgRating = (
+                await getDoctorTotalRating(data[index].id)
+            ).avgRating;
+        }
+    }
+    return data;
+};
+
+
 
 export const getDoctorById = async (id: any) =>
     await User.findOne({

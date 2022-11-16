@@ -4,6 +4,7 @@ import {
     getDoctorBasedOnFilter,
     getDoctorById,
     getPracticeStaffByDoctorId,
+    getTopFiveRatedStaff,
 } from '../services/staff.service';
 
 export const getStaffDetails = async (
@@ -14,8 +15,9 @@ export const getStaffDetails = async (
     try {
         const pageSize = Number(req.query.pageSize) || 5;
         const pageNumber = Number(req.query.pageNumber) || 1;
+        const topFiveRatedFlag = req.query.topFiveRatedFlag || false
         const roleType = String(req.query.roleType);
-        const data = await getStaff(roleType, pageSize, pageNumber);
+        const data = await getStaff(roleType, pageSize, pageNumber, Boolean(topFiveRatedFlag));
         res.status(200).json({ data });
     } catch (ex) {
         next(ex);
