@@ -4,7 +4,6 @@ import {
     getDoctorBasedOnFilter,
     getDoctorById,
     getPracticeStaffByDoctorId,
-    getTopFiveRatedStaff,
 } from '../services/staff.service';
 
 export const getStaffDetails = async (
