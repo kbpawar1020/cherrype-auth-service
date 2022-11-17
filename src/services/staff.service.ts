@@ -111,7 +111,6 @@ export const getDoctorById = async (id: any) => {
     return data
 }
 
-
 export const getPracticeStaffByDoctorId = async (
     pageSize: number,
     pageNumber: number,
