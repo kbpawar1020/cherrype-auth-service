@@ -107,7 +107,8 @@ export const getDoctorById = async (id: any) => {
             },
         ],
     });
-    data.staff.avgRating = (await getDoctorTotalRating(data?.id)).avgRating;
+    
+    data.staff ? data.staff.avgRating = (await getDoctorTotalRating(data?.id)).avgRating : '';
     return data
 }
 
