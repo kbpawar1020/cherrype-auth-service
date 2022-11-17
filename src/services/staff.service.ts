@@ -85,8 +85,8 @@ export const getStaff = async (
     return topFiveRatedFlag ? slicedArray : data;
 };
 
-export const getDoctorById = async (id: any) =>
-    await User.findOne({
+export const getDoctorById = async (id: any) => {
+    const data = await User.findOne({
         where: {
             id,
         },
@@ -107,6 +107,10 @@ export const getDoctorById = async (id: any) =>
             },
         ],
     });
+    data.staff.avgRating = (await getDoctorTotalRating(data?.id)).avgRating;
+    return data
+}
+
 
 export const getPracticeStaffByDoctorId = async (
     pageSize: number,
