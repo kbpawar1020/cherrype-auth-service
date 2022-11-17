@@ -108,7 +108,7 @@ export const getDoctorById = async (id: any) => {
         ],
     });
 
-    if (data.staff) {
+    if (data && data.staff) {
         data.staff.avgRating = (await getDoctorTotalRating(data?.id)).avgRating
     }
     return data
