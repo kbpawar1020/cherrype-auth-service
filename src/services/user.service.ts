@@ -66,11 +66,31 @@ export const createUser = async (body: any) => {
     }
     let message;
     let patientData;
-    const user = await User.findOne({ where: { phoneNumber } });
+    let isKycCompleted;
+    const user = await User.findOne({
+        where: { phoneNumber },
+        include: [
+            {
+                model: UserDetail
+            }
+        ]
+    });
+    if (firstName || user.firstName && lastName || user.lastName && email || user.email && phoneNumber || user.phoneNumber &&
+        panNumber || user.panNumber && aadharNumber || user.aadharNumber && addressLine1 || user.addressLine1 && addressLine2 || user.addressLine2 &&
+        city || user.city && country || user.country && pinCode || user.pinCode) {
+        isKycCompleted = true
+    } else {
+        isKycCompleted = false
+    }
     let data;
     const encryptedPanNumber = panNumber ? await encryptData(panNumber) : '';
     const encryptedAadharNumber = aadharNumber ? await encryptData(aadharNumber) : '';
     if (!user) {
+        if (firstName && lastName && email && phoneNumber && panNumber && aadharNumber && addressLine1 && addressLine2 && city && country && pinCode) {
+            isKycCompleted = true
+        } else {
+            isKycCompleted = false
+        }
         data = await User.create({
             firstName,
             middleName,
@@ -98,6 +118,7 @@ export const createUser = async (body: any) => {
             emergencyContact,
             panNumber: encryptedPanNumber || '',
             aadharNumber: encryptedAadharNumber || '',
+            isKycCompleted,
             deleted: false,
         });
 
@@ -167,6 +188,7 @@ export const createUser = async (body: any) => {
                 dob,
                 maritalStatus,
                 emergencyContact,
+                isKycCompleted,
                 panNumber: encryptedPanNumber || '',
                 aadharNumber: encryptedAadharNumber || '',
             },
