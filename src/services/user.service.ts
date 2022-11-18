@@ -98,6 +98,7 @@ export const createUser = async (body: any) => {
             emergencyContact,
             panNumber: encryptedPanNumber || '',
             aadharNumber: encryptedAadharNumber || '',
+            isKycCompleted: false,
             deleted: false,
         });
 
