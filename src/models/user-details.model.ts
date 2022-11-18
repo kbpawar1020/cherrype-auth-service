@@ -51,6 +51,9 @@ const UserDetailModel = (sequelize: Sequelize, _Sequelize: any) => {
         aadharNumber: {
             type: DataTypes.STRING,
         },
+        isKycCompleted:{
+            type:DataTypes.BOOLEAN
+        },
         ...auditColumns,
     });
     return UserDetails;
