@@ -1,3 +1,4 @@
+import JWT from 'jsonwebtoken';
 import { Op, WhereOptions } from 'sequelize';
 import { NextFunction } from 'express';
 import db from '../models';
@@ -13,6 +14,9 @@ import {
     ADMIN,
 } from '../shared/constants/common-constants';
 import { getRoleByName } from './role.service';
+import { JWT_ISSUER, ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN, ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS } from '../config/env.config';
+import { getAccountSetupEmailBody } from '../shared/email-templates/email-template';
+import { sendMail } from '../shared/utils/email';
 
 const User: any = db.user;
 const UserDetail: any = db.userDetail;
@@ -428,3 +432,31 @@ export const getAdminList = async (pageSize: number, pageNumber: number) => {
     });
     return adminList;
 };
+
+export const sendMailForNewAdmin = async (body: any) => {
+
+    const { id, email, firstName } = body;
+    console.log("id", id);
+    const payload = {
+        id
+    }
+    let message;
+    const domain = JWT_ISSUER;
+    const secret = String(ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN);
+    const options: JWT.SignOptions = {
+        algorithm: 'HS256',
+        expiresIn: ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS,
+        issuer: JWT_ISSUER,
+    };
+    const token = JWT.sign(payload, secret, options);
+    const advanceFormLink = `${domain}/onboard/doctor/setup-account/${token}`;
+    const headerMessage = 'Set Up Password and login with your credentials.';
+    const isMailSent = await sendMail(email, "CherryPe | Setup Account", getAccountSetupEmailBody(firstName, advanceFormLink, headerMessage), '');
+    if (isMailSent) {
+        message = 'Mail sent successfully.';
+    }
+    else {
+        message = 'Error occured at sending mail.';
+    }
+    return message;
+}

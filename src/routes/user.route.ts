@@ -7,6 +7,7 @@ import {
     handleEditUser,
     handleGetUserDetails,
     handleGetAdminList,
+    handleCreateAdminUser,
 } from '../controllers/user.controller';
 import {
     ADMIN_ROUTE,
@@ -24,5 +25,6 @@ userRouter.get(ID_ROUTE, handleGetUser);
 userRouter.put(ID_ROUTE, handleDeleteUser);
 userRouter.put(EMPTY_ROUTE, handleEditUser);
 userRouter.post(NAME_ROUTE, handleGetUserDetails);
+userRouter.post(ADMIN_ROUTE, handleCreateAdminUser);
 
 export default userRouter;

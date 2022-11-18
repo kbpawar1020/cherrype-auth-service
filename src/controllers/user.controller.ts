@@ -13,6 +13,7 @@ import {
     getUserDetails,
     getUserDetailsByUserIds,
     getAdminList,
+    sendMailForNewAdmin,
 } from '../services/user.service';
 import { DOCTOR, QR_TYPES } from '../shared/constants/common-constants';
 
@@ -143,3 +144,17 @@ export const handleGetAdminList = async (
         next(ex);
     }
 };
+
+export const handleCreateAdminUser = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        let isMailSent;
+        const createUserResponse = await createUser(req.body);
+        const user = createUserResponse.data;
+        if (createUserResponse) {
+            isMailSent = sendMailForNewAdmin(user);
+        }
+        res.status(200).json({ message: isMailSent });
+    } catch (ex) {
+        next(ex);
+    }
+}
