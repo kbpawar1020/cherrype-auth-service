@@ -70,7 +70,13 @@ export const createUser = async (body: any) => {
     let data;
     const encryptedPanNumber = panNumber ? await encryptData(panNumber) : '';
     const encryptedAadharNumber = aadharNumber ? await encryptData(aadharNumber) : '';
+    let isKycCompleted;
     if (!user) {
+        if (firstName && lastName && email && phoneNumber && panNumber && aadharNumber && addressLine1 && addressLine2 && city && country && pinCode) {
+            isKycCompleted = true
+        } else {
+            isKycCompleted = false
+        }
         data = await User.create({
             firstName,
             middleName,
@@ -98,7 +104,7 @@ export const createUser = async (body: any) => {
             emergencyContact,
             panNumber: encryptedPanNumber || '',
             aadharNumber: encryptedAadharNumber || '',
-            isKycCompleted: false,
+            isKycCompleted,
             deleted: false,
         });
 
@@ -138,6 +144,19 @@ export const createUser = async (body: any) => {
         message = 'User added successfully';
     }
     if (user) {
+        await User.findOne({
+            where: { phoneNumber },
+            include: [
+                {
+                    model: UserDetail
+                }
+            ]
+        })
+        if (firstName && lastName && email && phoneNumber && panNumber && aadharNumber && addressLine1 && addressLine2 && city && country && pinCode) {
+            isKycCompleted = true
+        } else {
+            isKycCompleted = false
+        }
         data = await User.update(
             {
                 firstName,
@@ -168,6 +187,7 @@ export const createUser = async (body: any) => {
                 dob,
                 maritalStatus,
                 emergencyContact,
+                isKycCompleted,
                 panNumber: encryptedPanNumber || '',
                 aadharNumber: encryptedAadharNumber || '',
             },
