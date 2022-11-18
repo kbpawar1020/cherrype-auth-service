@@ -1,4 +1,4 @@
-import { admin } from '../services/firebase-config'
+import { admin } from "./firebase-config"
 import db from '../models';
 
 const PushNotification: any = db.pushNotification;
@@ -24,11 +24,11 @@ export const addUpdatePushNotification = async (userId: string, token: string, d
             platform,
             appType
         },
-            {
-                where: {
-                    userId
-                }
-            });
+        {
+            where: {
+                userId
+            }
+        });
         message = 'Push Notification Token Updated Successfully';
     }
     return message;

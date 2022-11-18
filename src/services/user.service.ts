@@ -13,7 +13,8 @@ import {
     ADMIN,
 } from '../shared/constants/common-constants';
 import { getRoleByName } from './role.service';
-import { getPushNotificationToken, sendPushNotification } from './push-notification-token.service';
+
+// import { getPushNotificationToken, sendPushNotification } from './push-notification-token.service';
 
 const User: any = db.user;
 const UserDetail: any = db.userDetail;
@@ -230,11 +231,11 @@ export const createUser = async (body: any) => {
         }
         message = 'User Updated Successfully';
     }
-    //const patientName = await Patient(user.id)
+    
+    // const patientName = await Patient(user.id)
 
     // const title = 'Update KYC Reminder.'
     // const kycBody = 'Dear User! You still have not completed your KYC. Please complete it to get hassle free and immediate loan from lenders.'
-    // //const token ="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJmZGZkYTE1Mi04MjVlLTQ1ZDItOTVmNC01NzU0ZmExYTdlYTAiLCJpYXQiOjE2Njg1ODYzMDUsImV4cCI6MTY3MTE3ODMwNSwiaXNzIjoiaHR0cHM6Ly9hdXRoLWRldi5jaGVycnlwZS5jb20vdjEifQ.izdIQvBk169_nolz8nlhuMPVYUpjKl0PDCXSJVYBDeE"
     // const token = await getPushNotificationToken(data.userId)
     // const send = await sendPushNotification(token, title, kycBody)
     // console.log("------------", token, title, kycBody);
