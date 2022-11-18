@@ -24,6 +24,8 @@ export const handleCreateUser = async (
     try {
         const { roleId } = req.body;
         const userData = await createUser(req.body);
+        console.log("userdata,",userData);
+        
         if (userData?.data?.length > 0 && userData?.data[0] === 1) {
             res.status(200).json(userData);
             return;
