@@ -94,6 +94,10 @@ html * {
     padding: 10px 0;
     position: relative;
 }
+.errorMsg{
+    color: #d11124;
+    margin-left: 20px;
+}
 
 .form-group > label {
     position: absolute;
