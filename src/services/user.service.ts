@@ -434,9 +434,7 @@ export const getAdminList = async (pageSize: number, pageNumber: number) => {
 };
 
 export const sendMailForNewAdmin = async (body: any) => {
-
     const { id, email, firstName } = body;
-    console.log("id", id);
     const payload = {
         id
     }
