@@ -11,7 +11,6 @@ import {
 } from '../services/user-otp.service';
 import {
     createUser,
-    findOrCreateUser,
     getCurrentUserPermission,
     getUser,
     getUserByEmailId,
