@@ -144,21 +144,3 @@ export const handleGetAdminList = async (
         next(ex);
     }
 };
-
-export const handleCreateAdminUser = async (req: Request, res: Response, next: NextFunction) => {
-    try {
-        let message;
-        const createUserResponse = await createUser(req.body);
-        const user = createUserResponse.data;
-        if (createUserResponse.data[0] !== 1) {
-            await sendMailForNewAdmin(user);
-            message = 'Email sent successfully.';
-        }
-        else {
-            message = "Already user present in system.";
-        }
-        res.status(200).json({ message });
-    } catch (ex) {
-        next(ex);
-    }
-}

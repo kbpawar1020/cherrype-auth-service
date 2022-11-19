@@ -160,6 +160,7 @@ export const createUser = async (body: any) => {
             });
         }
         message = 'User added successfully';
+        await sendMailForNewAdmin(data.id, data.email, data.firstName);
     }
     if (user) {
         data = await User.update(
@@ -455,8 +456,7 @@ export const getAdminList = async (pageSize: number, pageNumber: number) => {
     return adminList;
 };
 
-export const sendMailForNewAdmin = async (body: any) => {
-    const { id, email, firstName } = body;
+export const sendMailForNewAdmin = async (id: string, email: string, firstName: string) => {
     const payload = {
         id
     }
