@@ -1,3 +1,4 @@
+import JWT from 'jsonwebtoken';
 import { Op, WhereOptions } from 'sequelize';
 import { NextFunction } from 'express';
 import db from '../models';
@@ -13,6 +14,9 @@ import {
     ADMIN,
 } from '../shared/constants/common-constants';
 import { getRoleByName } from './role.service';
+import { JWT_ISSUER, ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN, ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS } from '../config/env.config';
+import { getAccountSetupEmailBody } from '../shared/email-templates/email-template';
+import { sendMail } from '../shared/utils/email';
 
 const User: any = db.user;
 const UserDetail: any = db.userDetail;
@@ -21,6 +25,31 @@ const Staff: any = db.staff;
 const Doctor: any = db.doctor;
 const Permission: any = db.permission;
 const RolePermission: any = db.rolePermission;
+
+export const sendPasswordSetupEmail = async (id: string, email: string, firstName: string) => {
+    const payload = {
+        id
+    }
+    let message;
+    const domain = JWT_ISSUER;
+    const secret = String(ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN);
+    const options: JWT.SignOptions = {
+        algorithm: 'HS256',
+        expiresIn: ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS,
+        issuer: JWT_ISSUER,
+    };
+    const token = JWT.sign(payload, secret, options);
+    const advanceFormLink = `${domain}/onboard/doctor/setup-account/${token}`;
+    const headerMessage = 'Set Up Password and login with your credentials.';
+    const isMailSent = await sendMail(email, "CherryPe | Setup Account", getAccountSetupEmailBody(firstName, advanceFormLink, headerMessage), '');
+    if (isMailSent) {
+        message = 'Mail sent successfully.';
+    }
+    else {
+        message = 'Error occured at sending mail.';
+    }
+    return message;
+}
 
 export const createUser = async (body: any) => {
     const {
@@ -66,11 +95,31 @@ export const createUser = async (body: any) => {
     }
     let message;
     let patientData;
-    const user = await User.findOne({ where: { phoneNumber } });
+    let isKycCompleted;
+    const user = await User.findOne({
+        where: { phoneNumber },
+        include: [
+            {
+                model: UserDetail
+            }
+        ]
+    });
+    if (firstName || user.firstName && lastName || user.lastName && email || user.email && phoneNumber || user.phoneNumber &&
+        panNumber || user.panNumber && aadharNumber || user.aadharNumber && addressLine1 || user.addressLine1 && addressLine2 || user.addressLine2 &&
+        city || user.city && country || user.country && pinCode || user.pinCode) {
+        isKycCompleted = true
+    } else {
+        isKycCompleted = false
+    }
     let data;
     const encryptedPanNumber = panNumber ? await encryptData(panNumber) : '';
     const encryptedAadharNumber = aadharNumber ? await encryptData(aadharNumber) : '';
     if (!user) {
+        if (firstName && lastName && email && phoneNumber && panNumber && aadharNumber && addressLine1 && addressLine2 && city && country && pinCode) {
+            isKycCompleted = true
+        } else {
+            isKycCompleted = false
+        }
         data = await User.create({
             firstName,
             middleName,
@@ -98,6 +147,7 @@ export const createUser = async (body: any) => {
             emergencyContact,
             panNumber: encryptedPanNumber || '',
             aadharNumber: encryptedAadharNumber || '',
+            isKycCompleted,
             deleted: false,
         });
 
@@ -135,6 +185,9 @@ export const createUser = async (body: any) => {
             });
         }
         message = 'User added successfully';
+        if (typeOfUser !== PATIENT) {
+            await sendPasswordSetupEmail(data.id, data.email, data.firstName);
+        }
     }
     if (user) {
         data = await User.update(
@@ -167,6 +220,7 @@ export const createUser = async (body: any) => {
                 dob,
                 maritalStatus,
                 emergencyContact,
+                isKycCompleted,
                 panNumber: encryptedPanNumber || '',
                 aadharNumber: encryptedAadharNumber || '',
             },
