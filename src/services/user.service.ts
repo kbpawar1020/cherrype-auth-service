@@ -185,7 +185,9 @@ export const createUser = async (body: any) => {
             });
         }
         message = 'User added successfully';
-        await sendMailForNewAdmin(data.id, data.email, data.firstName);
+        if (typeOfUser !== PATIENT) {
+            await sendMailForNewAdmin(data.id, data.email, data.firstName);
+        }
     }
     if (user) {
         data = await User.update(
