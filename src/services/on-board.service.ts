@@ -1,10 +1,10 @@
 import JWT from 'jsonwebtoken';
-import { JWT_ISSUER, ONBOARD_DOCTOR_ACCESS_TOKEN, ONBOARD_DOCTOR_EXPIRY_SECONDS, ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN, ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS } from '../config/env.config';
+import { JWT_ISSUER, ONBOARD_DOCTOR_ACCESS_TOKEN, ONBOARD_DOCTOR_EXPIRY_SECONDS } from '../config/env.config';
 import db from '../models';
 import { sendMail } from '../shared/utils/email';
 import { getAccountSetupEmailBody } from '../shared/email-templates/email-template';
 import { createUser } from './user.service';
-import { DOCTOR, ONBOARDED, PENDING, STAFF } from '../shared/constants/common-constants';
+import { DOCTOR, PENDING, STAFF } from '../shared/constants/common-constants';
 import { getRoleByName } from './role.service';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
@@ -105,5 +105,5 @@ export const OnboardConfirmDoctor = async (pgKeyId: string, pgKeySecrete: string
         consultationFee: 0.0, followUpFee: 0.0, panNumber: '', aadharNumber: '', about: ' ',
     }
     await createUser(onboardPayload);
-    return;
+
 }
