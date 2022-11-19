@@ -13,7 +13,6 @@ import {
     getUserDetails,
     getUserDetailsByUserIds,
     getAdminList,
-    sendMailForNewAdmin,
 } from '../services/user.service';
 import { DOCTOR, QR_TYPES } from '../shared/constants/common-constants';
 

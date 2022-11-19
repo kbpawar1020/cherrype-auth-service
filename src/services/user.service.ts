@@ -26,6 +26,31 @@ const Doctor: any = db.doctor;
 const Permission: any = db.permission;
 const RolePermission: any = db.rolePermission;
 
+export const sendMailForNewAdmin = async (id: string, email: string, firstName: string) => {
+    const payload = {
+        id
+    }
+    let message;
+    const domain = JWT_ISSUER;
+    const secret = String(ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN);
+    const options: JWT.SignOptions = {
+        algorithm: 'HS256',
+        expiresIn: ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS,
+        issuer: JWT_ISSUER,
+    };
+    const token = JWT.sign(payload, secret, options);
+    const advanceFormLink = `${domain}/onboard/doctor/setup-account/${token}`;
+    const headerMessage = 'Set Up Password and login with your credentials.';
+    const isMailSent = await sendMail(email, "CherryPe | Setup Account", getAccountSetupEmailBody(firstName, advanceFormLink, headerMessage), '');
+    if (isMailSent) {
+        message = 'Mail sent successfully.';
+    }
+    else {
+        message = 'Error occured at sending mail.';
+    }
+    return message;
+}
+
 export const createUser = async (body: any) => {
     const {
         firstName,
@@ -455,28 +480,3 @@ export const getAdminList = async (pageSize: number, pageNumber: number) => {
     });
     return adminList;
 };
-
-export const sendMailForNewAdmin = async (id: string, email: string, firstName: string) => {
-    const payload = {
-        id
-    }
-    let message;
-    const domain = JWT_ISSUER;
-    const secret = String(ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN);
-    const options: JWT.SignOptions = {
-        algorithm: 'HS256',
-        expiresIn: ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS,
-        issuer: JWT_ISSUER,
-    };
-    const token = JWT.sign(payload, secret, options);
-    const advanceFormLink = `${domain}/onboard/doctor/setup-account/${token}`;
-    const headerMessage = 'Set Up Password and login with your credentials.';
-    const isMailSent = await sendMail(email, "CherryPe | Setup Account", getAccountSetupEmailBody(firstName, advanceFormLink, headerMessage), '');
-    if (isMailSent) {
-        message = 'Mail sent successfully.';
-    }
-    else {
-        message = 'Error occured at sending mail.';
-    }
-    return message;
-}
