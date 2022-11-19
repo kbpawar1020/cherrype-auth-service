@@ -98,12 +98,26 @@ export const createUser = async (body: any) => {
     let isKycCompleted;
     const user = await User.findOne({
         where: { phoneNumber },
+        include: [
+            {
+                model: UserDetail
+            }
+        ]
     });
-
+    if (firstName && lastName && email && phoneNumber && panNumber && aadharNumber && addressLine1 && addressLine2 && city && country && pinCode) {
+        isKycCompleted = true
+    } else {
+        isKycCompleted = false
+    }
     let data;
     const encryptedPanNumber = panNumber ? await encryptData(panNumber) : '';
     const encryptedAadharNumber = aadharNumber ? await encryptData(aadharNumber) : '';
     if (!user) {
+        if (firstName && lastName && email && phoneNumber && panNumber && aadharNumber && addressLine1 && addressLine2 && city && country && pinCode) {
+            isKycCompleted = true
+        } else {
+            isKycCompleted = false
+        }
         data = await User.create({
             firstName,
             middleName,
