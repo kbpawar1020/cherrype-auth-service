@@ -26,7 +26,7 @@ const Doctor: any = db.doctor;
 const Permission: any = db.permission;
 const RolePermission: any = db.rolePermission;
 
-export const sendMailForNewAdmin = async (id: string, email: string, firstName: string) => {
+export const sendPasswordSetupEmail = async (id: string, email: string, firstName: string) => {
     const payload = {
         id
     }
@@ -186,7 +186,7 @@ export const createUser = async (body: any) => {
         }
         message = 'User added successfully';
         if (typeOfUser !== PATIENT) {
-            await sendMailForNewAdmin(data.id, data.email, data.firstName);
+            await sendPasswordSetupEmail(data.id, data.email, data.firstName);
         }
     }
     if (user) {
