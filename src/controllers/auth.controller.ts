@@ -10,12 +10,13 @@ import {
     markUserOTPAsVerified,
 } from '../services/user-otp.service';
 import {
+    createUser,
     findOrCreateUser,
     getCurrentUserPermission,
     getUser,
     getUserByEmailId,
 } from '../services/user.service';
-import { DOCTOR } from '../shared/constants/common-constants';
+import { DOCTOR, PATIENT } from '../shared/constants/common-constants';
 
 import {
     comparePassword,
@@ -45,7 +46,8 @@ export const handleAuthOTPInit = async (
             throw new BadRequestError('phoneNumber is required');
         }
 
-        await findOrCreateUser({ phoneNumber });
+        const role = await getRoleByName(PATIENT)
+        await createUser({ phoneNumber, roleId: role.id, typeOfUser: PATIENT, pinCode: 0 });
 
         const { otp, expiry } = generateOTP();
         const userOTPRecord = await createUserOTP(otp, expiry);
