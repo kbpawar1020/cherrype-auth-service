@@ -1,4 +1,10 @@
 import { NextFunction, Request, Response } from 'express';
+import { uploadQuickResponseCodeToS3 } from '../services/aws.service';
+import {
+    addQuickResponseCode,
+    generateQR,
+} from '../services/quick-response-code.service';
+import { getRoleByName } from '../services/role.service';
 import {
     createUser,
     deleteUser,
@@ -6,7 +12,9 @@ import {
     editUser,
     getUserDetails,
     getUserDetailsByUserIds,
+    getAdminList,
 } from '../services/user.service';
+import { DOCTOR, QR_TYPES } from '../shared/constants/common-constants';
 
 export const handleCreateUser = async (
     req: Request,
@@ -14,8 +22,43 @@ export const handleCreateUser = async (
     next: NextFunction
 ) => {
     try {
-        const data = await createUser(req.body);
-        res.status(200).json(data);
+        const { roleId } = req.body;
+        const userData = await createUser(req.body);
+        if (userData?.data?.length > 0 && userData?.data[0] === 1) {
+            res.status(200).json(userData);
+            return;
+        }
+        if (!userData?.data?.dataValues?.id) {
+            res.status(500).json({
+                message: 'Error ocurred while creating user.',
+            });
+            return;
+        }
+        const role = await getRoleByName(DOCTOR);
+        if (roleId !== role.id) {
+            res.status(200).json(userData);
+            return;
+        }
+        const doctorId = userData?.data?.dataValues?.id;
+        const qrCodeBuffer = await generateQR(JSON.stringify({ doctorId }));
+        if (qrCodeBuffer) {
+            const s3UploadResponse = await uploadQuickResponseCodeToS3(
+                `QR-${doctorId}`,
+                qrCodeBuffer
+            );
+            if (s3UploadResponse?.Location) {
+                await addQuickResponseCode(
+                    s3UploadResponse.Location,
+                    doctorId,
+                    QR_TYPES.DOCTOR
+                );
+                res.status(200).json({ userData });
+                return;
+            }
+        }
+        res.status(500).json({
+            message: 'User created but error in generating QR code.',
+        });
     } catch (ex) {
         next(ex);
     }
@@ -80,6 +123,21 @@ export const handleGetUserDetails = async (
 ) => {
     try {
         const data = await getUserDetailsByUserIds(req.body);
+        res.status(200).json({ data });
+    } catch (ex) {
+        next(ex);
+    }
+};
+
+export const handleGetAdminList = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const pageSize = Number(req.query.pageSize) || 10;
+        const pageNumber = Number(req.query.pageNumber) || 1;
+        const data = await getAdminList(pageSize, pageNumber);
         res.status(200).json({ data });
     } catch (ex) {
         next(ex);

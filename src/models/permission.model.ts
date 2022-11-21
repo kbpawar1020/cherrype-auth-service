@@ -10,7 +10,7 @@ const PermissionModel = (sequelize: Sequelize, _Sequelize: any) => {
             primaryKey: true,
         },
         value: {
-            type: DataTypes.STRING,
+            type: DataTypes.UUID,
             unique: true,
         },
         name: {

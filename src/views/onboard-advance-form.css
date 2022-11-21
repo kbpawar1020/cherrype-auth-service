@@ -1,0 +1,225 @@
+@import url(http://fonts.googleapis.com/css?family=Roboto:400,100,100italic,300,300ita‌​lic,400italic,500,500italic,700,700italic,900italic,900);
+
+html,
+body,
+html * {
+    font-family: "Roboto", sans-serif;
+}
+
+.body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f1f5f9;
+}
+
+.container {
+    display: flex;
+    flex-direction: row;
+    flex: 0.55;
+    border-radius: 14px;
+    color: #000;
+    background-color: #fff;
+    box-shadow: 0 0 4px 0 #07063921;
+    padding: 0;
+}
+
+.login-section {
+    flex: 0.4;
+    padding: 30px;
+}
+
+.login-register-section {
+    flex: 0.7 !important;
+}
+
+.info-register-section {
+    flex: 0.3 !important;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-top-left-radius: 14px;
+    border-bottom-left-radius: 14px;
+}
+
+.info-section {
+    flex: 0.6;
+    padding: 15vh 30px 12vh 30px;
+    background-color: #27368b;
+    color: #fff;
+    background-image: url("./img/bg-login.png");
+    background-size: cover;
+    border-top-right-radius: 14px;
+    border-bottom-right-radius: 14px;
+}
+
+.portal-features {
+    padding: 15px 0;
+}
+
+.portal-features ul {
+    margin: 0;
+    padding-left: 5px;
+}
+
+.portal-features li {
+    padding: 5px 25px;
+    list-style-type: none;
+    background: url("./img/favicon.svg") no-repeat left top;
+    background-position: left 10px;
+}
+
+.logo {
+    font-size: 36px;
+    font-weight: 900;
+    margin-bottom: 25px;
+    margin-top: 10px;
+}
+
+.welcome {
+    font-size: 20px;
+}
+
+.portal-name {
+    padding: 5px 0;
+    margin: 0;
+}
+
+.portal-message {
+    font-size: 16px;
+    color: #ffffff60;
+    padding: 15px 0;
+}
+
+.form-group {
+    padding: 10px 0;
+    position: relative;
+}
+
+.form-group>label {
+    position: absolute;
+    top: 2px;
+    left: 20px;
+    background-color: white;
+    color: #3f51b5;
+    font-weight: 400;
+    font-size: 11px;
+}
+
+.form-group>input {
+    border: 1px solid #c9d2e3;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.login-title {
+    margin-top: 30px;
+    color: #3f51b5;
+    font-size: 14px;
+    font-weight: 700;
+    margin-left: 15px;
+}
+
+.toc {
+    font-size: 13px;
+    font-weight: 500;
+    margin: 15px 0;
+    color: #1e293b;
+}
+
+.btn-group {
+    margin: 0;
+}
+
+.btn {
+    border: none;
+    padding: 7px 35px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.btn-primary {
+    background-color: #3f51b5;
+    color: #fff;
+}
+
+.error-message,
+.link-error-message {
+    font-weight: 500;
+    color: #d11124;
+    padding-left: 15px;
+}
+
+.register-title {
+    margin-bottom: 45px;
+}
+
+.register-title>h3,
+.register-title>h1 {
+    line-height: 2rem;
+}
+
+.register-title>h1 {
+    font-weight: 900;
+}
+
+.flex {
+    display: flex;
+    flex-direction: row;
+}
+
+.flex>.form-group {
+    flex: 0.5;
+    margin-right: 15px;
+}
+
+.password-reset-success-message {
+    font-size: 2rem;
+    color: #155724;
+    margin-bottom: 30px;
+}
+
+@media only screen and (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        flex: 1;
+    }
+
+    .login-section {
+        flex: 1;
+    }
+
+    .info-section {
+        flex: 1;
+    }
+}
+
+.login-btn-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.submit_button {
+    border-radius: 8px !important;
+}
+
+.input-group {
+    width: 200px !important;
+    height: 10px !important;
+
+}
+
+.upload-button {
+    margin-top: 4px !important;
+}
+
+.input-group input::file-selector-button {
+    font-weight: bold;
+    color: dodgerblue;
+    padding: 0.5em;
+    border: thin solid grey;
+    border-radius: 8px;
+    width: 40%;
+
+}

@@ -1,0 +1,413 @@
+import JWT from 'jsonwebtoken';
+import { NextFunction, Request, Response } from 'express';
+import { getHospitalById, getHospitalList } from '../services/booking-service.service';
+import { ONBOARD_PENDING, RECEIVED, SPECIALIZATIONS } from '../shared/constants/common-constants';
+import db from '../models';
+import { getDoctorOnboardDetailsById, getOnboardDoctorList, OnboardConfirmDoctor, sendOnboardAdvanceFormViaEmail } from '../services/on-board.service';
+import { JWT_ISSUER, ONBOARD_DOCTOR_ACCESS_TOKEN, ONBOARD_DOCTOR_EXPIRY_SECONDS, ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN, ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS } from '../config/env.config';
+import { onboardUploadFile } from './uploadImage.controller';
+import { getPasswordHash } from '../shared/utils/auth-utils';
+
+const OnboardDoctorModel: any = db.onboardDoctor;
+const User: any = db.user;
+export const handleDoctorOnboardBasicFormRender = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const hospitals = await getHospitalList();
+        const hospitalList = hospitals?.data?.data?.map((item: any) => ({
+            name: item.name,
+            id: item.id,
+        }));
+        const specializations = SPECIALIZATIONS;
+        res.render('doctor-onboard-basic-form', {
+            locals: {
+                successMessage: '',
+                linkErrorMessage: '',
+                errorMessage: '',
+                hospitalList,
+                emailId: '',
+                mobileNumberValue: '',
+                firstName: '',
+                lastName: '',
+                specializations,
+                address1: '',
+                address2: '',
+                city: '',
+                state: '',
+                country: '',
+                pincode: '',
+                avgTicketSize: '',
+            },
+        });
+    } catch (ex) {
+        next(ex);
+    }
+};
+
+export const handleDoctorOnboardBasicFormSubmit = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    const {
+        firstName,
+        lastName,
+        hospitalList,
+        specializations,
+        address1,
+        address2,
+        city,
+        country,
+        pincode,
+        avgTicketSize
+    } = req.body;
+    const email = req.body.emailId;
+    const phoneNumber = req.body.mobileNumber;
+    const state = req.body.state[1];
+    try {
+        const status = RECEIVED;
+        const user = await OnboardDoctorModel.findOne({
+            where: { phoneNumber },
+        });
+        if (!user) {
+            const onboardData = await OnboardDoctorModel.create({
+                firstName,
+                lastName,
+                hospitalId: hospitalList,
+                specialization: specializations,
+                addressLine1: address1,
+                addressLine2: address2,
+                city,
+                state,
+                country,
+                pincode,
+                email,
+                phoneNumber,
+                avgTicketSize,
+                status
+            });
+            if (onboardData) {
+                res.render('doctor-onboard-basic-form', {
+                    locals: {
+                        successMessage: 'Form Submitted Successfully.',
+                        linkErrorMessage: '',
+                        errorMessage: '',
+                        hospitalList,
+                        emailId: '',
+                        mobileNumberValue: '',
+                        firstName: '',
+                        lastName: '',
+                        specializations,
+                        address1: '',
+                        address2: '',
+                        city: '',
+                        state: '',
+                        country: '',
+                        pincode: '',
+                        avgTicketSize: '',
+                    },
+                });
+            } else {
+                res.render('doctor-onboard-basic-form', {
+                    locals: {
+                        successMessage: '',
+                        linkErrorMessage: '',
+                        errorMessage:
+                            'Error while registering your account, try again later',
+                        hospitalList,
+                        emailId: '',
+                        mobileNumberValue: '',
+                        firstName: '',
+                        lastName: '',
+                        specializations,
+                        address1: '',
+                        address2: '',
+                        city: '',
+                        state: '',
+                        country: '',
+                        pincode: '',
+                        avgTicketSize: '',
+                    },
+                });
+            }
+        }
+    } catch (ex) {
+        next(ex);
+    }
+};
+
+export const handleGetOnboardData = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const pageSize = Number(req.query.pageSize) || 10;
+        const pageNumber = Number(req.query.pageNumber) || 1;
+        const onBoardList = await getOnboardDoctorList(pageSize, pageNumber);
+        /* eslint-disable no-await-in-loop */
+        for (let i = 0; i < onBoardList.rows.length; i++) {
+            const { hospitalId } = onBoardList.rows[i];
+            let hospital;
+            if (hospitalId != null) {
+                hospital = await getHospitalById(hospitalId, req.headers.authorization!);
+            }
+            if (onBoardList.rows[i].hospitalId != null && hospital?.data?.data?.name != null && onBoardList.rows[i].hospitalId) {
+                onBoardList.rows[i].hospital = hospital?.data?.data?.name;
+            }
+        }
+        const pagination = {
+            pageSize,
+            pageNumber,
+            total: onBoardList?.count
+        }
+        res.status(200).json({ data: onBoardList?.rows, pagination });
+    } catch (ex) {
+        next(ex);
+    }
+}
+
+export const handleDoctorOnboardAdvanceFormRender = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        res.render('doctor-onboard-advance-form', {
+            locals: {
+                successMessage: '',
+                linkErrorMessage: '',
+                errorMessage: '',
+                accountNumber: '',
+                registrationNumber: '',
+                shopAct: '',
+                panCard: '',
+                ifscCode: '',
+            }
+        });
+    }
+    catch (ex) {
+        next(ex);
+    }
+}
+
+export const handleDoctorOnboardAdvanceFormSubmit = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const { ifscCode, panCard, shopAct, registrationNumber, accountNumber } = req.body;
+        const { token } = req.params;
+        const secret: JWT.Secret = String(ONBOARD_DOCTOR_ACCESS_TOKEN);
+        const options: JWT.SignOptions = {
+            algorithm: 'HS256',
+            expiresIn: ONBOARD_DOCTOR_EXPIRY_SECONDS,
+            issuer: JWT_ISSUER,
+        };
+        JWT.verify(token, secret, options, async (err: any, decoded: any) => {
+            try {
+                if (err || !decoded || !decoded.id) {
+                    const linkErrorMessage = err?.message === 'jwt expired' ? 'New customer account setup link has been expired.' : 'Invalid new customer account setup link.';
+                    res.render('doctor-onboard-advance-form', {
+                        locals: {
+                            successMessage: '',
+                            linkErrorMessage,
+                            errorMessage: '',
+                            accountNumber: '',
+                            registrationNumber: '',
+                            shopAct: '',
+                            panCard: '',
+                            ifscCode: '',
+                        }
+                    });
+                }
+                else {
+                    const uploadResponse = await onboardUploadFile(req);
+                    if (uploadResponse[0].accountFilePath && uploadResponse[1].ifscFilePath && uploadResponse[2].panCardFilePath
+                        && uploadResponse[3].registrationFilePath && uploadResponse[4].shopActFilePath)
+                        await OnboardDoctorModel.update(
+                            {
+                                ifsc: ifscCode,
+                                panCard,
+                                shopActNumber: shopAct,
+                                registrationNumber,
+                                accountNumber,
+                                accountNumberFilePath: uploadResponse[0].accountFilePath,
+                                ifscFilePath: uploadResponse[1].ifscFilePath,
+                                panCardFilePath: uploadResponse[2].panCardFilePath,
+                                registrationDetailFilePath: uploadResponse[3].registrationFilePath,
+                                shopActFilePath: uploadResponse[4].shopActFilePath,
+                                status: ONBOARD_PENDING
+                            },
+                            {
+                                where: {
+                                    id: decoded.id
+                                },
+                            }
+                        );
+
+                    res.render('doctor-onboard-advance-form', {
+                        locals: {
+                            successMessage: 'Form submitted successfully.',
+                            linkErrorMessage: '',
+                            errorMessage: '',
+                            accountNumber: '',
+                            registrationNumber: '',
+                            shopAct: '',
+                            panCard: '',
+                            ifscCode: '',
+                        }
+                    });
+                }
+            } catch (ex) {
+                next(ex);
+            }
+        })
+    }
+    catch (ex) {
+        next(ex);
+    }
+}
+
+export const handleAdvanceFormSendEmail = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const { id } = req.params;
+        const message = await sendOnboardAdvanceFormViaEmail(id);
+        res.status(200).json({ message });
+    } catch (ex) {
+        next(ex);
+    }
+}
+export const handleGetOnboardDetailsById = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const { id } = req.params;
+        const onboardResponse = await getDoctorOnboardDetailsById(id);
+        const hospitals = await getHospitalById(onboardResponse.hospitalId, req.headers.authorization!);
+        const hospitalName = hospitals?.data?.data?.name;
+        const onboard = JSON.parse(JSON.stringify(onboardResponse));
+        onboard.hospitalName = hospitalName;
+        res.status(200).json({ data: onboard });
+    }
+    catch (ex) {
+        next(ex);
+    }
+}
+
+export const handleConfirmDoctor = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const { pgKeyId, pgKeySecrete, pgAccountId, id } = req.body;
+        const message = await OnboardConfirmDoctor(pgKeyId, pgKeySecrete, pgAccountId, id);
+        res.status(200).json({ message })
+    }
+    catch (ex) {
+        next(ex);
+    }
+}
+
+export const handleSetPasswordRender = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        res.render('account-setup-form', {
+            locals: {
+                successMessage: '',
+                linkErrorMessage: '',
+                errorMessage: '',
+                password: '',
+                rePassword: ''
+            },
+        });
+    }
+    catch (ex) {
+        next(ex);
+    }
+}
+
+export const handleSubmitSetPassword = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const { password, rePassword } = req.body;
+        const { token } = req.params;
+        let hashedPassword = '';
+        const secret: JWT.Secret = String(ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN);
+        const options: JWT.SignOptions = {
+            algorithm: 'HS256',
+            expiresIn: ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS,
+            issuer: JWT_ISSUER,
+        };
+        if (!token) {
+            res.render('account-setup-form', {
+                locals: {
+                    successMessage: '',
+                    linkErrorMessage: 'Invalid password reset link.',
+                    errorMessage: '',
+                    password: '',
+                    rePassword: ''
+                },
+            });
+        }
+        JWT.verify(token, secret, options, async (err: any, decoded: any) => {
+            try {
+                if (err || !decoded || !decoded.id) {
+                    const linkErrorMessage = err?.message === 'jwt expired' ? 'Doctor onboard link setup link has been expired.' : 'Invalid doctor onboard link setup link.';
+                    res.render('account-setup-form', {
+                        locals: {
+                            successMessage: '',
+                            linkErrorMessage,
+                            errorMessage: '',
+                            password: '',
+                            rePassword: ''
+                        },
+                    });
+                }
+                else {
+                    const onboardDetailsResponse = await getDoctorOnboardDetailsById(decoded.id);
+                    const user = await User.findOne({ where: { id: decoded.id } });
+                    const phoneNumber = onboardDetailsResponse ? onboardDetailsResponse?.phoneNumber : user.phoneNumber;
+                    if (password !== rePassword) {
+                        res.render('account-setup-form', {
+                            locals: {
+                                successMessage: '',
+                                linkErrorMessage: 'Password do not match.',
+                                errorMessage: '',
+                                password: '',
+                                rePassword: ''
+                            },
+                        });
+                    }
+                    else {
+                        hashedPassword = password ? await getPasswordHash(password) : '';
+                        const userResponse = await User.update(
+                            {
+                                password: hashedPassword,
+                            },
+                            {
+                                where: {
+                                    phoneNumber
+                                },
+                            }
+                        );
+                        if (userResponse) {
+                            res.render('account-setup-form', {
+                                locals: {
+                                    successMessage: 'Password set successfully. You can login now.',
+                                    linkErrorMessage: '',
+                                    errorMessage: '',
+                                    password: '',
+                                    rePassword: ''
+                                }
+                            });
+                        }
+                    }
+
+                }
+            } catch (ex) {
+                next(ex);
+            }
+        })
+
+    } catch (ex) {
+        next(ex);
+    }
+}

@@ -9,6 +9,12 @@ import UserModel from './user.model';
 import UserDetailModel from './user-details.model';
 import PatientModel from './patients.model';
 import DoctorModel from './doctor.model';
+import ReviewModel from './review.model';
+import QuickResponseCodeModel from './quick-response-code.model';
+import EnquiryModel from './enquiry.model';
+import SubscribeModel from './subscribe.model';
+import OnboardDoctorModel from './onBoardDoctor.model';
+import PushNotificationModel from './push-notification-token.model';
 
 const sequelize = new Sequelize(config.DB, config.USER, config.PASSWORD, {
     host: config.HOST,
@@ -33,6 +39,12 @@ const db = {
     userDetail: UserDetailModel(sequelize, Sequelize),
     patient: PatientModel(sequelize, Sequelize),
     doctor: DoctorModel(sequelize, Sequelize),
+    review: ReviewModel(sequelize, Sequelize),
+    quickResponseCode: QuickResponseCodeModel(sequelize, Sequelize),
+    enquiry: EnquiryModel(sequelize, Sequelize),
+    subscribe: SubscribeModel(sequelize, Sequelize),
+    onboardDoctor: OnboardDoctorModel(sequelize, Sequelize),
+    pushNotification: PushNotificationModel(sequelize, Sequelize)
 };
 
 db.role.belongsToMany(db.permission, { through: db.rolePermission });
@@ -41,11 +53,22 @@ db.permission.belongsToMany(db.role, { through: db.rolePermission });
 db.role.hasMany(db.user);
 db.user.belongsTo(db.role);
 
+db.permission.hasMany(db.rolePermission);
+db.rolePermission.belongsTo(db.permission);
+
+db.role.hasMany(db.rolePermission);
+db.rolePermission.belongsTo(db.role);
+
 db.user.hasOne(db.staff);
 db.staff.belongsTo(db.user, { foreignKey: 'userId' });
 db.user.hasOne(db.userDetail);
 db.userDetail.belongsTo(db.user, { foreignKey: 'userId' });
 db.user.hasOne(db.doctor);
 db.doctor.belongsTo(db.user, { foreignKey: 'userId' });
+
+db.doctor.belongsTo(db.quickResponseCode, {
+    foreignKey: 'userId',
+    targetKey: 'doctorId',
+});
 
 export default db;

@@ -6,19 +6,23 @@ import {
     RECEPTIONIST,
     PRACTICESTAFF,
 } from '../shared/constants/common-constants';
+import { getDoctorTotalRating } from './review.service';
 import { getRoleByName } from './role.service';
 
 const Staff: any = db.staff;
 const User: any = db.user;
 const UserDetail: any = db.userDetail;
 const Doctor: any = db.doctor;
+const QuickResponseCode: any = db.quickResponseCode;
 
 export const getStaff = async (
     roleType: string,
     pageSize: number,
-    pageNumber: number
+    pageNumber: number,
+    topFiveRatedFlag: boolean
 ) => {
     const offset = (pageNumber - 1) * pageSize;
+    const pagination = topFiveRatedFlag ? `offset : ${offset}, limit: ${pageSize}` : ''
     let whereClause: WhereOptions = {
         typeOfUser: STAFF,
         deleted: false,
@@ -44,8 +48,9 @@ export const getStaff = async (
             roleId: role.id,
         };
     }
-    return await User.findAll({
+    const data = await User.findAndCountAll({
         where: whereClause,
+        order: [['createdAt', 'DESC']],
         include: [
             {
                 model: Staff,
@@ -55,19 +60,35 @@ export const getStaff = async (
             },
             {
                 model: Doctor,
+                include: [
+                    {
+                        model: QuickResponseCode,
+                    },
+                ],
             },
         ],
-        offset,
-        limit: pageSize,
+        pagination
     });
+
+    /* eslint-disable no-await-in-loop */
+    for (let index = 0; index < data?.rows?.length; index++) {
+        if (data?.rows[index] && data?.rows[index]?.staff) {
+
+            data.rows[index].staff.avgRating = (
+                await getDoctorTotalRating(data?.rows[index].id)
+            ).avgRating;
+        }
+    }
+    const filterData = data?.rows.filter((item: any) => item?.staff?.avgRating != null);
+    filterData.sort((a: any, b: any) => b.staff.avgRating - a.staff.avgRating);
+    const slicedArray = await filterData.slice(0, 5);
+    return topFiveRatedFlag ? slicedArray : data;
 };
 
-export const getDoctorsById = async (id: any) =>
-    await User.findAll({
+export const getDoctorById = async (id: any) => {
+    const data = await User.findOne({
         where: {
-            typeOfUser: STAFF,
             id,
-            roleId: 1,
         },
         include: [
             {
@@ -78,9 +99,20 @@ export const getDoctorsById = async (id: any) =>
             },
             {
                 model: Doctor,
+                include: [
+                    {
+                        model: QuickResponseCode,
+                    },
+                ],
             },
         ],
     });
+
+    if (data && data.staff) {
+        data.staff.avgRating = (await getDoctorTotalRating(data?.id)).avgRating
+    }
+    return data
+}
 
 export const getPracticeStaffByDoctorId = async (
     pageSize: number,
@@ -89,6 +121,7 @@ export const getPracticeStaffByDoctorId = async (
 ) => {
     const offset = (pageNumber - 1) * pageSize;
     const data = await User.findAll({
+        where: { deleted: false },
         include: [
             {
                 model: Staff,
@@ -99,6 +132,9 @@ export const getPracticeStaffByDoctorId = async (
             {
                 model: UserDetail,
             },
+            {
+                model: Doctor,
+            },
         ],
         offset,
         limit: pageSize,
@@ -106,13 +142,14 @@ export const getPracticeStaffByDoctorId = async (
     return data;
 };
 
-export const getDoctorBasedOnFilter = async (searchKey: string) =>
-    await User.findAll({
+export const getDoctorBasedOnFilter = async (searchKey: string) => {
+    const role = await getRoleByName(DOCTOR);
+    return await User.findAll({
         where: {
             [Op.and]: [
                 {
                     typeOfUser: STAFF,
-                    roleId: 1,
+                    roleId: role.id,
                     deleted: false,
                 },
                 {
@@ -161,19 +198,16 @@ export const getDoctorBasedOnFilter = async (searchKey: string) =>
                 },
             ],
         },
-        attributes: ['typeOfUser', 'firstName', 'lastName'],
         include: [
             {
                 model: Staff,
-                attributes: ['specialization', 'yearsOfExperience'],
             },
             {
                 model: UserDetail,
-                attributes: ['city', 'state', 'country', 'profilePicture'],
             },
             {
                 model: Doctor,
-                attributes: ['consultationFee', 'followUpFee'],
             },
         ],
     });
+}

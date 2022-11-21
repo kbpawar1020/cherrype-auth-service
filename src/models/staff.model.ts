@@ -25,6 +25,12 @@ const StaffModel = (sequelize: Sequelize, _Sequelize: any) => {
         yearsOfExperience: {
             type: DataTypes.STRING,
         },
+        avgRating: {
+            type: DataTypes.INTEGER,
+        },
+        about: {
+            type: DataTypes.STRING,
+        },
         ...auditColumns,
     });
     return Staff;

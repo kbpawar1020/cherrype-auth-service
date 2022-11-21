@@ -1,10 +1,21 @@
+import JWT from 'jsonwebtoken';
 import { Op, WhereOptions } from 'sequelize';
 import { NextFunction } from 'express';
-import JWT from 'jsonwebtoken';
 import db from '../models';
-import { getPasswordHash } from '../shared/utils/auth-utils';
-import { STAFF, PATIENT, DOCTOR } from '../shared/constants/common-constants';
+import {
+    decryptData,
+    encryptData,
+    getPasswordHash,
+} from '../shared/utils/auth-utils';
+import {
+    STAFF,
+    PATIENT,
+    DOCTOR,
+    ADMIN,
+} from '../shared/constants/common-constants';
 import { getRoleByName } from './role.service';
+import { JWT_ISSUER, ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN, ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS } from '../config/env.config';
+import { getAccountSetupEmailBody } from '../shared/email-templates/email-template';
 import { sendMail } from '../shared/utils/email';
 import { getAccountSetupEmailContent } from '../shared/email-templates/account-setup';
 
@@ -13,6 +24,33 @@ const UserDetail: any = db.userDetail;
 const Patient: any = db.patient;
 const Staff: any = db.staff;
 const Doctor: any = db.doctor;
+const Permission: any = db.permission;
+const RolePermission: any = db.rolePermission;
+
+export const sendPasswordSetupEmail = async (id: string, email: string, firstName: string) => {
+    const payload = {
+        id
+    }
+    let message;
+    const domain = JWT_ISSUER;
+    const secret = String(ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN);
+    const options: JWT.SignOptions = {
+        algorithm: 'HS256',
+        expiresIn: ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS,
+        issuer: JWT_ISSUER,
+    };
+    const token = JWT.sign(payload, secret, options);
+    const advanceFormLink = `${domain}/onboard/doctor/setup-account/${token}`;
+    const headerMessage = 'Set Up Password and login with your credentials.';
+    const isMailSent = await sendMail(email, "CherryPe | Setup Account", getAccountSetupEmailBody(firstName, advanceFormLink, headerMessage), '');
+    if (isMailSent) {
+        message = 'Mail sent successfully.';
+    }
+    else {
+        message = 'Error occured at sending mail.';
+    }
+    return message;
+}
 
 export const createUser = async (body: any) => {
     const {
@@ -45,6 +83,12 @@ export const createUser = async (body: any) => {
         consultationFee,
         followUpFee,
         doctorId,
+        pgKeyId,
+        pgKeySecrete,
+        pgAccountId,
+        panNumber,
+        aadharNumber,
+        about,
     } = body;
     let hashedPassword = '';
     if (password) {
@@ -52,10 +96,30 @@ export const createUser = async (body: any) => {
     }
     let message;
     let patientData;
-    let token = '';
-    const user = await User.findOne({ where: { phoneNumber } });
+    let isKycCompleted;
+    const user = await User.findOne({
+        where: { phoneNumber },
+        include: [
+            {
+                model: UserDetail
+            }
+        ]
+    });
+    if (firstName && lastName && email && phoneNumber && panNumber && aadharNumber && addressLine1 && addressLine2 && city && country && pinCode) {
+        isKycCompleted = true
+    } else {
+        isKycCompleted = false
+    }
+    let data;
+    const encryptedPanNumber = panNumber ? await encryptData(panNumber) : '';
+    const encryptedAadharNumber = aadharNumber ? await encryptData(aadharNumber) : '';
     if (!user) {
-        const data = await User.create({
+        if (firstName && lastName && email && phoneNumber && panNumber && aadharNumber && addressLine1 && addressLine2 && city && country && pinCode) {
+            isKycCompleted = true
+        } else {
+            isKycCompleted = false
+        }
+        data = await User.create({
             firstName,
             middleName,
             lastName,
@@ -74,12 +138,15 @@ export const createUser = async (body: any) => {
             addressLine1,
             addressLine2,
             city,
-            pinCode,
+            pinCode: Number(pinCode),
             state,
             country,
             dob,
             maritalStatus,
             emergencyContact,
+            panNumber: encryptedPanNumber || '',
+            aadharNumber: encryptedAadharNumber || '',
+            isKycCompleted,
             deleted: false,
         });
 
@@ -100,6 +167,7 @@ export const createUser = async (body: any) => {
                 yearsOfExperience,
                 imaNo,
                 doctorId,
+                about,
                 deleted: false,
             });
         }
@@ -109,10 +177,13 @@ export const createUser = async (body: any) => {
                 userId: data.id,
                 consultationFee,
                 followUpFee,
+                pgKeyId,
+                pgKeySecrete,
+                pgAccountId,
                 deleted: false,
             });
         }
-        token = JWT.sign(
+        const token = JWT.sign(
             { userId: data.id },
             `${process.env.JWT_SECRET_FOR_PASSWORD_RESET_TOKEN}`,
             {
@@ -130,16 +201,18 @@ export const createUser = async (body: any) => {
             ''
         );
         message = 'User added successfully';
+        if (typeOfUser !== PATIENT) {
+            await sendPasswordSetupEmail(data.id, data.email, data.firstName);
+        }
     }
     if (user) {
-        await User.update(
+        data = await User.update(
             {
                 firstName,
                 middleName,
                 lastName,
                 phoneNumber,
                 email,
-                password: hashedPassword,
                 roleId,
                 active,
             },
@@ -152,7 +225,7 @@ export const createUser = async (body: any) => {
 
         await UserDetail.update(
             {
-                userId: user.userId,
+                userId: user.id,
                 gender,
                 profilePicture,
                 addressLine1,
@@ -163,6 +236,9 @@ export const createUser = async (body: any) => {
                 dob,
                 maritalStatus,
                 emergencyContact,
+                isKycCompleted,
+                panNumber: encryptedPanNumber || '',
+                aadharNumber: encryptedAadharNumber || '',
             },
             {
                 where: {
@@ -194,6 +270,7 @@ export const createUser = async (body: any) => {
                     yearsOfExperience,
                     imaNo,
                     doctorId,
+                    about,
                 },
                 {
                     where: {
@@ -209,6 +286,9 @@ export const createUser = async (body: any) => {
                     userId: user.id,
                     consultationFee,
                     followUpFee,
+                    pgKeyId,
+                    pgKeySecrete,
+                    pgAccountId,
                 },
                 {
                     where: {
@@ -219,7 +299,7 @@ export const createUser = async (body: any) => {
         }
         message = 'User Updated Successfully';
     }
-    return { message, patientData, token };
+    return { message, patientData, data };
 };
 
 export const getAllUsers = async () =>
@@ -231,6 +311,27 @@ export const getUser = async (filter: WhereOptions) =>
     await User.findOne({
         where: filter,
         deleted: false,
+        include: [
+            {
+                model: Doctor,
+            },
+            {
+                model: UserDetail,
+            },
+        ],
+    });
+
+export const getCurrentUserPermission = async (roleId: any) =>
+    await RolePermission.findAll({
+        deleted: false,
+        where: {
+            roleId,
+        },
+        include: [
+            {
+                model: Permission,
+            },
+        ],
     });
 
 export const getUserDetails = async (filter: WhereOptions) => {
@@ -246,6 +347,14 @@ export const getUserDetails = async (filter: WhereOptions) => {
             },
         ],
     });
+
+    userDataResponse.userDetail.panNumber = userDataResponse.userDetail.panNumber
+        ? await decryptData(userDataResponse.userDetail.panNumber)
+        : '';
+    userDataResponse.userDetail.aadharNumber = userDataResponse.userDetail.aadharNumber
+        ? await decryptData(userDataResponse.userDetail.aadharNumber)
+        : '';
+
     if (userDataResponse?.dataValues?.typeOfUser === 'STAFF') {
         staffDataResponse = await Staff.findOne({
             where: { userId: userDataResponse?.dataValues?.id },
@@ -266,7 +375,7 @@ export const getUserDetails = async (filter: WhereOptions) => {
 };
 
 export const getUserByEmailId = async (filter: WhereOptions) =>
-    await User.scope('withPassword').findOne({ where: filter, deleted: false });
+    await User.scope('withPassword').findOne({ where: filter });
 
 export const findOrCreateUser = async (filter: WhereOptions) =>
     await User.findOrCreate({ where: filter, deleted: false });
@@ -369,4 +478,23 @@ export const getUserDetailsByUserIds = async (userIds: string[]) => {
         ],
     });
     return data;
+};
+
+export const getAdminList = async (pageSize: number, pageNumber: number) => {
+    const offset = (pageNumber - 1) * pageSize;
+    const adminList = await User.findAndCountAll({
+        order: [['createdAt', 'DESC']],
+        where: {
+            deleted: false,
+            typeOfUser: ADMIN,
+        },
+        include: [
+            {
+                model: UserDetail,
+            },
+        ],
+        offset,
+        limit: pageSize,
+    });
+    return adminList;
 };

@@ -4,6 +4,7 @@ import {
     handleAuthOTPVerify,
     handleForgotPassword,
     handleGetCurrentUser,
+    handleGetCurrentUserPermission,
     handleResetPassword,
     handleSignInViaEmailIdPassword,
     refreshAccessToken,
@@ -19,5 +20,6 @@ authRouter.post(ROUTES.OTP_VERIFY, handleAuthOTPVerify);
 authRouter.get(ROUTES.CURRENT_USER, handleGetCurrentUser);
 authRouter.post(ROUTES.RESET_PASSWORD, handleResetPassword);
 authRouter.get(ROUTES.FORGOT_PASSWORD, handleForgotPassword);
+authRouter.get(ROUTES.CURRENT_USER_PERMISSION, handleGetCurrentUserPermission);
 
 export default authRouter;

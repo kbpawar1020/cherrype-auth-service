@@ -1,13 +1,13 @@
 import { DataTypes } from 'sequelize';
 
 export const auditColumns = {
-    createdOn: {
+    createdAt: {
         type: DataTypes.DATE,
     },
     createdBy: {
         type: DataTypes.UUID,
     },
-    updatedOn: {
+    updatedAt: {
         type: DataTypes.DATE,
     },
     updatedBy: {
@@ -15,5 +15,6 @@ export const auditColumns = {
     },
     deleted: {
         type: DataTypes.BOOLEAN,
+        defaultValue: false,
     },
 };

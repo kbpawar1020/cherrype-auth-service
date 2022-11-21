@@ -2,6 +2,8 @@ import { NextFunction, Request, Response } from 'express';
 import passport from 'passport';
 import JWT from 'jsonwebtoken';
 import HTTPResponse from '../interfaces/http-response.success';
+import { getDoctorTotalRating } from '../services/review.service';
+import { getRoleByName } from '../services/role.service';
 import { sendAuthInitOTPSMS } from '../services/sms.service';
 import {
     createUserOTP,
@@ -9,10 +11,12 @@ import {
     markUserOTPAsVerified,
 } from '../services/user-otp.service';
 import {
-    findOrCreateUser,
+    createUser,
+    getCurrentUserPermission,
     getUser,
     getUserByEmailId,
 } from '../services/user.service';
+import { DOCTOR, PATIENT } from '../shared/constants/common-constants';
 
 import {
     comparePassword,
@@ -45,7 +49,8 @@ export const handleAuthOTPInit = async (
             throw new BadRequestError('phoneNumber is required');
         }
 
-        await findOrCreateUser({ phoneNumber });
+        const role = await getRoleByName(PATIENT)
+        await createUser({ phoneNumber, roleId: role.id, typeOfUser: PATIENT, pinCode: 0 });
 
         const { otp, expiry } = generateOTP();
         const userOTPRecord = await createUserOTP(otp, expiry);
@@ -137,8 +142,8 @@ export const handleSignInViaEmailIdPassword = async (
     next: NextFunction
 ) => {
     try {
-        const user = await getUserByEmailId({ email: req.body.email });
-
+        const { email } = req.body;
+        const user = await getUserByEmailId({ email, deleted: false });
         if (!user) {
             throw new InvalidCredentialsError('Invalid email or password');
         }
@@ -198,7 +203,38 @@ export const handleGetCurrentUser = async (
                 throw new NotAuthorizedError(err?.message ?? 'Unauthorized!');
             }
             const currentUser = await getUser({ id: userId });
-            res.status(200).json(currentUser);
+            const role = await getRoleByName(DOCTOR);
+            if (currentUser.roleId === role.id) {
+                currentUser.dataValues.avgRating = (
+                    await getDoctorTotalRating(currentUser.id)
+                ).avgRating;
+            }
+            res.status(200).json(currentUser.dataValues);
+        }
+    )(req, res, next);
+};
+
+export const handleGetCurrentUserPermission = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    passport.authenticate(
+        'jwt',
+        { session: false },
+        async (err: any, userId: any) => {
+            if (err || !userId) {
+                throw new NotAuthorizedError(err?.message ?? 'Unauthorized!');
+            }
+            const permission: any = {};
+            const currentUser = await getUser({ id: userId });
+            const currentUserPermission = await getCurrentUserPermission(
+                currentUser.roleId
+            );
+            currentUserPermission.forEach((element: any) => {
+                permission[element.permission.value] = true;
+            });
+            res.status(200).json(permission);
         }
     )(req, res, next);
 };
