@@ -9,7 +9,6 @@ const UserDetail: any = db.userDetail;
 
 export const updateWeeklyKycReminder = async (
 ) => {
-    let message;
     cron.schedule(`0 9 * * 1`, async () => {
         const user = await User.findAll({
             where: { typeOfUser: PATIENT },
@@ -27,8 +26,6 @@ export const updateWeeklyKycReminder = async (
             if (!token === null) {
                 sendPushNotification(token.token, title, body)
             }
-            message = "Token does not match";
         });
     })
-    return message;
 }

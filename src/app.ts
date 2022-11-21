@@ -43,8 +43,6 @@ app.get(BASE_URL, (req: any, res: any) => {
     res.json({ message: 'Welcome!' });
 });
 
-updateWeeklyKycReminder();
-
 app.use(BASE_ROUTES.HEALTH_CHECK, healthCheckRouter);
 app.use(BASE_ROUTES.AUTH, authRouter);
 app.use(BASE_ROUTES.USERS, verifyAuth, userRouter);
@@ -58,5 +56,7 @@ app.use(BASE_ROUTES.ONBOARD, onboardDoctorRouter);
 app.use(BASE_ROUTES.ONBOARD_DATA, verifyAuth, onboardDataRouter);
 app.use(BASE_ROUTES.PUSH_NOTIFICATION, pushNotificationRouter);
 app.use(errorHandler);
+
+updateWeeklyKycReminder();
 
 export { app };
