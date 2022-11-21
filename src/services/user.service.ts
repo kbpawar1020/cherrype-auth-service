@@ -18,8 +18,6 @@ import { JWT_ISSUER, ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN, ONBOARD_DOCTOR_PASSWO
 import { getAccountSetupEmailBody } from '../shared/email-templates/email-template';
 import { sendMail } from '../shared/utils/email';
 
-// import { getPushNotificationToken, sendPushNotification } from './push-notification-token.service';
-
 const User: any = db.user;
 const UserDetail: any = db.userDetail;
 const Patient: any = db.patient;
