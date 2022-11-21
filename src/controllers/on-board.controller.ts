@@ -363,7 +363,8 @@ export const handleSubmitSetPassword = async (req: Request, res: Response, next:
                 }
                 else {
                     const onboardDetailsResponse = await getDoctorOnboardDetailsById(decoded.id);
-                    const phoneNumber = onboardDetailsResponse?.phoneNumber;
+                    const user = await User.findOne({ where: { id: decoded.id } });
+                    const phoneNumber = onboardDetailsResponse ? onboardDetailsResponse?.phoneNumber : user.phoneNumber;
                     if (password !== rePassword) {
                         res.render('account-setup-form', {
                             locals: {
