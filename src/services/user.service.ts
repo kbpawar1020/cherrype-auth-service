@@ -104,9 +104,7 @@ export const createUser = async (body: any) => {
             }
         ]
     });
-    if (firstName || user.firstName && lastName || user.lastName && email || user.email && phoneNumber || user.phoneNumber &&
-        panNumber || user.panNumber && aadharNumber || user.aadharNumber && addressLine1 || user.addressLine1 && addressLine2 || user.addressLine2 &&
-        city || user.city && country || user.country && pinCode || user.pinCode) {
+    if (firstName && lastName && email && phoneNumber && panNumber && aadharNumber && addressLine1 && addressLine2 && city && country && pinCode) {
         isKycCompleted = true
     } else {
         isKycCompleted = false
@@ -359,7 +357,7 @@ export const getUserDetails = async (filter: WhereOptions) => {
 };
 
 export const getUserByEmailId = async (filter: WhereOptions) =>
-    await User.scope('withPassword').findOne({ where: filter, deleted: false });
+    await User.scope('withPassword').findOne({ where: filter });
 
 export const findOrCreateUser = async (filter: WhereOptions) =>
     await User.findOrCreate({ where: filter, deleted: false });

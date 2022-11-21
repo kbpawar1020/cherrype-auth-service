@@ -10,12 +10,12 @@ import {
     markUserOTPAsVerified,
 } from '../services/user-otp.service';
 import {
-    findOrCreateUser,
+    createUser,
     getCurrentUserPermission,
     getUser,
     getUserByEmailId,
 } from '../services/user.service';
-import { DOCTOR } from '../shared/constants/common-constants';
+import { DOCTOR, PATIENT } from '../shared/constants/common-constants';
 
 import {
     comparePassword,
@@ -45,7 +45,8 @@ export const handleAuthOTPInit = async (
             throw new BadRequestError('phoneNumber is required');
         }
 
-        await findOrCreateUser({ phoneNumber });
+        const role = await getRoleByName(PATIENT)
+        await createUser({ phoneNumber, roleId: role.id, typeOfUser: PATIENT, pinCode: 0 });
 
         const { otp, expiry } = generateOTP();
         const userOTPRecord = await createUserOTP(otp, expiry);
@@ -137,8 +138,8 @@ export const handleSignInViaEmailIdPassword = async (
     next: NextFunction
 ) => {
     try {
-        const user = await getUserByEmailId({ email: req.body.email });
-
+        const { email } = req.body;
+        const user = await getUserByEmailId({ email, deleted: false });
         if (!user) {
             throw new InvalidCredentialsError('Invalid email or password');
         }
