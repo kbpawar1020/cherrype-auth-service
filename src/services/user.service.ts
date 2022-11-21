@@ -283,16 +283,6 @@ export const createUser = async (body: any) => {
         }
         message = 'User Updated Successfully';
     }
-    
-    // const patientName = await Patient(user.id)
-
-    // const title = 'Update KYC Reminder.'
-    // const kycBody = 'Dear User! You still have not completed your KYC. Please complete it to get hassle free and immediate loan from lenders.'
-    // const token = await getPushNotificationToken(data.userId)
-    // const send = await sendPushNotification(token, title, kycBody)
-    // console.log("------------", token, title, kycBody);
-    // console.log("send=========", send);
-
     return { message, patientData, data };
 };
 

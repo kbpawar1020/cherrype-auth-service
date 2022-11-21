@@ -14,6 +14,7 @@ import websiteRouter from './routes/website.route';
 import onboardDoctorRouter from './routes/on-board.route';
 import onboardDataRouter from './routes/onboard-data.route';
 import pushNotificationRouter from './routes/push-notification-token.route';
+import { updateWeeklyKycReminder } from './cron/cron-function'
 
 const {
     verifyAuth,
@@ -41,6 +42,8 @@ app.use(passport.initialize());
 app.get(BASE_URL, (req: any, res: any) => {
     res.json({ message: 'Welcome!' });
 });
+
+updateWeeklyKycReminder();
 
 app.use(BASE_ROUTES.HEALTH_CHECK, healthCheckRouter);
 app.use(BASE_ROUTES.AUTH, authRouter);
