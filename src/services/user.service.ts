@@ -356,8 +356,8 @@ export const getUserDetails = async (filter: WhereOptions) => {
     return dataResponse;
 };
 
-export const getUserByEmailId = async (filter: WhereOptions) =>
-    await User.scope('withPassword').findOne({ where: filter, deleted: false });
+export const getUserByEmailId = async (email: string) =>
+    await User.scope('withPassword').findOne({ where: { email, deleted: false } });
 
 export const findOrCreateUser = async (filter: WhereOptions) =>
     await User.findOrCreate({ where: filter, deleted: false });
