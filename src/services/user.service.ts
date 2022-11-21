@@ -97,7 +97,9 @@ export const createUser = async (body: any) => {
     let patientData;
     let isKycCompleted;
     const user = await User.findOne({
-        where: { phoneNumber },
+        where: {
+            [Op.or]: [{ phoneNumber }, { email }]
+        },
         include: [
             {
                 model: UserDetail
