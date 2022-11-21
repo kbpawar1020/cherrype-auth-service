@@ -213,6 +213,7 @@ export const createUser = async (body: any) => {
                 addressLine1,
                 addressLine2,
                 city,
+                pinCode: Number(pinCode),
                 state,
                 country,
                 dob,
