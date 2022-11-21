@@ -215,6 +215,7 @@ export const createUser = async (body: any) => {
                 addressLine1,
                 addressLine2,
                 city,
+                pinCode: Number(pinCode),
                 state,
                 country,
                 dob,
@@ -387,6 +388,7 @@ export const editUser = async (req: any, next: NextFunction) => {
         addressLine1,
         addressLine2,
         city,
+        pinCode,
         state,
         country,
         maritalStatus,
@@ -395,8 +397,18 @@ export const editUser = async (req: any, next: NextFunction) => {
         weight,
         specialization,
         yearsOfExperience,
+        panNumber,
+        aadharNumber,
     } = req.body;
     try {
+        const encryptedPanNumber = panNumber ? await encryptData(panNumber) : '';
+        const encryptedAadharNumber = aadharNumber ? await encryptData(aadharNumber) : '';
+        let isKycCompleted;
+        if (firstName && lastName && email && panNumber && aadharNumber && addressLine1 && addressLine2 && city && country && pinCode) {
+            isKycCompleted = true
+        } else {
+            isKycCompleted = false
+        }
         if (loggedInUser) {
             await User.update(
                 {
@@ -416,10 +428,14 @@ export const editUser = async (req: any, next: NextFunction) => {
                     addressLine1,
                     addressLine2,
                     city,
+                    pinCode: Number(pinCode),
                     state,
                     country,
                     maritalStatus,
                     emergencyContact,
+                    panNumber: encryptedPanNumber || '',
+                    aadharNumber: encryptedAadharNumber || '',
+                    isKycCompleted,
                 },
                 {
                     where: { userId: loggedInUser },
