@@ -94,7 +94,7 @@ export const createUser = async (body: any) => {
         hashedPassword = await getPasswordHash(password);
     }
     let emailCondition = ''
-    if (typeOfUser != PATIENT) {
+    if (typeOfUser !== PATIENT) {
         emailCondition = `{ email :${email} }`
     }
     let message;
