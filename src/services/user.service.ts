@@ -93,12 +93,16 @@ export const createUser = async (body: any) => {
     if (password) {
         hashedPassword = await getPasswordHash(password);
     }
+    let emailCondition = ''
+    if (typeOfUser !== PATIENT) {
+        emailCondition = `{ email :${email} }`
+    }
     let message;
     let patientData;
     let isKycCompleted;
     const user = await User.findOne({
         where: {
-            [Op.or]: [{ phoneNumber }, { email: email || '' }]
+            [Op.or]: [{ phoneNumber }, emailCondition]
         },
         include: [
             {
