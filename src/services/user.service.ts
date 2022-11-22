@@ -96,25 +96,32 @@ export const createUser = async (body: any) => {
     let message;
     let patientData;
     let isKycCompleted;
-    const user = typeOfUser !== PATIENT ? await User.findOne({
-        where: {
-            [Op.or]: [{ phoneNumber }, { email }]
-        },
-        include: [
-            {
-                model: UserDetail
-            }
-        ]
-    }) : await User.findOne({
-        where: {
-            [Op.or]: [{ phoneNumber }]
-        },
-        include: [
-            {
-                model: UserDetail
-            }
-        ]
-    });
+    let user
+    if (typeOfUser !== PATIENT) {
+        user = await User.findOne({
+            where: {
+                [Op.or]: [{ phoneNumber }, { email }]
+            },
+            include: [
+                {
+                    model: UserDetail
+                }
+            ]
+        })
+    }
+    else {
+        user = await User.findOne({
+            where: {
+                [Op.or]: [{ phoneNumber }]
+            },
+            include: [
+                {
+                    model: UserDetail
+                }
+            ]
+        });
+    }
+
     if (firstName && lastName && email && phoneNumber && panNumber && aadharNumber && addressLine1 && addressLine2 && city && country && pinCode) {
         isKycCompleted = true
     } else {
