@@ -98,7 +98,7 @@ export const createUser = async (body: any) => {
     let isKycCompleted;
     const user = typeOfUser !== PATIENT ? await User.findOne({
         where: {
-            [Op.or]: [{ phoneNumber }, { email :email }]
+            [Op.or]: [{ phoneNumber }, { email }]
         },
         include: [
             {
