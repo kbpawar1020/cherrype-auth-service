@@ -98,7 +98,7 @@ export const createUser = async (body: any) => {
     let isKycCompleted;
     const user = await User.findOne({
         where: {
-            [Op.or]: [{ phoneNumber }, { email }]
+            [Op.or]: [{ phoneNumber }, { email: email || '' }]
         },
         include: [
             {
