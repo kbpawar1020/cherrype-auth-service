@@ -103,7 +103,7 @@ export const getPatientReviewByDoctorId = async (
         }
         data.push(appointment);
     }
-    return { count: response.count, doctorRatingData: data };
+    return { totalCount: response.count, data };
 };
 
 export const getAllPatientCommentByDoctorId = async (
