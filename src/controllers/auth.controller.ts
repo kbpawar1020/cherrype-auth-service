@@ -27,9 +27,9 @@ import {
     generateRefreshToken,
     verifyRefreshToken,
 } from '../shared/utils/auth-utils';
-import { resetPassword } from '../services/auth.service';
-import { forgotPasswordEmailContent } from '../shared/email-templates/forgot-password';
 import { sendMail } from '../shared/utils/email';
+import { getAccountSetupEmailBody } from '../shared/email-templates/email-template';
+import { JWT_ISSUER, ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN, ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS } from '../config/env.config';
 
 const {
     BadRequestError,
@@ -239,58 +239,73 @@ export const handleGetCurrentUserPermission = async (
     )(req, res, next);
 };
 
-export const handleResetPassword = async (
+export const handleRenderForgotPassword = async (
     req: Request,
     res: Response,
     next: NextFunction
 ) => {
     try {
-        const {token} = req.query;
-        const {password} = req.body;
-        const tokenData = await JWT.verify(
-            `${token}`,
-            `${process.env.JWT_SECRET_FOR_PASSWORD_RESET_TOKEN}`
-        );
-        await resetPassword({ tokenData, password });
-        res.status(200).json({ message: 'password reset successfully' });
-    } catch (ex) {
-        next(ex);
-    }
-};
-
-export const handleForgotPassword = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-) => {
-    try {
-        const {email} = req.params;
-        const user = await getUser({ email });
-        const token = JWT.sign(
-            { userId: user.id },
-            `${process.env.JWT_SECRET_FOR_PASSWORD_RESET_TOKEN}`,
-            {
-                algorithm: 'HS256',
-                expiresIn: process.env.JWT_PASSWORD_RESET_TOKEN_EXPIRY_SECONDS,
-            }
-        );
-        const linkExpiryTime =
-            process.env.JWT_PASSWORD_RESET_TOKEN_EXPIRY_SECONDS;
-        sendMail(
-            email,
-            `${process.env.EMAIL_SUBJECT}`,
-            forgotPasswordEmailContent(
-                `${process.env.RESET_PASSWORD_BASE_URL}?token=${token}`,
-                `${linkExpiryTime}`,
-                `${user.firstName} ${user.lastName}`
-            ),
-            ''
-        );
-        res.status(200).json({
-            message:
-                'Check your email inbox and open the link we sent to continue.',
+        res.render('reset-password', {
+            locals: {
+                errorMessage: '',
+                successMessage: '',
+            },
         });
     } catch (ex) {
         next(ex);
     }
-};
+}
+
+export const handleSubmitForgotPassword = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const { email } = req.body;
+        const user = await getUserByEmailId({ email, deleted: false })
+        let message;
+        if (!user) {
+            res.render('reset-password', {
+                locals: {
+                    errorMessage: 'Cannot found user with given Email Id.',
+                    successMessage: '',
+                    email: 'email',
+                },
+            });
+        }
+        else {
+            res.render('reset-password', {
+                locals: {
+                    errorMessage: '',
+                    successMessage: 'Check your email inbox and open the link we sent to continue.',
+                    email: '',
+                },
+            });
+            const domain = JWT_ISSUER;
+            const payload = {
+                id: user.id
+            }
+            const secret = String(ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN);
+            const options: JWT.SignOptions = {
+                algorithm: 'HS256',
+                expiresIn: ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS,
+                issuer: JWT_ISSUER,
+            };
+            const token = JWT.sign(payload, secret, options);
+            const firstName = user?.firstName;
+            const advanceFormLink = `${domain}/onboard/doctor/setup-account/${token}`;
+            const headerMessage = 'Set Up Password and login with your credentials.';
+            const isMailSent = await sendMail(email, "CherryPe | Setup Account", getAccountSetupEmailBody(firstName, advanceFormLink, headerMessage), '');
+            if (isMailSent) {
+                message = 'Password reset link has been forwarded.'
+            }
+            else {
+                message = 'Error occured to send mail.';
+            }
+            res.status(200).json({ message });
+        }
+    } catch (ex) {
+        next(ex);
+    }
+}
