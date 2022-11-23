@@ -75,7 +75,7 @@ export const getPatientReviewByDoctorId = async (
     pageNumber: number
 ) => {
     const offset = (pageNumber - 1) * pageSize;
-    const doctorRatingData = await Review.findAll({
+    const response = await Review.findAndCountAll({
         order: [['createdAt', 'DESC']],
         where: {
             doctorId,
@@ -84,6 +84,7 @@ export const getPatientReviewByDoctorId = async (
         offset,
         limit: pageSize,
     });
+    const doctorRatingData = response?.rows
     const requestData = [];
     for (let i = 0; i < doctorRatingData.length; i++) {
         if (doctorRatingData[i]?.createdBy != null) {
@@ -102,7 +103,7 @@ export const getPatientReviewByDoctorId = async (
         }
         data.push(appointment);
     }
-    return { doctorRatingData: data };
+    return { totalCount: response.count, data };
 };
 
 export const getAllPatientCommentByDoctorId = async (
