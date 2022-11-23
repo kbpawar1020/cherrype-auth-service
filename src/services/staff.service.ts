@@ -49,7 +49,7 @@ export const getStaff = async (
     }
 
     let data
-    if(!topFiveRatedFlag){
+    if (!topFiveRatedFlag) {
         data = await User.findAndCountAll({
             where: whereClause,
             order: [['createdAt', 'DESC']],
@@ -69,10 +69,11 @@ export const getStaff = async (
                     ],
                 },
             ],
-            offset : offset, limit: pageSize
+            offset,
+            limit: pageSize
         });
     }
-    else{
+    else {
         data = await User.findAndCountAll({
             where: whereClause,
             order: [['createdAt', 'DESC']],
