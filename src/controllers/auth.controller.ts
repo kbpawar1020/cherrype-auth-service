@@ -301,7 +301,7 @@ export const handleSubmitForgotPassword = async (
                 message = 'Password reset link has been forwarded.'
             }
             else {
-                message = 'Error occured to send mail.';
+                message = 'Error occurred to send mail.';
             }
             res.status(200).json({ message });
         }
