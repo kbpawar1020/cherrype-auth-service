@@ -78,7 +78,7 @@ export const getPatientReviewByDoctorId = async (
     const response = await Review.findAndCountAll({
         order: [['createdAt', 'DESC']],
         where: {
-            doctorId: "cbe47693-7227-42b2-bacd-32bacc616daf",
+            doctorId,
             deleted: false,
         },
         offset,
