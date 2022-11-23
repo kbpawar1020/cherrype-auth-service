@@ -40,8 +40,8 @@ export const ROUTES = {
     OTP_VERIFY: '/otp/verify',
     TOKEN_REFRESH: '/token/refresh',
     CURRENT_USER: '/currentuser',
-    FORGOT_PASSWORD: '/forgot-password',
     CURRENT_USER_PERMISSION: '/currentuser/permission',
+    FORGOT_PASSWORD: '/account/password/reset'
 };
 
 export const cpUpload = onboardUploadStorage.fields([{ name: 'accountFile', maxCount: 1 }, { name: 'ifscFile', maxCount: 1 }

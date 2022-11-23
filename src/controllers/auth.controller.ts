@@ -1,5 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import passport from 'passport';
+import JWT from 'jsonwebtoken';
 import HTTPResponse from '../interfaces/http-response.success';
 import { getDoctorTotalRating } from '../services/review.service';
 import { getRoleByName } from '../services/role.service';
@@ -26,6 +27,9 @@ import {
     generateRefreshToken,
     verifyRefreshToken,
 } from '../shared/utils/auth-utils';
+import { sendMail } from '../shared/utils/email';
+import { getAccountSetupEmailBody } from '../shared/email-templates/email-template';
+import { JWT_ISSUER, ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN, ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS } from '../config/env.config';
 
 const {
     BadRequestError,
@@ -234,3 +238,74 @@ export const handleGetCurrentUserPermission = async (
         }
     )(req, res, next);
 };
+
+export const handleRenderForgotPassword = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        res.render('reset-password', {
+            locals: {
+                errorMessage: '',
+                successMessage: '',
+            },
+        });
+    } catch (ex) {
+        next(ex);
+    }
+}
+
+export const handleSubmitForgotPassword = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const { email } = req.body;
+        const user = await getUserByEmailId({ email, deleted: false })
+        let message;
+        if (!user) {
+            res.render('reset-password', {
+                locals: {
+                    errorMessage: 'Cannot found user with given Email Id.',
+                    successMessage: '',
+                    email: 'email',
+                },
+            });
+        }
+        else {
+            res.render('reset-password', {
+                locals: {
+                    errorMessage: '',
+                    successMessage: 'Check your email inbox and open the link we sent to continue.',
+                    email: '',
+                },
+            });
+            const domain = JWT_ISSUER;
+            const payload = {
+                id: user.id
+            }
+            const secret = String(ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN);
+            const options: JWT.SignOptions = {
+                algorithm: 'HS256',
+                expiresIn: ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS,
+                issuer: JWT_ISSUER,
+            };
+            const token = JWT.sign(payload, secret, options);
+            const firstName = user?.firstName;
+            const advanceFormLink = `${domain}/onboard/doctor/setup-account/${token}`;
+            const headerMessage = 'Set Up Password and login with your credentials.';
+            const isMailSent = await sendMail(email, "CherryPe | Setup Account", getAccountSetupEmailBody(firstName, advanceFormLink, headerMessage), '');
+            if (isMailSent) {
+                message = 'Password reset link has been forwarded.'
+            }
+            else {
+                message = 'Error occurred to send mail.';
+            }
+            res.status(200).json({ message });
+        }
+    } catch (ex) {
+        next(ex);
+    }
+}

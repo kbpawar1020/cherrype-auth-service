@@ -17,6 +17,7 @@ import { getRoleByName } from './role.service';
 import { JWT_ISSUER, ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN, ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS } from '../config/env.config';
 import { getAccountSetupEmailBody } from '../shared/email-templates/email-template';
 import { sendMail } from '../shared/utils/email';
+import { getAccountSetupEmailContent } from '../shared/email-templates/account-setup';
 
 const User: any = db.user;
 const UserDetail: any = db.userDetail;
@@ -200,6 +201,23 @@ export const createUser = async (body: any) => {
                 deleted: false,
             });
         }
+        const token = JWT.sign(
+            { userId: data.id },
+            `${process.env.JWT_SECRET_FOR_PASSWORD_RESET_TOKEN}`,
+            {
+                algorithm: 'HS256',
+                expiresIn: process.env.JWT_PASSWORD_RESET_TOKEN_EXPIRY_SECONDS,
+            }
+        );
+        sendMail(
+            email,
+            `${process.env.EMAIL_SUBJECT}`,
+            getAccountSetupEmailContent(
+                `${process.env.RESET_PASSWORD_BASE_URL}?token=${token}`,
+                `${firstName} ${lastName}`
+            ),
+            ''
+        );
         message = 'User added successfully';
         if (typeOfUser !== PATIENT) {
             await sendPasswordSetupEmail(data.id, data.email, data.firstName);
