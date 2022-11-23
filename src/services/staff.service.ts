@@ -22,7 +22,6 @@ export const getStaff = async (
     topFiveRatedFlag: boolean
 ) => {
     const offset = (pageNumber - 1) * pageSize;
-    const pagination = topFiveRatedFlag ? `offset : ${offset}, limit: ${pageSize}` : ''
     let whereClause: WhereOptions = {
         typeOfUser: STAFF,
         deleted: false,
@@ -48,27 +47,54 @@ export const getStaff = async (
             roleId: role.id,
         };
     }
-    const data = await User.findAndCountAll({
-        where: whereClause,
-        order: [['createdAt', 'DESC']],
-        include: [
-            {
-                model: Staff,
-            },
-            {
-                model: UserDetail,
-            },
-            {
-                model: Doctor,
-                include: [
-                    {
-                        model: QuickResponseCode,
-                    },
-                ],
-            },
-        ],
-        pagination
-    });
+
+    let data
+    if (!topFiveRatedFlag) {
+        data = await User.findAndCountAll({
+            where: whereClause,
+            order: [['createdAt', 'DESC']],
+            include: [
+                {
+                    model: Staff,
+                },
+                {
+                    model: UserDetail,
+                },
+                {
+                    model: Doctor,
+                    include: [
+                        {
+                            model: QuickResponseCode,
+                        },
+                    ],
+                },
+            ],
+            offset,
+            limit: pageSize
+        });
+    }
+    else {
+        data = await User.findAndCountAll({
+            where: whereClause,
+            order: [['createdAt', 'DESC']],
+            include: [
+                {
+                    model: Staff,
+                },
+                {
+                    model: UserDetail,
+                },
+                {
+                    model: Doctor,
+                    include: [
+                        {
+                            model: QuickResponseCode,
+                        },
+                    ],
+                },
+            ],
+        });
+    }
 
     /* eslint-disable no-await-in-loop */
     for (let index = 0; index < data?.rows?.length; index++) {

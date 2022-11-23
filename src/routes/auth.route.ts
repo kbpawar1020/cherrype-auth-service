@@ -4,12 +4,17 @@ import {
     handleAuthOTPVerify,
     handleGetCurrentUser,
     handleGetCurrentUserPermission,
+    handleRenderForgotPassword,
     handleSignInViaEmailIdPassword,
+    handleSubmitForgotPassword,
     refreshAccessToken,
 } from '../controllers/auth.controller';
 import { ROUTES } from '../shared/constants/url';
 
 const authRouter = express.Router();
+
+authRouter.get(ROUTES.FORGOT_PASSWORD, handleRenderForgotPassword)
+authRouter.post(ROUTES.FORGOT_PASSWORD, handleSubmitForgotPassword)
 
 authRouter.post(ROUTES.TOKEN, handleSignInViaEmailIdPassword);
 authRouter.post(ROUTES.TOKEN_REFRESH, refreshAccessToken);
