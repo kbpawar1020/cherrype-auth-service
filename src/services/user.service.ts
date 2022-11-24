@@ -125,10 +125,9 @@ export const createUser = async (body: any) => {
     let message;
     let patientData;
     let isKycCompleted;
-    let user
     let data;
     let hashedPassword = '';
-    let status = true
+    const status = true
     if (password) {
         hashedPassword = await getPasswordHash(password);
     }
@@ -235,7 +234,7 @@ export const createUser = async (body: any) => {
 
         await UserDetail.update(
             {
-                userId: userId,
+                userId,
                 gender,
                 profilePicture,
                 addressLine1,
@@ -253,7 +252,7 @@ export const createUser = async (body: any) => {
             },
             {
                 where: {
-                    userId: userId,
+                    userId,
                 },
             }
         );
@@ -261,14 +260,14 @@ export const createUser = async (body: any) => {
         if (typeOfUser === PATIENT) {
             patientData = await Patient.update(
                 {
-                    userId: userId,
+                    userId,
                     bloodGroup,
                     height,
                     weight,
                 },
                 {
                     where: {
-                        userId: userId,
+                        userId,
                     },
                 }
             );
@@ -276,7 +275,7 @@ export const createUser = async (body: any) => {
         if (typeOfUser === STAFF) {
             await Staff.update(
                 {
-                    userId: userId,
+                    userId,
                     specialization,
                     yearsOfExperience,
                     imaNo,
@@ -285,7 +284,7 @@ export const createUser = async (body: any) => {
                 },
                 {
                     where: {
-                        userId: userId,
+                        userId,
                     },
                 }
             );
@@ -294,7 +293,7 @@ export const createUser = async (body: any) => {
         if (roleId === role.id) {
             await Doctor.update(
                 {
-                    userId: userId,
+                    userId,
                     consultationFee,
                     followUpFee,
                     pgKeyId,
@@ -303,7 +302,7 @@ export const createUser = async (body: any) => {
                 },
                 {
                     where: {
-                        userId: userId,
+                        userId,
                     },
                 }
             );
