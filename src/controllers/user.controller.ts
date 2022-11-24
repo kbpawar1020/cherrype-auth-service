@@ -13,8 +13,9 @@ import {
     getUserDetails,
     getUserDetailsByUserIds,
     getAdminList,
+    checkEmailAndPhoneNumberExits,
 } from '../services/user.service';
-import { DOCTOR, QR_TYPES } from '../shared/constants/common-constants';
+import { DOCTOR, PATIENT, QR_TYPES } from '../shared/constants/common-constants';
 
 export const handleCreateUser = async (
     req: Request,
@@ -22,43 +23,51 @@ export const handleCreateUser = async (
     next: NextFunction
 ) => {
     try {
-        const { roleId } = req.body;
-        const userData = await createUser(req.body);
-        if (userData?.data?.length > 0 && userData?.data[0] === 1) {
-            res.status(200).json(userData);
-            return;
-        }
-        if (!userData?.data?.dataValues?.id) {
+        const { roleId ,typeOfUser,email,phoneNumber,userId} = req.body;
+        const isEmailAndPhoneNumberExits = !userId ? await checkEmailAndPhoneNumberExits(typeOfUser,email,phoneNumber) : false
+        if(isEmailAndPhoneNumberExits){
             res.status(500).json({
-                message: 'Error ocurred while creating user.',
-            });
-            return;
-        }
-        const role = await getRoleByName(DOCTOR);
-        if (roleId !== role.id) {
-            res.status(200).json(userData);
-            return;
-        }
-        const doctorId = userData?.data?.dataValues?.id;
-        const qrCodeBuffer = await generateQR(JSON.stringify({ doctorId }));
-        if (qrCodeBuffer) {
-            const s3UploadResponse = await uploadQuickResponseCodeToS3(
-                `QR-${doctorId}`,
-                qrCodeBuffer
-            );
-            if (s3UploadResponse?.Location) {
-                await addQuickResponseCode(
-                    s3UploadResponse.Location,
-                    doctorId,
-                    QR_TYPES.DOCTOR
-                );
-                res.status(200).json({ userData });
+                status : false,
+                message: typeOfUser !== PATIENT ? "Email already exits" : "PhoneNumber already exits" 
+            })
+        }else{
+            const userData = await createUser(req.body);
+            if (userData?.data?.length > 0 && userData?.data[0] === 1) {
+                res.status(200).json(userData);
                 return;
             }
+            if (!userData?.data?.dataValues?.id) {
+                res.status(500).json({
+                    message: 'Error ocurred while creating user.',
+                });
+                return;
+            }
+            const role = await getRoleByName(DOCTOR);
+            if (roleId !== role.id) {
+                res.status(200).json(userData);
+                return;
+            }
+            const doctorId = userData?.data?.dataValues?.id;
+            const qrCodeBuffer = await generateQR(JSON.stringify({ doctorId }));
+            if (qrCodeBuffer) {
+                const s3UploadResponse = await uploadQuickResponseCodeToS3(
+                    `QR-${doctorId}`,
+                    qrCodeBuffer
+                );
+                if (s3UploadResponse?.Location) {
+                    await addQuickResponseCode(
+                        s3UploadResponse.Location,
+                        doctorId,
+                        QR_TYPES.DOCTOR
+                    );
+                    res.status(200).json({ userData });
+                    return;
+                }
+            }
+            res.status(500).json({
+                message: 'User created but error in generating QR code.',
+            });
         }
-        res.status(500).json({
-            message: 'User created but error in generating QR code.',
-        });
     } catch (ex) {
         next(ex);
     }
