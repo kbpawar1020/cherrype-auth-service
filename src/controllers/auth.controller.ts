@@ -30,12 +30,15 @@ import {
 import { sendMail } from '../shared/utils/email';
 import { getAccountSetupEmailBody } from '../shared/email-templates/email-template';
 import { JWT_ISSUER, ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN, ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS } from '../config/env.config';
+import db from '../models';
 
 const {
     BadRequestError,
     InvalidCredentialsError,
     NotAuthorizedError,
 } = require('express-typescript-common');
+
+const User: any = db.user;
 
 export const handleAuthOTPInit = async (
     req: Request,
@@ -50,7 +53,10 @@ export const handleAuthOTPInit = async (
         }
 
         const role = await getRoleByName(PATIENT)
-        await createUser({ phoneNumber, roleId: role.id, typeOfUser: PATIENT, pinCode: 0 });
+        const user = await User.findOne({ where: { phoneNumber } })
+        if (!user) {
+            await createUser({ phoneNumber, roleId: role.id, typeOfUser: PATIENT, pinCode: 0 });
+        }
 
         const { otp, expiry } = generateOTP();
         const userOTPRecord = await createUserOTP(otp, expiry);
