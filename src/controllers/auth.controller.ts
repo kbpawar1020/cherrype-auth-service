@@ -53,7 +53,7 @@ export const handleAuthOTPInit = async (
         }
 
         const role = await getRoleByName(PATIENT)
-        const user = await User.findOne({ where: { phoneNumber } })
+        const user = await User.findOne({ where: { phoneNumber }, raw: true })
         if (!user) {
             await createUser({ phoneNumber, roleId: role.id, typeOfUser: PATIENT, pinCode: 0 });
         }
