@@ -50,6 +50,27 @@ export const sendPasswordSetupEmail = async (id: string, email: string, firstNam
     }
     return message;
 }
+export const checkEmailAndPhoneNumberExits = async (typeOfUser: string, email: string, phoneNumber: string) => {
+    let user;
+    if (typeOfUser !== PATIENT) {
+        user = await User.findOne({
+            where: {
+                email
+            }
+        })
+    }
+    else {
+        user = await User.findOne({
+            where: {
+                phoneNumber
+            }
+        });
+    }  
+    if(user){
+        return true
+    }
+    return false;
+}
 
 export const createUser = async (body: any) => {
     const {
@@ -88,38 +109,17 @@ export const createUser = async (body: any) => {
         panNumber,
         aadharNumber,
         about,
+        userId
     } = body;
-    let hashedPassword = '';
-    if (password) {
-        hashedPassword = await getPasswordHash(password);
-    }
+
     let message;
     let patientData;
     let isKycCompleted;
-    let user
-    if (typeOfUser !== PATIENT) {
-        user = await User.findOne({
-            where: {
-                [Op.or]: [{ phoneNumber }, { email }]
-            },
-            include: [
-                {
-                    model: UserDetail
-                }
-            ]
-        })
-    }
-    else {
-        user = await User.findOne({
-            where: {
-                [Op.or]: [{ phoneNumber }]
-            },
-            include: [
-                {
-                    model: UserDetail
-                }
-            ]
-        });
+    let data;
+    let hashedPassword = '';
+    const status = true
+    if (password) {
+        hashedPassword = await getPasswordHash(password);
     }
 
     if (firstName && lastName && email && phoneNumber && panNumber && aadharNumber && addressLine1 && addressLine2 && city && country && pinCode) {
@@ -127,10 +127,9 @@ export const createUser = async (body: any) => {
     } else {
         isKycCompleted = false
     }
-    let data;
     const encryptedPanNumber = panNumber ? await encryptData(panNumber) : '';
     const encryptedAadharNumber = aadharNumber ? await encryptData(aadharNumber) : '';
-    if (!user) {
+    if (!userId) {
         if (firstName && lastName && email && phoneNumber && panNumber && aadharNumber && addressLine1 && addressLine2 && city && country && pinCode) {
             isKycCompleted = true
         } else {
@@ -205,7 +204,7 @@ export const createUser = async (body: any) => {
             await sendPasswordSetupEmail(data.id, data.email, data.firstName);
         }
     }
-    if (user) {
+    if (userId) {
         data = await User.update(
             {
                 firstName,
@@ -218,14 +217,14 @@ export const createUser = async (body: any) => {
             },
             {
                 where: {
-                    id: user.id,
+                    id: userId,
                 },
             }
         );
 
         await UserDetail.update(
             {
-                userId: user.id,
+                userId,
                 gender,
                 profilePicture,
                 addressLine1,
@@ -243,7 +242,7 @@ export const createUser = async (body: any) => {
             },
             {
                 where: {
-                    userId: user.id,
+                    userId,
                 },
             }
         );
@@ -251,14 +250,14 @@ export const createUser = async (body: any) => {
         if (typeOfUser === PATIENT) {
             patientData = await Patient.update(
                 {
-                    userId: user.id,
+                    userId,
                     bloodGroup,
                     height,
                     weight,
                 },
                 {
                     where: {
-                        userId: user.id,
+                        userId,
                     },
                 }
             );
@@ -266,7 +265,7 @@ export const createUser = async (body: any) => {
         if (typeOfUser === STAFF) {
             await Staff.update(
                 {
-                    userId: user.id,
+                    userId,
                     specialization,
                     yearsOfExperience,
                     imaNo,
@@ -275,7 +274,7 @@ export const createUser = async (body: any) => {
                 },
                 {
                     where: {
-                        userId: user.id,
+                        userId,
                     },
                 }
             );
@@ -284,7 +283,7 @@ export const createUser = async (body: any) => {
         if (roleId === role.id) {
             await Doctor.update(
                 {
-                    userId: user.id,
+                    userId,
                     consultationFee,
                     followUpFee,
                     pgKeyId,
@@ -293,14 +292,14 @@ export const createUser = async (body: any) => {
                 },
                 {
                     where: {
-                        userId: user.id,
+                        userId,
                     },
                 }
             );
         }
         message = 'User Updated Successfully';
     }
-    return { message, patientData, data };
+    return { status, message, patientData, data };
 };
 
 export const getAllUsers = async () =>
