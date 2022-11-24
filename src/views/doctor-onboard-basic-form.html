@@ -80,7 +80,8 @@
             <div>
                 <h4 class="login-title">Register</h4>
             </div>
-            <form id="loginForm" class="formFields" method="POST" name="onboardingForm" enctype="application/x-www-form-urlencoded">
+            <form id="loginForm" class="formFields" method="POST" name="onboardingForm"
+                enctype="application/x-www-form-urlencoded">
                 <input type="hidden" name="response_type" value="code" />
                 <div class="flex">
                     <div class="form-group">
@@ -165,14 +166,16 @@
                         <label style=" z-index: 9;">Mobile Number</label>
                         <input type="tel" id="mobileNumber" class="form-control input-lg" style="font-size: 14px;"
                             placeholder="Enter Mobile Number" autocomplete="off" data-intl-tel-input-id="0"
-                            name="mobileNumber" maxlength="13" title="Enter correct mobile number" required />
+                            name="mobileNumber" maxlength="13" title="Enter correct mobile number"
+                            onkeypress="return /[0-9]/i.test(event.key)" required />
                     </div>
                 </div>
                 <div class="flex">
                     <div class="form-group">
                         <label>Avg Ticket size</label>
                         <input type="text" id="avgTicketSize" value="${avgTicketSize}" class="form-control input-lg"
-                            placeholder="Enter Avg Ticket Size" name="avgTicketSize" required />
+                            placeholder="Enter Avg Ticket Size" name="avgTicketSize"
+                            onkeypress="return /[0-9a-z A-Z]/i.test(event.key)" required />
                     </div>
                 </div>
                 <div class="toc">
