@@ -102,6 +102,7 @@
                         <label>Hospital Name</label>
                         <select type="text" required id="selectHospital" class="form-control input-lg"
                             placeholder="Select hospitalList" name="hospitalList" value="${hospitalList}">
+                            <option class="hospital-placeholder" value="">--Select hospital--</option>
                             ${hospitalList.map(hospital => `
                             <option value="${hospital.id}">${hospital.name}</option>
                             `).join('')}
@@ -112,6 +113,7 @@
                         <label>Specialization</label>
                         <select type="text" required id="specializations" class="form-control input-lg"
                             placeholder="Select Specialization" name="specializations" value="${specializations}">
+                            <option value="">--Select Specialization--</option>
                             ${specializations.map((specialization)=>`
                             <option value="${specialization}">${specialization}</option>
                             `).join('')}</option>
