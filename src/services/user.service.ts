@@ -56,24 +56,14 @@ export const checkEmailAndPhoneNumberExits = async (typeOfUser: string, email: s
         user = await User.findOne({
             where: {
                 email
-            },
-            include: [
-                {
-                    model: UserDetail
-                }
-            ]
+            }
         })
     }
     else {
         user = await User.findOne({
             where: {
                 phoneNumber
-            },
-            include: [
-                {
-                    model: UserDetail
-                }
-            ]
+            }
         });
     }  
     if(user){
