@@ -65,8 +65,8 @@ export const checkEmailAndPhoneNumberExits = async (typeOfUser: string, email: s
                 phoneNumber
             }
         });
-    }  
-    if(user){
+    }
+    if (user) {
         return true
     }
     return false;

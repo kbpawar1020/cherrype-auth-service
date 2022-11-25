@@ -227,8 +227,7 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
                 }
                 else {
                     const uploadResponse = await onboardUploadFile(req);
-                    if (uploadResponse[0].accountFilePath && uploadResponse[1].ifscFilePath && uploadResponse[2].panCardFilePath
-                        && uploadResponse[3].registrationFilePath && uploadResponse[4].shopActFilePath)
+                    if (uploadResponse) {
                         await OnboardDoctorModel.update(
                             {
                                 ifsc: ifscCode,
@@ -236,11 +235,11 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
                                 shopActNumber: shopAct,
                                 registrationNumber,
                                 accountNumber,
-                                accountNumberFilePath: uploadResponse[0].accountFilePath,
-                                ifscFilePath: uploadResponse[1].ifscFilePath,
-                                panCardFilePath: uploadResponse[2].panCardFilePath,
-                                registrationDetailFilePath: uploadResponse[3].registrationFilePath,
-                                shopActFilePath: uploadResponse[4].shopActFilePath,
+                                accountNumberFilePath: uploadResponse?.accountFilePath,
+                                ifscFilePath: uploadResponse?.ifscFilePath,
+                                panCardFilePath: uploadResponse?.panCardFilePath,
+                                registrationDetailFilePath: uploadResponse?.registrationFilePath,
+                                shopActFilePath: uploadResponse?.shopActFilePath,
                                 status: ONBOARD_PENDING
                             },
                             {
@@ -249,7 +248,7 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
                                 },
                             }
                         );
-
+                    }
                     res.render('doctor-onboard-advance-form', {
                         locals: {
                             successMessage: 'Form submitted successfully.',

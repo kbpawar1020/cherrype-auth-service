@@ -28,28 +28,42 @@ export const onboardUploadFile = async (
     req: Request,
 ) => {
     try {
-        const imagepath: any = [];
+        let imagepath: any = {
+            accountFilePath: '',
+            ifscFilePath: '',
+            panCardFilePath: '',
+            registrationFilePath: '',
+            shopActFilePath: ''
+        };
         const files: any = req.files ?? [];
-        const accountFilePath = await uploadOnboardDoctorsFilesToS3(files.accountFile[0]);
-        await deleteOnboardFile(files.accountFile[0]);
-        imagepath.push({ accountFilePath: accountFilePath.Location });
 
-        const ifscFilePath = await uploadOnboardDoctorsFilesToS3(files.ifscFile[0]);
-        await deleteOnboardFile(files.ifscFile[0]);
-        imagepath.push({ ifscFilePath: ifscFilePath.Location });
+        if (files.accountFile && files?.accountFile?.length > 0) {
+            const accountFilePath = await uploadOnboardDoctorsFilesToS3(files.accountFile[0]);
+            await deleteOnboardFile(files.accountFile[0]);
+            imagepath.accountFilePath = accountFilePath.Location;
 
-        const panCardFilePath = await uploadOnboardDoctorsFilesToS3(files.panCardFile[0]);
-        await deleteOnboardFile(files.panCardFile[0]);
-        imagepath.push({ panCardFilePath: panCardFilePath.Location });
-
-        const registrationFilePath = await uploadOnboardDoctorsFilesToS3(files.registrationFile[0]);
-        await deleteOnboardFile(files.registrationFile[0]);
-        imagepath.push({ registrationFilePath: registrationFilePath.Location });
-
-        const shopActFilePath = await uploadOnboardDoctorsFilesToS3(files.shopActFile[0]);
-        await deleteOnboardFile(files.shopActFile[0]);
-        imagepath.push({ shopActFilePath: shopActFilePath.Location });
-
+        }
+        if (files.ifscFile && files?.ifscFile?.length > 0) {
+            console.log("ifsc.file", files.ifscFile[0]);
+            const ifscFilePath = await uploadOnboardDoctorsFilesToS3(files.ifscFile[0]);
+            await deleteOnboardFile(files.ifscFile[0]);
+            imagepath.ifscFilePath = ifscFilePath.Location;
+        }
+        if (files.panCardFile && files?.panCardFile?.length > 0) {
+            const panCardFilePath = await uploadOnboardDoctorsFilesToS3(files.panCardFile[0]);
+            await deleteOnboardFile(files.panCardFile[0]);
+            imagepath.panCardFilePath = panCardFilePath?.Location;
+        }
+        if (files.registrationFile && files?.registrationFile?.length > 0) {
+            const registrationFilePath = await uploadOnboardDoctorsFilesToS3(files.registrationFile[0]);
+            await deleteOnboardFile(files.registrationFile[0]);
+            imagepath.registrationFilePath = registrationFilePath?.Location;
+        }
+        if (files.shopActFile && files?.shopActFile?.length > 0) {
+            const shopActFilePath = await uploadOnboardDoctorsFilesToS3(files.shopActFile[0]);
+            await deleteOnboardFile(files.shopActFile[0]);
+            imagepath.shopActFilePath = shopActFilePath?.Location;
+        }
         return imagepath;
     } catch (ex) {
         return ex;
