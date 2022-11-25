@@ -21,6 +21,7 @@ import { DOCTOR, PATIENT } from '../shared/constants/common-constants';
 import {
     comparePassword,
     decode,
+    decryptData,
     encode,
     generateAccessToken,
     generateOTP,
@@ -215,6 +216,12 @@ export const handleGetCurrentUser = async (
                     await getDoctorTotalRating(currentUser.id)
                 ).avgRating;
             }
+            currentUser.dataValues.userDetail.panNumber = currentUser.dataValues.userDetail.panNumber
+                ? await decryptData(currentUser.dataValues.userDetail.panNumber)
+                : '';
+            currentUser.dataValues.userDetail.aadharNumber = currentUser.dataValues.userDetail.aadharNumber
+                ? await decryptData(currentUser.dataValues.userDetail.aadharNumber)
+                : '';
             res.status(200).json(currentUser.dataValues);
         }
     )(req, res, next);
