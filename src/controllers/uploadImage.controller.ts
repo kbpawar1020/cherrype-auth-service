@@ -28,7 +28,7 @@ export const onboardUploadFile = async (
     req: Request,
 ) => {
     try {
-        let imagepath: any = {
+        const imagepath: any = {
             accountFilePath: '',
             ifscFilePath: '',
             panCardFilePath: '',
