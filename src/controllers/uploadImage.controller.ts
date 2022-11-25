@@ -44,7 +44,6 @@ export const onboardUploadFile = async (
 
         }
         if (files.ifscFile && files?.ifscFile?.length > 0) {
-            console.log("ifsc.file", files.ifscFile[0]);
             const ifscFilePath = await uploadOnboardDoctorsFilesToS3(files.ifscFile[0]);
             await deleteOnboardFile(files.ifscFile[0]);
             imagepath.ifscFilePath = ifscFilePath.Location;
