@@ -122,7 +122,7 @@ export const createUser = async (body: any) => {
         hashedPassword = await getPasswordHash(password);
     }
 
-    if (firstName && lastName && email && phoneNumber && panNumber && aadharNumber && addressLine1 && addressLine2 && city && country && pinCode) {
+    if (firstName && lastName && email && phoneNumber && panNumber && aadharNumber && addressLine1 && addressLine2 && city && pinCode) {
         isKycCompleted = true
     } else {
         isKycCompleted = false
@@ -130,7 +130,7 @@ export const createUser = async (body: any) => {
     const encryptedPanNumber = panNumber ? await encryptData(panNumber) : '';
     const encryptedAadharNumber = aadharNumber ? await encryptData(aadharNumber) : '';
     if (!userId) {
-        if (firstName && lastName && email && phoneNumber && panNumber && aadharNumber && addressLine1 && addressLine2 && city && country && pinCode) {
+        if (firstName && lastName && email && phoneNumber && panNumber && aadharNumber && addressLine1 && addressLine2 && city && pinCode) {
             isKycCompleted = true
         } else {
             isKycCompleted = false
@@ -419,7 +419,7 @@ export const editUser = async (req: any, next: NextFunction) => {
         const encryptedPanNumber = panNumber ? await encryptData(panNumber) : '';
         const encryptedAadharNumber = aadharNumber ? await encryptData(aadharNumber) : '';
         let isKycCompleted;
-        if (firstName && lastName && email && panNumber && aadharNumber && addressLine1 && addressLine2 && city && country && pinCode) {
+        if (firstName && lastName && email && panNumber && aadharNumber && addressLine1 && addressLine2 && city && pinCode) {
             isKycCompleted = true
         } else {
             isKycCompleted = false
