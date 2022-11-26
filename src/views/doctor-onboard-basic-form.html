@@ -28,7 +28,7 @@
     <div class="container">
         <div class="info-section info-register-section">
             <div class="logo">
-                <svg xmlns="http://www.w3.org/2000/svg" width="250" height="200" viewBox="0 0 60 60">
+                <svg xmlns="http://www.w3.org/2000/svg" width="230" height="180" viewBox="0 0 60 60">
                     <path style="fill:#27368b; stroke:none;" d="M0 0L0 73L73 73L73 0L0 0z" />
                     <path style="fill:#dc2d28; stroke:none;"
                         d="M8.092 28.534C6.939 28.579 6.971 30.359 8.127 30.33C9.302 30.3 9.271 28.488 8.092 28.534z" />
@@ -85,13 +85,13 @@
                 <input type="hidden" name="response_type" value="code" />
                 <div class="flex">
                     <div class="form-group">
-                        <label>First Name</label>
+                        <label>First Name<span class="mandetory-field">*</span></label>
                         <input type="text" id="firstName" class="form-control input-lg" placeholder="Enter First Name"
                             name="firstName" value="${firstName}" onkeypress="return /[a-z A-Z]/i.test(event.key)"
                             required />
                     </div>
                     <div class="form-group">
-                        <label>Last Name</label>
+                        <label>Last Name<span class="mandetory-field">*</span></label>
                         <input type="text" id="lastName" class="form-control input-lg" placeholder="Enter Last Name"
                             name="lastName" value="${lastName}" onkeypress="return /[a-z A-Z]/i.test(event.key)"
                             required />
@@ -99,18 +99,17 @@
                 </div>
                 <div class="flex">
                     <div class="form-group">
-                        <label>Hospital Name</label>
+                        <label>Hospital Name<span class="mandetory-field">*</span></label>
                         <select type="text" required id="selectHospital" class="form-control input-lg"
                             placeholder="Select hospitalList" name="hospitalList" value="${hospitalList}">
                             <option class="hospital-placeholder" value="">--Select hospital--</option>
                             ${hospitalList.map(hospital => `
                             <option value="${hospital.id}">${hospital.name}</option>
                             `).join('')}
-
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Specialization</label>
+                        <label>Specialization<span class="mandetory-field">*</span></label>
                         <select type="text" required id="specializations" class="form-control input-lg"
                             placeholder="Select Specialization" name="specializations" value="${specializations}">
                             <option value="">--Select Specialization--</option>
@@ -123,49 +122,49 @@
                 </div>
                 <div class="flex">
                     <div class="form-group">
-                        <label>Address Line 1</label>
+                        <label>Address Line 1<span class="mandetory-field">*</span></label>
                         <input type="text" id="address1" class="form-control input-lg"
                             placeholder="Enter Address Line 1" name="address1" value="${address1}" required />
                     </div>
                     <div class="form-group">
-                        <label>Address Line 2</label>
+                        <label>Address Line 2<span class="mandetory-field">*</span></label>
                         <input type="text" id="address2" class="form-control input-lg"
                             placeholder="Enter Address Line 2" name="address2" value="${address2}" required />
                     </div>
                 </div>
                 <div class="flex">
                     <div class="form-group">
-                        <label>City</label>
+                        <label>City<span class="mandetory-field">*</span></label>
                         <input type="text" id="city" class="form-control input-lg" placeholder="Enter City Name"
                             name="city" value="${city}" required />
                     </div>
                     <div class="form-group">
-                        <label>State</label>
+                        <label>State<span class="mandetory-field">*</span></label>
                         <input type="text" id="state" class="form-control input-lg" placeholder="Enter State Name"
                             name="state" value="${state}" onkeypress="return /[a-z A-Z]/i.test(event.key)" required />
                     </div>
                 </div>
                 <div class="flex">
                     <div class="form-group">
-                        <label>Country</label>
+                        <label>Country<span class="mandetory-field">*</span></label>
                         <input type="text" id="nation" class="form-control input-lg" placeholder="Enter Country"
                             name="nation" value="${nation}" required />
                     </div>
                     <div class="form-group">
-                        <label>Pin Code</label>
-                        <input type="number" id="pincode" class="form-control input-lg" placeholder="Enter Pincode"
+                        <label>Pin Code<span class="mandetory-field">*</span></label>
+                        <input type="number" id="pincode" class="form-control input-lg" placeholder="Enter Pin Code"
                             onKeyPress="if(this.value.length==6) return false" name="pincode" value="${pincode}"
                             required />
                     </div>
                 </div>
                 <div class="flex">
                     <div class="form-group">
-                        <label>Email ID</label>
+                        <label>Email ID<span class="mandetory-field">*</span></label>
                         <input type="email" id="emailId" value="${emailId}" class="form-control input-lg"
                             placeholder="Enter Email ID" name="emailId" required />
                     </div>
                     <div class="form-group">
-                        <label style=" z-index: 9;">Mobile Number</label>
+                        <label style=" z-index: 9;">Mobile Number<span class="mandetory-field">*</span></label>
                         <input type="tel" id="mobileNumber" class="form-control input-lg" style="font-size: 14px;"
                             placeholder="Enter Mobile Number" autocomplete="off" data-intl-tel-input-id="0"
                             name="mobileNumber" maxlength="13" title="Enter correct mobile number"
@@ -174,7 +173,7 @@
                 </div>
                 <div class="flex">
                     <div class="form-group">
-                        <label>Avg Ticket size</label>
+                        <label>Avg Ticket size<span class="mandetory-field">*</span></label>
                         <input type="text" id="avgTicketSize" value="${avgTicketSize}" class="form-control input-lg"
                             placeholder="Enter Avg Ticket Size" name="avgTicketSize"
                             onkeypress="return /[0-9a-z A-Z]/i.test(event.key)" required />
@@ -182,7 +181,8 @@
                 </div>
                 <div class="toc">
                     <input type="checkbox" id="toc" name="toc" onclick="terms_changed(this)">
-                    <label for="toc">I agree with the <span><a target="_blank" href="https://cherrype.com">Terms and
+                    <label for="toc">I agree with the <span><a target="_blank" href="https://www.cherrype.com/tnc">Terms
+                                and
                                 Conditions</a><span></label><br>
                 </div>
                 <div class="btn-group">

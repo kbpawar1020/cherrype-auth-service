@@ -1,9 +1,11 @@
 @import url(http://fonts.googleapis.com/css?family=Roboto:400,100,100italic,300,300ita‌​lic,400italic,500,500italic,700,700italic,900italic,900);
+
 html,
 body,
 html * {
     font-family: "Roboto", sans-serif;
 }
+
 .body {
     display: flex;
     justify-content: center;
@@ -12,6 +14,7 @@ html * {
     background-color: #f1f5f9;
     padding-top: 20px;
 }
+
 .container {
     display: flex;
     flex-direction: row;
@@ -71,7 +74,7 @@ html * {
     font-size: 36px;
     font-weight: 900;
     margin-bottom: 50px;
-    /* margin-top: 10px; */
+    margin-top: 200px;
     margin-left: -20px;
 }
 
@@ -94,12 +97,22 @@ html * {
     padding: 10px 0;
     position: relative;
 }
-.errorMsg{
+
+.errorMsg {
     color: #d11124;
     margin-left: 20px;
 }
 
-.form-group > label {
+.service-small {
+    font-size: 10px;
+}
+
+.mandetory-field {
+    color: red;
+    margin-left: 3px;
+}
+
+.form-group>label {
     position: absolute;
     top: 2px;
     left: 20px;
@@ -109,7 +122,7 @@ html * {
     font-size: 11px;
 }
 
-.form-group > input {
+.form-group>input {
     border: 1px solid #c9d2e3;
     border-radius: 10px;
     font-size: 14px;
@@ -156,12 +169,12 @@ html * {
     margin-bottom: 45px;
 }
 
-.register-title > h3,
-.register-title > h1 {
+.register-title>h3,
+.register-title>h1 {
     line-height: 2rem;
 }
 
-.register-title > h1 {
+.register-title>h1 {
     font-weight: 900;
 }
 
@@ -170,7 +183,7 @@ html * {
     flex-direction: row;
 }
 
-.flex > .form-group {
+.flex>.form-group {
     flex: 0.5;
     margin-right: 15px;
 }
