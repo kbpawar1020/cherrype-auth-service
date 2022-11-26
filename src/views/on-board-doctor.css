@@ -74,6 +74,14 @@ html * {
     font-size: 36px;
     font-weight: 900;
     margin-bottom: 50px;
+    /* margin-top: 200px; */
+    margin-left: -20px;
+}
+
+.logobasicform {
+    font-size: 36px;
+    font-weight: 900;
+    margin-bottom: 50px;
     margin-top: 200px;
     margin-left: -20px;
 }
@@ -120,6 +128,10 @@ html * {
     color: #3f51b5;
     font-weight: 400;
     font-size: 11px;
+}
+
+.login-link {
+    margin-top: 10px;
 }
 
 .form-group>input {

@@ -84,13 +84,13 @@
                 <input type="hidden" name="response_type" value="code" />
                 <div class="flex">
                     <div class="form-group">
-                        <label>Password</label>
+                        <label>Password<span class="mandetory-field">*</span></label>
                         <input type="password" id="password" class="form-control input-lg" placeholder="Enter Password"
                             name="password" value="${password}" onkeypress="return /[a-zA-Z]/i.test(event.key)"
                             required />
                     </div>
                     <div class="form-group">
-                        <label>Re-type Password</label>
+                        <label>Re-type Password<span class="mandetory-field">*</span></label>
                         <input type="password" id="rePassword" class="form-control input-lg"
                             placeholder="Re-Type Password" name="rePassword" value="${rePassword}"
                             onkeypress="return /[a-zA-Z]/i.test(event.key)" required />
@@ -104,8 +104,11 @@
                 <div class="btn-group">
                     <button type="submit" id="submit_button" class="btn btn-primary" disabled>Confirm</button>
                 </div><br><br>
-                <p>Already have an account ? <a href="https://portal-dev.cherrype.com/auth/signin"
-                        style="font-weight: bold; ">login here</a> </p>
+                <div class="login-link">
+                    <p>Already have an account ? <a href="https://portal-dev.cherrype.com/auth/signin"
+                            style="font-weight: bold; ">login here</a>
+                    </p>
+                </div>
             </form>
             `}
         </div>
