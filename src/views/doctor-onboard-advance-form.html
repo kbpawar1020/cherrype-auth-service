@@ -31,7 +31,7 @@
     <div class="container">
         <div class="info-section info-register-section">
             <div class="logo">
-                <svg xmlns="http://www.w3.org/2000/svg" width="250" height="200" viewBox="0 0 60 60">
+                <svg xmlns="http://www.w3.org/2000/svg" width="220" height="175" viewBox="0 0 60 60">
                     <path style="fill:#27368b; stroke:none;" d="M0 0L0 73L73 73L73 0L0 0z" />
                     <path style="fill:#dc2d28; stroke:none;"
                         d="M8.092 28.534C6.939 28.579 6.971 30.359 8.127 30.33C9.302 30.3 9.271 28.488 8.092 28.534z" />
@@ -84,9 +84,9 @@
                 <input type="hidden" name="response_type" value="code" />
                 <div class="flex">
                     <div class="form-group">
-                        <label>Accpount Number</label>
+                        <label>Accpount Number<span class="mandetory-field">*</span></label>
                         <input type="text" id="accountNumber" class="form-control input-lg"
-                            placeholder="Enter Account Number" name="accountNumber" value="${accountNumber}" />
+                            placeholder="Enter Account Number" name="accountNumber" value="${accountNumber}" required />
                         <div class="upload-button">
                             <div class="input-group">
                                 <input type="file" id="accountFile" name="accountFile">
@@ -95,9 +95,9 @@
                     </div>
 
                     <div class="form-group">
-                        <label>IFSC Code</label>
+                        <label>IFSC Code<span class="mandetory-field">*</span></label>
                         <input type="text" id="ifscCode" class="form-control input-lg" placeholder="Enter IFSC Code"
-                            name="ifscCode" value="${ifscCode}" />
+                            name="ifscCode" value="${ifscCode}" required />
                         <div class="upload-button">
                             <div class="input-group">
                                 <input type="file" id="ifscFile" name="ifscFile">
@@ -110,10 +110,10 @@
 
                 <div class="flex">
                     <div class="form-group">
-                        <label>Registration</label>
+                        <label>Registration<span class="mandetory-field">*</span></label>
                         <input type="text" id="registrationNumber" class="form-control input-lg"
                             placeholder="Enter Registration Number" name="registrationNumber"
-                            value="${registrationNumber}" />
+                            value="${registrationNumber}" required />
                         <div class="upload-button">
                             <div class="input-group">
                                 <input type="file" id='registrationFile' name="registrationFile">
@@ -121,9 +121,9 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label>Pan Card</label>
+                        <label>Pan Card<span class="mandetory-field">*</span></label>
                         <input type="text" id="panCard" class="form-control input-lg" placeholder="Enter Pan Card"
-                            name="panCard" value="${panCard}" />
+                            name="panCard" value="${panCard}" required />
                         <div class="upload-button">
                             <div class="input-group">
                                 <input type="file" id="panCardFile" name="panCardFile">
@@ -134,9 +134,9 @@
 
                 <div class="flex">
                     <div class="form-group">
-                        <label>Shop Act</label>
+                        <label>Shop Act<span class="mandetory-field">*</span></label>
                         <input type="text" id="shopAct" class="form-control input-lg" placeholder="Enter Shop Act"
-                            name="shopAct" value="${shopAct}" />
+                            name="shopAct" value="${shopAct}" required />
                         <div class="upload-button">
                             <div class="input-group">
                                 <input type="file" id="shopActFile" name="shopActFile">
@@ -146,14 +146,17 @@
                 </div>
                 <div class="toc">
                     <input type="checkbox" id="toc" name="toc" onclick="terms_changed(this)">
-                    <label for="toc">I agree with the <span><a target="_blank" href="https://cherrype.com">Terms and
+                    <label for="toc">I agree with the <span><a target="_blank" href="https://www.cherrype.com/tnc">Terms
+                                and
                                 Conditions</a><span></label><br>
                 </div>
                 <div class="btn-group">
                     <button type="submit" id="submit_button" class="btn btn-primary" disabled>Register</button>
                 </div><br><br>
-                <p>Already have an account ? <a href="https://portal-dev.cherrype.com/auth/signin"
-                        style="font-weight: bold; ">login here</a> </p>
+                <div class="lable-name">
+                    <p>Already have an account ? <a href="https://portal-dev.cherrype.com/auth/signin"
+                            style="font-weight: bold;">login here</a> </p>
+                </div>
             </form>
             `}
         </div>

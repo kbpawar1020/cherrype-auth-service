@@ -4,7 +4,7 @@ import db from '../models';
 import { sendMail } from '../shared/utils/email';
 import { getAccountSetupEmailBody } from '../shared/email-templates/email-template';
 import { createUser } from './user.service';
-import { DOCTOR, PENDING, STAFF } from '../shared/constants/common-constants';
+import { DOCTOR, ONBOARDED, PENDING, STAFF } from '../shared/constants/common-constants';
 import { getRoleByName } from './role.service';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
@@ -106,4 +106,12 @@ export const OnboardConfirmDoctor = async (pgKeyId: string, pgKeySecrete: string
     }
     await createUser(onboardPayload);
 
+    await OnboardDoctorModel.update(
+        {
+            status: ONBOARDED
+        },
+        {
+            where: { id }
+        }
+    )
 }
