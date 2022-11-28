@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="/cherrype-logo.svg" />
     <title>CherryPe | New Account Setup</title>
 
     <link rel="apple-touch-icon" sizes="180x180"
@@ -153,7 +154,7 @@
                     <div class="form-group">
                         <label>Pin Code<span class="mandetory-field">*</span></label>
                         <input type="number" id="pincode" class="form-control input-lg" placeholder="Enter Pin Code"
-                            onKeyPress="if(this.value.length==6) return false" name="pincode" value="${pincode}"
+                            onKeyPress="if(this.value.length>5) return false" name="pincode" value="${pincode}" min="0"
                             required />
                     </div>
                 </div>
@@ -168,7 +169,7 @@
                         <input type="tel" id="mobileNumber" class="form-control input-lg" style="font-size: 14px;"
                             placeholder="Enter Mobile Number" autocomplete="off" data-intl-tel-input-id="0"
                             name="mobileNumber" maxlength="13" title="Enter correct mobile number"
-                            onkeypress="return /[0-9]/i.test(event.key)" required />
+                            onkeypress="return /[0-9+]/i.test(event.key)" required />
                     </div>
                 </div>
                 <div class="flex">
