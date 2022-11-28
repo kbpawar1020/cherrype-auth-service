@@ -92,7 +92,7 @@ export const handleDoctorOnboardBasicFormSubmit = async (
             if (onboardData) {
                 res.render('doctor-onboard-basic-form', {
                     locals: {
-                        successMessage: 'Thank you for registering CherryPe team will get by to you.',
+                        successMessage: 'Thank you for registering, CherryPe team will get by to you.',
                         linkErrorMessage: '',
                         errorMessage: '',
                         hospitalList,
