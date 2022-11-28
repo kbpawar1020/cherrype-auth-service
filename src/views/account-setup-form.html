@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CherryPe | Password Setup</title>
-
+    <link rel="shortcut icon" href="/cherrype-logo.svg" />
     <link rel="apple-touch-icon" sizes="180x180"
         href="https://mazipan.github.io/login-page-css/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32"
@@ -86,14 +86,14 @@
                     <div class="form-group">
                         <label>Password<span class="mandetory-field">*</span></label>
                         <input type="password" id="password" class="form-control input-lg" placeholder="Enter Password"
-                            name="password" value="${password}" onkeypress="return /[a-zA-Z]/i.test(event.key)"
-                            required />
+                            name="password" value="${password}"
+                            onkeypress="return /[a-zA-Z0-9.,/%!&*^?$@#()]/i.test(event.key)" minlength="6" required />
                     </div>
                     <div class="form-group">
                         <label>Re-type Password<span class="mandetory-field">*</span></label>
                         <input type="password" id="rePassword" class="form-control input-lg"
                             placeholder="Re-Type Password" name="rePassword" value="${rePassword}"
-                            onkeypress="return /[a-zA-Z]/i.test(event.key)" required />
+                            onkeypress="return /[a-zA-Z0-9.,/%!&*^?$@#()]/i.test(event.key)" required minlength="6" />
                     </div>
                 </div>
                 <div class="toc">

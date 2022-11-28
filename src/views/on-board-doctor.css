@@ -130,6 +130,35 @@ html * {
     font-size: 11px;
 }
 
+#selectHospital{
+    font-size: 14px;
+}
+
+#specializations{
+    font-size: 14px;
+}
+
+select {
+    color: black;
+    font-size: 14px;
+    text-transform: capitalize;
+}
+select:focus {
+    color: #403f3f;
+    font-size: 14px;
+    text-transform: capitalize;
+}
+option {
+    color: black;
+    font-size: 14px;
+    text-transform: capitalize;
+}
+option:first-of-type {
+    color: #403f3f;
+    font-size: 14px;
+    text-transform: capitalize;
+}
+
 .login-link {
     margin-top: 10px;
 }
