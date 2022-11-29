@@ -168,7 +168,7 @@
                         <label style=" z-index: 9;">Mobile Number<span class="mandetory-field">*</span></label>
                         <input type="tel" id="mobileNumber" class="form-control input-lg" style="font-size: 14px;"
                             placeholder="Enter Mobile Number" autocomplete="off" data-intl-tel-input-id="0"
-                            name="mobileNumber" maxlength="13" title="Enter correct mobile number"
+                            minlength="10" name="mobileNumber" maxlength="13" title="Enter correct mobile number"
                             onkeypress="return /[0-9+]/i.test(event.key)" required />
                     </div>
                 </div>
@@ -237,6 +237,59 @@
                 document.getElementById("submit_button").disabled = true;
             }
         }
+
+        $('#firstName').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                return false;
+            }
+        });
+        $('#lastName').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                return false;
+            }
+        });
+        $('#address1').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                return false;
+            }
+        });
+        $('#address2').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                return false;
+            }
+        });
+        $('#city').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                return false;
+            }
+        });
+        $('#state').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                return false;
+            }
+        });
+        $('#nation').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                return false;
+            }
+        });
+        $('#pincode').on('keypress', function (e) {
+            if (e.which == 48 && e.target.value.length <= 1) {
+                return false;
+            }
+        });
+        $('#emailId').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                return false;
+            }
+        });
+        $('#avgTicketSize').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                return false;
+            }
+        });
+
+
     </script>
 </body>
 
