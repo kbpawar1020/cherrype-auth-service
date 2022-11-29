@@ -167,8 +167,8 @@
                     <div class="form-group">
                         <label style=" z-index: 9;">Mobile Number<span class="mandetory-field">*</span></label>
                         <input type="tel" id="mobileNumber" class="form-control input-lg" style="font-size: 14px;"
-                            placeholder="Enter Mobile Number" autocomplete="off" data-intl-tel-input-id="0" minlength="10"
-                            name="mobileNumber" maxlength="13" title="Enter correct mobile number"
+                            placeholder="Enter Mobile Number" autocomplete="off" data-intl-tel-input-id="0"
+                            minlength="10" name="mobileNumber" maxlength="13" title="Enter correct mobile number"
                             onkeypress="return /[0-9+]/i.test(event.key)" required />
                     </div>
                 </div>
@@ -237,6 +237,69 @@
                 document.getElementById("submit_button").disabled = true;
             }
         }
+
+        $('#firstName').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                console.log('Space Detected');
+                return false;
+            }
+        });
+        $('#lastName').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                console.log('Space Detected');
+                return false;
+            }
+        });
+        $('#address1').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                console.log('Space Detected');
+                return false;
+            }
+        });
+        $('#address2').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                console.log('Space Detected');
+                return false;
+            }
+        });
+        $('#city').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                console.log('Space Detected');
+                return false;
+            }
+        });
+        $('#state').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                console.log('Space Detected');
+                return false;
+            }
+        });
+        $('#nation').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                console.log('Space Detected');
+                return false;
+            }
+        });
+        $('#pincode').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                console.log('Space Detected');
+                return false;
+            }
+        });
+        $('#emailId').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                console.log('Space Detected');
+                return false;
+            }
+        });
+        $('#avgTicketSize').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                console.log('Space Detected');
+                return false;
+            }
+        });
+
+
     </script>
 </body>
 
