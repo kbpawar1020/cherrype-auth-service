@@ -51,8 +51,17 @@ const UserDetailModel = (sequelize: Sequelize, _Sequelize: any) => {
         aadharNumber: {
             type: DataTypes.STRING,
         },
-        isKycCompleted:{
-            type:DataTypes.BOOLEAN
+        isKycCompleted: {
+            type: DataTypes.BOOLEAN
+        },
+        mapUrl: {
+            type: DataTypes.STRING
+        },
+        longitude: {
+            type: DataTypes.DECIMAL(11, 8)
+        },
+        latitude: {
+            type: DataTypes.DECIMAL(11, 8)
         },
         ...auditColumns,
     });
