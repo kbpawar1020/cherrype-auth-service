@@ -19,7 +19,7 @@ const FeedbackModel = (sequelize: Sequelize, _Sequelize: any) => {
             type: DataTypes.STRING,
         },
         feedbackDate: {
-            type: DataTypes.STRING,
+            type: DataTypes.DATE,
         },
         status: {
             type: DataTypes.BOOLEAN
