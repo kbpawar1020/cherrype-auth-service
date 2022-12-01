@@ -274,7 +274,7 @@
             }
         });
         $('#pincode').on('keypress', function (e) {
-            if (e.which == 48 && e.target.value.length <= 1) {
+            if (e.which == 48 && e.target.value.length < 1) {
                 return false;
             }
         });
@@ -284,7 +284,7 @@
             }
         });
         $('#avgTicketSize').on('keypress', function (e) {
-            if (e.which == 32 && e.target.value.length <= 1) {
+            if (e.which == 32 && e.target.value.length < 1) {
                 return false;
             }
         });

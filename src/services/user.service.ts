@@ -25,6 +25,7 @@ const Staff: any = db.staff;
 const Doctor: any = db.doctor;
 const Permission: any = db.permission;
 const RolePermission: any = db.rolePermission;
+const Feedback: any = db.feedback;
 
 export const sendPasswordSetupEmail = async (id: string, email: string, firstName: string) => {
     const payload = {
@@ -454,7 +455,7 @@ export const editUser = async (req: any, next: NextFunction) => {
                 },
                 {
                     where: { userId: loggedInUser },
-                } 
+                }
             );
             await Patient.update(
                 {
@@ -513,3 +514,14 @@ export const getAdminList = async (pageSize: number, pageNumber: number) => {
     });
     return adminList;
 };
+
+export const createFeedback = async (body: any) => {
+    const { userId, feedbackTitle, feedbackDescription, feedbackDate } = body;
+    await Feedback.create({
+        userId: userId,
+        feedbackTitle: feedbackTitle,
+        feedbackDescription: feedbackDescription,
+        feedbackDate: feedbackDate,
+        status: false
+    })
+}
