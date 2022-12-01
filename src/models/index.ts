@@ -19,6 +19,7 @@ import FeedbackModel from './feedback.model';
 
 const sequelize = new Sequelize(config.DB, config.USER, config.PASSWORD, {
     host: config.HOST,
+    port:config.DB_PORT,
     dialect: config.dialect,
     operatorsAliases: <any>0,
     pool: {
