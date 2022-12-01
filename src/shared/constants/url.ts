@@ -17,7 +17,6 @@ export const SUBSCRIBE_ROUTE = '/subscribe'
 export const GET_ONBOARDING_LIST = '/doctor/onboard-list'
 export const ONBOARD_DOCTOR = '/doctor/confirm'
 export const SET_PASSWORD = '/doctor/setup-account/:token'
-export const FEEDBACK_ROUTE = '/feedback'
 
 export const BASE_ROUTES = {
     HEALTH_CHECK: `${BASE_URL}healthcheck`,
@@ -31,7 +30,8 @@ export const BASE_ROUTES = {
     WEBSITE: `${BASE_URL}website`,
     ONBOARD: `${BASE_URL}onboard`,
     ONBOARD_DATA: `${BASE_URL}onboard-doctor`,
-    PUSH_NOTIFICATION: `${BASE_URL}push-notification`
+    PUSH_NOTIFICATION: `${BASE_URL}push-notification`,
+    FEEDBACK: `${BASE_URL}feedback`
 };
 
 export const ROUTES = {

@@ -15,6 +15,7 @@ import onboardDoctorRouter from './routes/on-board.route';
 import onboardDataRouter from './routes/onboard-data.route';
 import pushNotificationRouter from './routes/push-notification-token.route';
 import { updateWeeklyKycReminder } from './cron/cron-function'
+import feedbackRouter from './routes/feedback.route';
 
 const {
     verifyAuth,
@@ -55,6 +56,8 @@ app.use(BASE_ROUTES.WEBSITE, websiteRouter);
 app.use(BASE_ROUTES.ONBOARD, onboardDoctorRouter);
 app.use(BASE_ROUTES.ONBOARD_DATA, verifyAuth, onboardDataRouter);
 app.use(BASE_ROUTES.PUSH_NOTIFICATION, pushNotificationRouter);
+app.use(BASE_ROUTES.FEEDBACK, feedbackRouter);
+
 app.use(errorHandler);
 
 updateWeeklyKycReminder();

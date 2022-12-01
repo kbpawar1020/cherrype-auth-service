@@ -7,12 +7,10 @@ import {
     handleEditUser,
     handleGetUserDetails,
     handleGetAdminList,
-    handleCreateFeedback,
 } from '../controllers/user.controller';
 import {
     ADMIN_ROUTE,
     EMPTY_ROUTE,
-    FEEDBACK_ROUTE,
     ID_ROUTE,
     NAME_ROUTE,
 } from '../shared/constants/url';
@@ -26,6 +24,5 @@ userRouter.get(ID_ROUTE, handleGetUser);
 userRouter.put(ID_ROUTE, handleDeleteUser);
 userRouter.put(EMPTY_ROUTE, handleEditUser);
 userRouter.post(NAME_ROUTE, handleGetUserDetails);
-userRouter.post(FEEDBACK_ROUTE, handleCreateFeedback)
 
 export default userRouter;

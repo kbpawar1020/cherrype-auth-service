@@ -14,7 +14,6 @@ import {
     getUserDetailsByUserIds,
     getAdminList,
     checkEmailAndPhoneNumberExits,
-    createFeedback,
 } from '../services/user.service';
 import { DOCTOR, PATIENT, QR_TYPES } from '../shared/constants/common-constants';
 
@@ -154,15 +153,3 @@ export const handleGetAdminList = async (
     }
 };
 
-export const handleCreateFeedback = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-) => {
-    try {
-        await createFeedback(req.body)
-        res.status(200).json({ message: "We Appreciate your Feedback. CherryPe will get in touch with you." });
-    } catch (ex) {
-        next(ex);
-    }
-}
