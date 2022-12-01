@@ -518,10 +518,10 @@ export const getAdminList = async (pageSize: number, pageNumber: number) => {
 export const createFeedback = async (body: any) => {
     const { userId, feedbackTitle, feedbackDescription, feedbackDate } = body;
     await Feedback.create({
-        userId: userId,
-        feedbackTitle: feedbackTitle,
-        feedbackDescription: feedbackDescription,
-        feedbackDate: feedbackDate,
+        userId,
+        feedbackTitle,
+        feedbackDescription,
+        feedbackDate,
         status: false
     })
 }
