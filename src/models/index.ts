@@ -15,6 +15,7 @@ import EnquiryModel from './enquiry.model';
 import SubscribeModel from './subscribe.model';
 import OnboardDoctorModel from './onBoardDoctor.model';
 import PushNotificationModel from './push-notification-token.model';
+import FeedbackModel from './feedback.model';
 
 const sequelize = new Sequelize(config.DB, config.USER, config.PASSWORD, {
     host: config.HOST,
@@ -45,7 +46,8 @@ const db = {
     enquiry: EnquiryModel(sequelize, Sequelize),
     subscribe: SubscribeModel(sequelize, Sequelize),
     onboardDoctor: OnboardDoctorModel(sequelize, Sequelize),
-    pushNotification: PushNotificationModel(sequelize, Sequelize)
+    pushNotification: PushNotificationModel(sequelize, Sequelize),
+    feedback: FeedbackModel(sequelize, Sequelize)
 };
 
 db.role.belongsToMany(db.permission, { through: db.rolePermission });

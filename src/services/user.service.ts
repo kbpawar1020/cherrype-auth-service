@@ -454,7 +454,7 @@ export const editUser = async (req: any, next: NextFunction) => {
                 },
                 {
                     where: { userId: loggedInUser },
-                } 
+                }
             );
             await Patient.update(
                 {
@@ -513,3 +513,4 @@ export const getAdminList = async (pageSize: number, pageNumber: number) => {
     });
     return adminList;
 };
+

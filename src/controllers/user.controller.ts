@@ -23,14 +23,14 @@ export const handleCreateUser = async (
     next: NextFunction
 ) => {
     try {
-        const { roleId ,typeOfUser,email,phoneNumber,userId} = req.body;
-        const isEmailAndPhoneNumberExits = !userId ? await checkEmailAndPhoneNumberExits(typeOfUser,email,phoneNumber) : false
-        if(isEmailAndPhoneNumberExits){
+        const { roleId, typeOfUser, email, phoneNumber, userId } = req.body;
+        const isEmailAndPhoneNumberExits = !userId ? await checkEmailAndPhoneNumberExits(typeOfUser, email, phoneNumber) : false
+        if (isEmailAndPhoneNumberExits) {
             res.status(500).json({
-                status : false,
-                message: typeOfUser !== PATIENT ? "Email already exits" : "PhoneNumber already exits" 
+                status: false,
+                message: typeOfUser !== PATIENT ? "Email already exits" : "PhoneNumber already exits"
             })
-        }else{
+        } else {
             const userData = await createUser(req.body);
             if (userData?.data?.length > 0 && userData?.data[0] === 1) {
                 res.status(200).json(userData);
@@ -152,3 +152,4 @@ export const handleGetAdminList = async (
         next(ex);
     }
 };
+

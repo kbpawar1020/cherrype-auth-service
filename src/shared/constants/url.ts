@@ -30,7 +30,8 @@ export const BASE_ROUTES = {
     WEBSITE: `${BASE_URL}website`,
     ONBOARD: `${BASE_URL}onboard`,
     ONBOARD_DATA: `${BASE_URL}onboard-doctor`,
-    PUSH_NOTIFICATION: `${BASE_URL}push-notification`
+    PUSH_NOTIFICATION: `${BASE_URL}push-notification`,
+    FEEDBACK: `${BASE_URL}feedback`
 };
 
 export const ROUTES = {
