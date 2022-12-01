@@ -4,6 +4,7 @@ const dbConnectionConfig: any = {
     PASSWORD: process.env.DB_PASSWORD,
     DB: process.env.DB_NAME,
     dialect: process.env.DB_DIALECT,
+    DB_PORT: process.env.DB_PORT,
     pool: {
         max: Number(process.env.DB_MAX_POOL_CONNECTIONS),
         min: Number(process.env.DB_MIN_POOL_CONNECTIONS),
