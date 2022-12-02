@@ -114,7 +114,6 @@ export const OnboardConfirmDoctor = async (pgKeyId: string, pgKeySecrete: string
             `QR-${doctorId}`,
             qrCodeBuffer
         );
-        console.log("s3UploadResponse", s3UploadResponse.Location)
         if (s3UploadResponse?.Location) {
             await addQuickResponseCode(
                 s3UploadResponse.Location,
