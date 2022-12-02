@@ -4,8 +4,10 @@ import db from '../models';
 import { sendMail } from '../shared/utils/email';
 import { getAccountSetupEmailBody } from '../shared/email-templates/email-template';
 import { createUser } from './user.service';
-import { DOCTOR, ONBOARDED, PENDING, STAFF } from '../shared/constants/common-constants';
+import { DOCTOR, ONBOARDED, PENDING, QR_TYPES, STAFF } from '../shared/constants/common-constants';
 import { getRoleByName } from './role.service';
+import { addQuickResponseCode, generateQR } from './quick-response-code.service';
+import { uploadQuickResponseCodeToS3 } from './aws.service';
 
 const OnboardDoctorModel: any = db.onboardDoctor;
 
@@ -104,7 +106,22 @@ export const OnboardConfirmDoctor = async (pgKeyId: string, pgKeySecrete: string
         middle: '', password: '', pinCode: 0, bloodGroup: '', height: '', weight: '', yearsOfExperience: '', imaNo: '',
         consultationFee: 0.0, followUpFee: 0.0, panNumber: '', aadharNumber: '', about: ' ',
     }
-    await createUser(onboardPayload);
+    const doctorData = await createUser(onboardPayload);
+    const doctorId = doctorData?.data?.dataValues?.id;
+    const qrCodeBuffer = await generateQR(JSON.stringify({ doctorId }));
+    if (qrCodeBuffer) {
+        const s3UploadResponse = await uploadQuickResponseCodeToS3(
+            `QR-${doctorId}`,
+            qrCodeBuffer
+        );
+        if (s3UploadResponse?.Location) {
+            await addQuickResponseCode(
+                s3UploadResponse.Location,
+                doctorId,
+                QR_TYPES.DOCTOR
+            );
+        }
+    }
 
     await OnboardDoctorModel.update(
         {
