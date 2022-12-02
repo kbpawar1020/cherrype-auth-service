@@ -18,6 +18,15 @@ const PushNotificationModel = (sequelize: Sequelize, _Sequelize: any) => {
         deviceId: {
             type: DataTypes.STRING,
         },
+        platform: {
+            type: DataTypes.STRING,
+        },
+        appType: {
+            type: DataTypes.STRING,
+        },
+        isLogIn: {
+            type: DataTypes.BOOLEAN,
+        },
         ...auditColumns,
     });
     return PushNotification;

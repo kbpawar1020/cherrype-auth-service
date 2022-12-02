@@ -4,6 +4,7 @@ export const EMPTY_ROUTE = '/';
 export const ID_ROUTE = '/:id';
 export const BASE_URL = '/v1/';
 export const SEARCH_ROUTE = '/search';
+export const DOCTOR_ROUTE = '/recent/doctor'
 export const STAFF_ROUTE = '/doctor/:doctorId';
 export const NAME_ROUTE = '/get-userlist-by-userids';
 export const ADMIN_ROUTE = '/admin';
@@ -17,6 +18,7 @@ export const SUBSCRIBE_ROUTE = '/subscribe'
 export const GET_ONBOARDING_LIST = '/doctor/onboard-list'
 export const ONBOARD_DOCTOR = '/doctor/confirm'
 export const SET_PASSWORD = '/doctor/setup-account/:token'
+
 
 export const BASE_ROUTES = {
     HEALTH_CHECK: `${BASE_URL}healthcheck`,

@@ -4,6 +4,7 @@ import {
     getDoctorBasedOnFilter,
     getDoctorById,
     getPracticeStaffByDoctorId,
+    getRecentDoctorList,
 } from '../services/staff.service';
 
 export const getStaffDetails = async (
@@ -70,3 +71,19 @@ export const getDoctorFilterDetails = async (
         next(ex);
     }
 };
+
+
+export const handleGetRecentDoctorList = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const pageSize = Number(req.query.pageSize) || 5;
+        const pageNumber = Number(req.query.pageNumber) || 1;
+        const data = await getRecentDoctorList(pageSize, pageNumber);
+        res.status(200).json({ data });
+    } catch (ex) {
+        next(ex);
+    }
+}

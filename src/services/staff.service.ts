@@ -237,3 +237,40 @@ export const getDoctorBasedOnFilter = async (searchKey: string) => {
         ],
     });
 }
+
+
+export const getRecentDoctorList = async (
+    pageSize: number,
+    pageNumber: number
+) => {
+    const offset = (pageNumber - 1) * pageSize;
+    const role = await getRoleByName(DOCTOR);
+    return await User.findAll({
+        where: {
+            typeOfUser: STAFF,
+            roleId: role.id,
+            deleted: false
+        },
+        order: [['createdAt', 'DESC']],
+
+        include: [
+            {
+                model: Staff,
+            },
+            {
+                model: UserDetail,
+            },
+            {
+                model: Doctor,
+                include: [
+                    {
+                        model: QuickResponseCode,
+                    },
+                ],
+            },
+        ],
+        offset,
+        limit: pageSize
+    })
+
+}
