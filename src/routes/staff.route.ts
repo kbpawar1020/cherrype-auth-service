@@ -22,5 +22,4 @@ staffRouter.get(DOCTOR_ROUTE, handleGetRecentDoctorList)
 staffRouter.get(ID_ROUTE, getDoctorDetailsById);
 staffRouter.get(STAFF_ROUTE, getStaffByDoctorId);
 
-
 export default staffRouter;

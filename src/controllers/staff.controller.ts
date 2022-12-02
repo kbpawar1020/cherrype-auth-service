@@ -72,7 +72,6 @@ export const getDoctorFilterDetails = async (
     }
 };
 
-
 export const handleGetRecentDoctorList = async (
     req: Request,
     res: Response,

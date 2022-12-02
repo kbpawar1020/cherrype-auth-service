@@ -238,7 +238,6 @@ export const getDoctorBasedOnFilter = async (searchKey: string) => {
     });
 }
 
-
 export const getRecentDoctorList = async (
     pageSize: number,
     pageNumber: number
@@ -272,5 +271,4 @@ export const getRecentDoctorList = async (
         offset,
         limit: pageSize
     })
-
 }

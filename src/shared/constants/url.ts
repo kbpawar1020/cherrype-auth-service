@@ -19,7 +19,6 @@ export const GET_ONBOARDING_LIST = '/doctor/onboard-list'
 export const ONBOARD_DOCTOR = '/doctor/confirm'
 export const SET_PASSWORD = '/doctor/setup-account/:token'
 
-
 export const BASE_ROUTES = {
     HEALTH_CHECK: `${BASE_URL}healthcheck`,
     AUTH: `${BASE_URL}auth`,
