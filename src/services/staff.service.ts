@@ -245,7 +245,7 @@ export const getRecentDoctorList = async (
 ) => {
     const offset = (pageNumber - 1) * pageSize;
     const role = await getRoleByName(DOCTOR);
-    return await User.findAll({
+    return await User.findAndCountAll({
         where: {
             typeOfUser: STAFF,
             roleId: role.id,
