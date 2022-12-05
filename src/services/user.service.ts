@@ -67,9 +67,9 @@ export const checkEmailAndPhoneNumberExits = async (typeOfUser: string, email: s
         });
     }
     if (user) {
-        return true
+        return { status: true, data: user }
     }
-    return false;
+    return { status: false, user: user };
 }
 
 export const createUser = async (body: any) => {
