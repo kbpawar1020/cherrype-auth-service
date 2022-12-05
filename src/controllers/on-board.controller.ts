@@ -3,7 +3,7 @@ import { NextFunction, Request, Response } from 'express';
 import { getHospitalById, getHospitalList } from '../services/booking-service.service';
 import { ONBOARD_PENDING, RECEIVED, SPECIALIZATIONS } from '../shared/constants/common-constants';
 import db from '../models';
-import { getDoctorOnboardDetailsById, getOnboardDoctorList, OnboardConfirmDoctor, sendOnboardAdvanceFormViaEmail } from '../services/on-board.service';
+import { checkEmailExistInOnboarding, getDoctorOnboardDetailsById, getOnboardDoctorList, OnboardConfirmDoctor, sendOnboardAdvanceFormViaEmail } from '../services/on-board.service';
 import { JWT_ISSUER, ONBOARD_DOCTOR_ACCESS_TOKEN, ONBOARD_DOCTOR_EXPIRY_SECONDS, ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN, ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS } from '../config/env.config';
 import { onboardUploadFile } from './uploadImage.controller';
 import { getPasswordHash } from '../shared/utils/auth-utils';
@@ -69,10 +69,8 @@ export const handleDoctorOnboardBasicFormSubmit = async (
     const state = req.body.state[1];
     try {
         const status = RECEIVED;
-        const user = await OnboardDoctorModel.findOne({
-            where: { phoneNumber },
-        });
-        if (!user) {
+        const isEmailOrPhoneExist = await checkEmailExistInOnboarding(email);
+        if (!isEmailOrPhoneExist) {
             const onboardData = await OnboardDoctorModel.create({
                 firstName,
                 lastName,
@@ -133,6 +131,35 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                     },
                 });
             }
+        }
+        else {
+            const hospitals = await getHospitalList();
+            const hospitalData = hospitals?.data?.data?.map((item: any) => ({
+                name: item.name,
+                id: item.id,
+            }));
+            const specializationList = SPECIALIZATIONS;
+            res.render('doctor-onboard-basic-form', {
+                locals: {
+                    successMessage: '',
+                    linkErrorMessage: '',
+                    errorMessage:
+                        'User already present with given Email Id.',
+                    hospitalList: hospitalData,
+                    emailId: '',
+                    mobileNumberValue: '',
+                    firstName: '',
+                    lastName: '',
+                    specializations: specializationList,
+                    address1: '',
+                    address2: '',
+                    city: '',
+                    state: '',
+                    nation: '',
+                    pincode: '',
+                    avgTicketSize: '',
+                },
+            });
         }
     } catch (ex) {
         next(ex);

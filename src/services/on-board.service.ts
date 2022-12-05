@@ -132,3 +132,15 @@ export const OnboardConfirmDoctor = async (pgKeyId: string, pgKeySecrete: string
         }
     )
 }
+
+export const checkEmailExistInOnboarding = async (email: string) => {
+    const user = await OnboardDoctorModel.findOne({
+        where: {
+            email
+        }
+    })
+    if (user) {
+        return true
+    }
+    return false;
+}
