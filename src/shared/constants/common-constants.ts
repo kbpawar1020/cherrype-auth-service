@@ -6,7 +6,8 @@ export const RECEPTIONIST = 'RECEPTIONIST';
 export const PRACTICESTAFF = 'PRACTICESTAFF';
 export const ADMIN = 'ADMIN';
 export const DARK = '#208698';
-export const LIGHT = '#FFF';
+export const LIGHT = '#FFFFFF';
+export const BLACK = '#000000';
 
 export const QR_TYPES = {
     DOCTOR,

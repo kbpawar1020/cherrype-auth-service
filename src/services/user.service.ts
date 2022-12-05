@@ -106,6 +106,7 @@ export const createUser = async (body: any) => {
         pgKeyId,
         pgKeySecrete,
         pgAccountId,
+        upiId,
         panNumber,
         aadharNumber,
         about,
@@ -196,6 +197,7 @@ export const createUser = async (body: any) => {
                 pgKeyId,
                 pgKeySecrete,
                 pgAccountId,
+                upiId,
                 deleted: false,
             });
         }
@@ -289,6 +291,7 @@ export const createUser = async (body: any) => {
                     pgKeyId,
                     pgKeySecrete,
                     pgAccountId,
+                    upiId
                 },
                 {
                     where: {
