@@ -55,8 +55,14 @@ export const handleCreateUser = async (
                 res.status(200).json(userData);
                 return;
             }
+            const doctorUpiId = userData.doctor?.dataValues?.upiId
+            const doctorfirstName = userData?.data?.dataValues?.firstName
+            const doctorLastName = userData?.data?.dataValues?.lastName
+            const doctorName = `${doctorfirstName} ${doctorLastName}`
             const doctorId = userData?.data?.dataValues?.id;
-            const qrCodeBuffer = await generateQR(JSON.stringify({ doctorId }));
+            const currency = 'INR';
+            const qrCodeBuffer = await generateQR(doctorUpiId, doctorName, currency, doctorId);
+
             if (qrCodeBuffer) {
                 const s3UploadResponse = await uploadQuickResponseCodeToS3(
                     `QR-${doctorId}`,
@@ -160,4 +166,3 @@ export const handleGetAdminList = async (
         next(ex);
     }
 };
-

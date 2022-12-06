@@ -108,6 +108,7 @@ export const createUser = async (body: any) => {
         pgKeyId,
         pgKeySecrete,
         pgAccountId,
+        upiId,
         panNumber,
         aadharNumber,
         about,
@@ -118,6 +119,7 @@ export const createUser = async (body: any) => {
     let patientData;
     let isKycCompleted;
     let data;
+    let doctor;
     let hashedPassword = '';
     const status = true
     if (password) {
@@ -191,13 +193,14 @@ export const createUser = async (body: any) => {
         }
         const role = await getRoleByName(DOCTOR);
         if (roleId === role.id) {
-            await Doctor.create({
+            doctor = await Doctor.create({
                 userId: data.id,
                 consultationFee,
                 followUpFee,
                 pgKeyId,
                 pgKeySecrete,
                 pgAccountId,
+                upiId,
                 deleted: false,
             });
         }
@@ -283,7 +286,7 @@ export const createUser = async (body: any) => {
         }
         const role = await getRoleByName(DOCTOR);
         if (roleId === role.id) {
-            await Doctor.update(
+            doctor = await Doctor.update(
                 {
                     userId,
                     consultationFee,
@@ -291,6 +294,7 @@ export const createUser = async (body: any) => {
                     pgKeyId,
                     pgKeySecrete,
                     pgAccountId,
+                    upiId
                 },
                 {
                     where: {
@@ -301,7 +305,7 @@ export const createUser = async (body: any) => {
         }
         message = 'User Updated Successfully';
     }
-    return { status, message, patientData, data };
+    return { status, message, patientData, data, doctor };
 };
 
 export const getAllUsers = async () =>

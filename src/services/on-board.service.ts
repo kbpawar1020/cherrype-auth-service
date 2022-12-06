@@ -108,7 +108,13 @@ export const OnboardConfirmDoctor = async (pgKeyId: string, pgKeySecrete: string
     }
     const doctorData = await createUser(onboardPayload);
     const doctorId = doctorData?.data?.dataValues?.id;
-    const qrCodeBuffer = await generateQR(JSON.stringify({ doctorId }));
+    const doctorUpiId = doctorData.doctor?.dataValues?.upiId
+    const doctorfirstName = doctorData?.data?.dataValues?.firstName
+    const doctorLastName = doctorData?.data?.dataValues?.lastName
+    const doctorName = `${doctorfirstName} ${doctorLastName}`
+    const currency = 'INR';
+
+    const qrCodeBuffer = await generateQR(doctorUpiId, doctorName, currency, doctorId);
     if (qrCodeBuffer) {
         const s3UploadResponse = await uploadQuickResponseCodeToS3(
             `QR-${doctorId}`,

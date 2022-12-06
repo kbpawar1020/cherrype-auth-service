@@ -6,25 +6,38 @@ export const RECEPTIONIST = 'RECEPTIONIST';
 export const PRACTICESTAFF = 'PRACTICESTAFF';
 export const ADMIN = 'ADMIN';
 export const DARK = '#208698';
-export const LIGHT = '#FFF';
+export const LIGHT = '#FFFFFF';
+export const BLACK = '#000000';
 
 export const QR_TYPES = {
     DOCTOR,
 };
 
 export const SPECIALIZATIONS = [
-    'Orthopedics',
-    'Internal Medicine',
-    'Obstetrics and Gynecology',
-    'Dermatology',
-    'Pediatrics',
-    'Radiology',
-    'General Surgery',
-    'Ophthalmology',
-    'Family Medicine',
-    'Chest Medicine',
-    'Anesthesia',
-    'Pathology',
+    "Ear, Nose, and Throat Specialist",
+    "Neurologist",
+    "Dentist",
+    "Allergist",
+    "Endocrinologist",
+    "Anaesthesiologist",    
+    "Cardiologist",    
+    "Chiropractor",
+    "Dentist",    
+    "Dermatologist",
+    "Fertility specialist",
+    "Gynaecologist",    
+    "Naturopath",    
+    "Neurologist",    
+    "Obstetrician",    
+    "Occupational therapist",    
+    "Oncologist",    
+    "Ophthalmologist",    
+    "Paediatrician",    
+    "Physical therapist",    
+    "Podiatrist",
+    "Psychiatrist",    
+    "Radiologist",
+    "Surgeon",
 ];
 
 export const PENDING = 'PENDING';

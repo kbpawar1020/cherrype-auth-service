@@ -5,8 +5,22 @@ const QRCode = require('qrcode');
 
 const QuickResponseCode: any = db.quickResponseCode;
 
-export const generateQR = async (dataToEncode: any) => {
-    const opts = {
+const getQRCodeLink = (
+    pa: string,
+    pn: string,
+    cu: string,
+    cpReceiverId: string
+): string => `upi://pay?pa=${pa}&pn=${pn}&cu=${cu}&cpReceiverId=${cpReceiverId}`;
+
+export const generateQR = async (doctorUpiId: string, doctorName: string, currency: string, doctorId: string) => {
+    const qrCodeLink = getQRCodeLink(
+        doctorUpiId,
+        doctorName,
+        currency,
+        doctorId
+    );
+
+    const qrCode = {
         errorCorrectionLevel: 'H',
         type: 'terminal',
         quality: 1,
@@ -17,12 +31,13 @@ export const generateQR = async (dataToEncode: any) => {
             LIGHT,
         },
     };
-    const qrCodeDataUrl = await QRCode.toDataURL(dataToEncode, opts);
+
+    const qrCodeDataUrl = await QRCode.toDataURL(qrCodeLink, qrCode);
     return Buffer.from(
         qrCodeDataUrl.replace(/^data:image\/\w+;base64,/, ''),
         'base64'
     );
-};
+}
 
 export const addQuickResponseCode = async (
     qrCodeLink: any,
