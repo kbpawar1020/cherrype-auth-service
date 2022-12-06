@@ -46,7 +46,7 @@ export const generateQR = async (doctorUpiId: string, doctorName: string, curren
     },
   });
 
-  const qrCodeDataUrl = await QRCode.toDataURL(qrCodeLink, qrCode);
+  const qrCodeDataUrl = await QRCode.toDataURL(qrCodeLink);
   return Buffer.from(
     qrCodeDataUrl.replace(/^data:image\/\w+;base64,/, ''),
     'base64'
