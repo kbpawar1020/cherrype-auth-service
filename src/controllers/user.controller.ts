@@ -24,13 +24,13 @@ export const handleCreateUser = async (
 ) => {
     try {
         const { roleId, typeOfUser, email, phoneNumber, userId, appointmentCreation } = req.body;
-        const isEmailAndPhoneNumberExits = !userId ? await checkEmailAndPhoneNumberExits(typeOfUser, email, phoneNumber) : { status: false, data: null }
+        const isEmailAndPhoneNumberExits = !userId ? await checkEmailAndPhoneNumberExits(typeOfUser, email, phoneNumber) : { user: null, status: false }
         if (isEmailAndPhoneNumberExits.status) {
             if (appointmentCreation) {
                 res.status(200).json({
                     status: false,
                     message: typeOfUser !== PATIENT ? "Email already exits" : "PhoneNumber already exits",
-                    patientId: isEmailAndPhoneNumberExits.data.id
+                    patientId: isEmailAndPhoneNumberExits?.user?.id
                 })
             } else {
                 res.status(500).json({
