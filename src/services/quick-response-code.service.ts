@@ -1,5 +1,5 @@
 import db from '../models';
-import { BLACK, LIGHT } from '../shared/constants/common-constants';
+import { DARK, LIGHT } from '../shared/constants/common-constants';
 
 const QRCode = require('qrcode');
 
@@ -10,9 +10,7 @@ const getQRCodeLink = (
   pn: string,
   cu: string,
   cpReceiverId: string
-): string => {
-  return `upi://pay?pa=${pa}&pn=${pn}&cu=${cu}&cpReceiverId=${cpReceiverId}`;
-};
+): string => `upi://pay?pa=${pa}&pn=${pn}&cu=${cu}&cpReceiverId=${cpReceiverId}`;
 
 export const generateQR = async (doctorUpiId: string, doctorName: string, currency: string, doctorId: string) => {
   const qrCodeLink = getQRCodeLink(
@@ -22,31 +20,19 @@ export const generateQR = async (doctorUpiId: string, doctorName: string, curren
     doctorId
   );
 
-  const qrCode = ({
-    width: 300,
-    height: 300,
-    type: 'svg',
-    data: encodeURI(qrCodeLink),
-    image:
-      'https://avatars.githubusercontent.com/u/113926052?s=400&u=5c32b174c077ca4bfa692808bdb17f26b2dd3243&v=4',
-    dotsOptions: {
-      color: BLACK,
-      type: 'rounded',
+  const qrCode = {
+    errorCorrectionLevel: 'H',
+    type: 'terminal',
+    quality: 1,
+    scale: 25,
+    margin: 2,
+    color: {
+      DARK,
+      LIGHT,
     },
-    backgroundOptions: {
-      color: LIGHT,
-    },
-    imageOptions: {
-      crossOrigin: 'anonymous',
-      margin: 10,
-      imageSize: 0.4,
-    },
-    cornersDotOptions: {
-      color: BLACK,
-    },
-  });
+  };
 
-  const qrCodeDataUrl = await QRCode.toDataURL(qrCodeLink);
+  const qrCodeDataUrl = await QRCode.toDataURL(qrCodeLink, qrCode);
   return Buffer.from(
     qrCodeDataUrl.replace(/^data:image\/\w+;base64,/, ''),
     'base64'
