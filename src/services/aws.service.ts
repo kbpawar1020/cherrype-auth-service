@@ -59,7 +59,7 @@ export const uploadImage = async (profilePicture: string, userId: any) => {
 
 export const uploadQuickResponseCodeToS3 = async (
     fileName: string,
-    qrCodeBuffer: any
+    qrCodeBuffer: Buffer
 ) => {
     const params = {
         Bucket: process.env.AWS_PUBLIC_LINK_BUCKET_QR,
