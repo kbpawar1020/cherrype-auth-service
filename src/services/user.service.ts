@@ -56,20 +56,22 @@ export const checkEmailAndPhoneNumberExits = async (typeOfUser: string, email: s
         user = await User.findOne({
             where: {
                 email
-            }
+            },
+            raw:true
         })
     }
     else {
         user = await User.findOne({
             where: {
                 phoneNumber
-            }
+            },
+            raw:true
         });
     }
     if (user) {
-        return true
+        return { user, status: true }
     }
-    return false;
+    return { user, status: false };
 }
 
 export const createUser = async (body: any) => {
