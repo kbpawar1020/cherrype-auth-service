@@ -190,8 +190,7 @@
                     <button type="submit" id="submit_button" class="btn btn-primary" disabled
                         onclick="return onFormSubmit()">Register</button>
                 </div><br><br>
-                <p>Already have an account ? <a href="https://portal-dev.cherrype.com/auth/signin"
-                        style="font-weight: bold; ">login here</a>
+                <p>Already have an account ? <a href="${loginURL}" style="font-weight: bold; ">login here</a>
                 </p>
             </form>
             `}
@@ -249,12 +248,12 @@
             }
         });
         $('#address1').on('keypress', function (e) {
-            if (e.which == 32 && e.target.value.length <= 1) {
+            if (e.which == 32 && e.target.value.length < 1) {
                 return false;
             }
         });
         $('#address2').on('keypress', function (e) {
-            if (e.which == 32 && e.target.value.length <= 1) {
+            if (e.which == 32 && e.target.value.length < 1) {
                 return false;
             }
         });
