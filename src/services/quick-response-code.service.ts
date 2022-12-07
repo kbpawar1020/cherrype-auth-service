@@ -1,7 +1,7 @@
 import db from '../models';
-import { DARK, LIGHT } from '../shared/constants/common-constants';
+import { BLACK, LIGHT } from '../shared/constants/common-constants';
 
-const QRCode = require('qrcode');
+const qr = require('@loskir/styled-qr-code-node');
 
 const QuickResponseCode: any = db.quickResponseCode;
 
@@ -20,23 +20,28 @@ export const generateQR = async (doctorUpiId: string, doctorName: string, curren
         doctorId
     );
 
-    const qrCode = {
-        errorCorrectionLevel: 'H',
-        type: 'terminal',
-        quality: 1,
-        scale: 25,
-        margin: 2,
-        color: {
-            DARK,
-            LIGHT,
+    const qrCode = new qr.QRCodeCanvas({
+        width: 300,
+        height: 300,
+        data: encodeURI(qrCodeLink),
+        image: 'https://healthok-public.s3.ap-south-1.amazonaws.com/uploads/healthOk-1670402074755.png',
+        dotsOptions: {
+            color: BLACK,
+            type: 'rounded',
         },
-    };
-
-    const qrCodeDataUrl = await QRCode.toDataURL(qrCodeLink, qrCode);
-    return Buffer.from(
-        qrCodeDataUrl.replace(/^data:image\/\w+;base64,/, ''),
-        'base64'
-    );
+        backgroundOptions: {
+            color: LIGHT,
+        },
+        imageOptions: {
+            crossOrigin: 'anonymous',
+            margin: 10,
+            imageSize: 0.4,
+        },
+        cornersDotOptions: {
+            color: BLACK,
+        },
+    });
+    return await qrCode.toBuffer("png");
 }
 
 export const addQuickResponseCode = async (
