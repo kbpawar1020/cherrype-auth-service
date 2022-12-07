@@ -2,9 +2,13 @@ import { NextFunction, Request, Response } from 'express';
 import { uploadQuickResponseCodeToS3 } from '../services/aws.service';
 import {
     addQuickResponseCode,
+    addRegenerateQuickResponseCode,
     generateQR,
+    regenerateQR,
+    updateQrCode,
 } from '../services/quick-response-code.service';
 import { getRoleByName } from '../services/role.service';
+import { getDoctorById } from '../services/staff.service';
 import {
     createUser,
     deleteUser,
@@ -158,3 +162,48 @@ export const handleGetAdminList = async (
         next(ex);
     }
 };
+
+export const handleRegenerateQrCode = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const { id } = req.params;
+        const data = await getDoctorById(id);
+        const doctorUpiId = data.doctor?.dataValues?.upiId
+        console.log("doctorUpiId", doctorUpiId);
+
+        const doctorfirstName = data?.dataValues?.firstName
+        const doctorLastName = data?.dataValues?.lastName
+        const doctorName = `${doctorfirstName} ${doctorLastName}`
+        console.log("doctorName", doctorName);
+
+        const doctorId = id;
+        console.log("doctorId", doctorId);
+        const currency = 'INR';
+
+        
+        const userData = await updateQrCode(doctorUpiId, doctorfirstName, doctorLastName, doctorId);
+        console.log("------------------userData", userData);
+
+        // const qrCodeBuffer = await regenerateQR(doctorUpiId, doctorName, currency, doctorId);
+
+        // if (qrCodeBuffer) {
+        //     const s3UploadResponse = await uploadQuickResponseCodeToS3(
+        //         `QR-${doctorId}`,
+        //         qrCodeBuffer
+        //     );
+        //     if (s3UploadResponse?.Location) {
+        //         await addRegenerateQuickResponseCode(
+        //             s3UploadResponse.Location,
+        //             doctorId,
+        //             QR_TYPES.DOCTOR
+        //         );
+        //     }
+        // }
+        res.status(200).json({ userData, message: 'QR Code Updated Successfully' });
+    } catch (ex) {
+        next(ex);
+    }
+}
