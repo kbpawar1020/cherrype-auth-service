@@ -103,8 +103,8 @@ export const OnboardConfirmDoctor = async (pgKeyId: string, pgKeySecrete: string
         gender: '', profilePicture: '',
         dob: '', maritalStatus: '',
         emergencyContact: '',
-        middle: '', password: '', pinCode: 0, bloodGroup: '', height: '', weight: '', yearsOfExperience: '', imaNo: '',
-        consultationFee: 0.0, followUpFee: 0.0, panNumber: '', aadharNumber: '', about: ' ',
+        middle: '', password: '', bloodGroup: '', height: '', weight: '', yearsOfExperience: '', imaNo: '',
+        consultationFee: 0.0, followUpFee: 0.0, pinCode: onboard?.pincode, panNumber: onboard?.panCard, aadharNumber: '', about: '',
     }
     const doctorData = await createUser(onboardPayload);
     const doctorId = doctorData?.data?.dataValues?.id;

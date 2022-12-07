@@ -100,6 +100,21 @@
                 </div>
                 <div class="flex">
                     <div class="form-group">
+                        <label>Email ID<span class="mandetory-field">*</span></label>
+                        <input type="email" id="emailId" value="${emailId}" class="form-control input-lg"
+                            placeholder="Enter Email ID" name="emailId" required />
+                    </div>
+                    <div class="form-group">
+                        <label style=" z-index: 9;">Mobile Number<span class="mandetory-field">*</span></label>
+                        <input type="tel" id="mobileNumber" class="form-control input-lg"
+                            style="font-size: 14px; padding-right: 20px;" placeholder="Enter Mobile Number"
+                            autocomplete="off" data-intl-tel-input-id="0" minlength="10" name="mobileNumber"
+                            maxlength="13" title="Enter correct mobile number"
+                            onkeypress="return /[0-9+]/i.test(event.key)" required />
+                    </div>
+                </div>
+                <div class="flex">
+                    <div class="form-group">
                         <label>Hospital Name<span class="mandetory-field">*</span></label>
                         <select type="text" required id="selectHospital" class="form-control input-lg"
                             placeholder="Select hospitalList" name="hospitalList" value="${hospitalList}">
@@ -160,16 +175,14 @@
                 </div>
                 <div class="flex">
                     <div class="form-group">
-                        <label>Email ID<span class="mandetory-field">*</span></label>
-                        <input type="email" id="emailId" value="${emailId}" class="form-control input-lg"
-                            placeholder="Enter Email ID" name="emailId" required />
+                        <label>Latitude</label>
+                        <input type="text" id="latitude" class="form-control input-lg" placeholder="Enter Latitude"
+                            name="latitude" value="${latitude}" />
                     </div>
                     <div class="form-group">
-                        <label style=" z-index: 9;">Mobile Number<span class="mandetory-field">*</span></label>
-                        <input type="tel" id="mobileNumber" class="form-control input-lg" style="font-size: 14px;"
-                            placeholder="Enter Mobile Number" autocomplete="off" data-intl-tel-input-id="0"
-                            minlength="10" name="mobileNumber" maxlength="13" title="Enter correct mobile number"
-                            onkeypress="return /[0-9+]/i.test(event.key)" required />
+                        <label>Longitude</label>
+                        <input type="text" id="longitude" class="form-control input-lg" placeholder="Enter Longitude"
+                            name="longitude" value="${longitude}" />
                     </div>
                 </div>
                 <div class="flex">
@@ -178,6 +191,19 @@
                         <input type="text" id="avgTicketSize" value="${avgTicketSize}" class="form-control input-lg"
                             placeholder="Enter Avg Ticket Size" name="avgTicketSize"
                             onkeypress="return /[0-9a-z A-Z]/i.test(event.key)" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Map URL</label>
+                        <input type="text" id="mapUrl" value="${mapUrl}" class="form-control input-lg"
+                            placeholder="Enter Map URL" name="mapUrl">
+                    </div>
+                </div>
+                <div class="flex">
+                    <div class="form-group">
+                        <label>IMA Number</label>
+                        <input type="text" id="imaNo" value="${imaNo}" class="form-control input-lg"
+                            placeholder="Enter IMA Number" name="imaNo"
+                            onkeypress="return /[0-9A-Za-z]/i.test(event.key)" required>
                     </div>
                 </div>
                 <div class="toc">
@@ -248,12 +274,12 @@
             }
         });
         $('#address1').on('keypress', function (e) {
-            if (e.which == 32 && e.target.value.length < 1) {
+            if (e.which == 32 && e.target.value.length <= 1) {
                 return false;
             }
         });
         $('#address2').on('keypress', function (e) {
-            if (e.which == 32 && e.target.value.length < 1) {
+            if (e.which == 32 && e.target.value.length <= 1) {
                 return false;
             }
         });
@@ -287,8 +313,6 @@
                 return false;
             }
         });
-
-
     </script>
 </body>
 

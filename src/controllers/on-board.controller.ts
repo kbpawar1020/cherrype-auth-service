@@ -45,6 +45,10 @@ export const handleDoctorOnboardBasicFormRender = async (
                 pincode: '',
                 avgTicketSize: '',
                 loginURL,
+                latitude: '',
+                longitude: '',
+                mapUrl: '',
+                imaNo: '',
             },
         });
     } catch (ex) {
@@ -67,8 +71,13 @@ export const handleDoctorOnboardBasicFormSubmit = async (
         city,
         nation,
         pincode,
-        avgTicketSize
+        avgTicketSize,
+        latitude,
+        longitude,
+        mapUrl,
+        imaNo
     } = req.body;
+    const loginURL = DOCTOR_PORTAL_URL;
     const email = req.body.emailId;
     const phoneNumber = req.body.mobileNumber;
     const state = req.body.state[1];
@@ -90,7 +99,11 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                 email,
                 phoneNumber,
                 avgTicketSize,
-                status
+                status,
+                latitude,
+                longitude,
+                mapUrl,
+                imaNo
             });
             if (onboardData) {
                 res.render('doctor-onboard-basic-form', {
@@ -111,6 +124,11 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                         nation: '',
                         pincode: '',
                         avgTicketSize: '',
+                        loginURL,
+                        latitude: '',
+                        longitude: '',
+                        mapUrl: '',
+                        imaNo: ''
                     },
                 });
             } else {
@@ -133,6 +151,11 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                         nation: '',
                         pincode: '',
                         avgTicketSize: '',
+                        loginURL,
+                        latitude: '',
+                        longitude: '',
+                        mapUrl: '',
+                        imaNo: '',
                     },
                 });
             }
@@ -163,6 +186,11 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                     nation: '',
                     pincode: '',
                     avgTicketSize: '',
+                    loginURL,
+                    latitude: '',
+                    longitude: '',
+                    mapUrl: '',
+                    imaNo: '',
                 },
             });
         }
@@ -235,7 +263,7 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
     next: NextFunction
 ) => {
     try {
-        const { ifscCode, panCard, shopAct, registrationNumber, accountNumber } = req.body;
+        const { ifscCode, panCard, shopAct, registrationNumber, accountNumber, upiId } = req.body;
         const { token } = req.params;
         const loginURL = DOCTOR_PORTAL_URL;
         const secret: JWT.Secret = String(ONBOARD_DOCTOR_ACCESS_TOKEN);
@@ -258,7 +286,8 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
                             shopAct: '',
                             panCard: '',
                             ifscCode: '',
-                            loginURL
+                            loginURL,
+                            upiId: '',
                         }
                     });
                 }
@@ -277,7 +306,8 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
                                 panCardFilePath: uploadResponse?.panCardFilePath,
                                 registrationDetailFilePath: uploadResponse?.registrationFilePath,
                                 shopActFilePath: uploadResponse?.shopActFilePath,
-                                status: ONBOARD_PENDING
+                                status: ONBOARD_PENDING,
+                                upiId,
                             },
                             {
                                 where: {
@@ -296,7 +326,8 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
                             shopAct: '',
                             panCard: '',
                             ifscCode: '',
-                            loginURL
+                            loginURL,
+                            upiId: '',
                         }
                     });
                 }
