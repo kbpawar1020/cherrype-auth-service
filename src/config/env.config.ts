@@ -24,4 +24,5 @@ export const {
     TWILIO_AUTH_TOKEN,
     TWILIO_PHONE_NUMBER,
     BOOKING_SERVICE_URL,
+    DOCTOR_PORTAL_URL,
 } = process.env;
