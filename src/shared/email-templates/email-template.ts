@@ -467,7 +467,7 @@ export const getAccountSetupEmailBody = (firstName: string, advanceFormLink: any
 </head>
 
 <body>
-    <span class="preheader">Use this link to reset your password. The link is only valid for .</span>
+    <span class="preheader">Use this link to for further process</span>
     <table class="email-wrapper" width="100%" cellpadding="0" cellspacing="0" role="presentation">
         <tr>
             <td align="center">

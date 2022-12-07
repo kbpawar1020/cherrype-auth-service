@@ -4,7 +4,10 @@ import { getHospitalById, getHospitalList } from '../services/booking-service.se
 import { ONBOARD_PENDING, RECEIVED, SPECIALIZATIONS } from '../shared/constants/common-constants';
 import db from '../models';
 import { checkEmailExistInOnboarding, getDoctorOnboardDetailsById, getOnboardDoctorList, OnboardConfirmDoctor, sendOnboardAdvanceFormViaEmail } from '../services/on-board.service';
-import { JWT_ISSUER, ONBOARD_DOCTOR_ACCESS_TOKEN, ONBOARD_DOCTOR_EXPIRY_SECONDS, ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN, ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS } from '../config/env.config';
+import {
+    JWT_ISSUER, ONBOARD_DOCTOR_ACCESS_TOKEN, ONBOARD_DOCTOR_EXPIRY_SECONDS, ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN,
+    ONBOARD_DOCTOR_PASSWORD_EXPIRY_SECONDS, DOCTOR_PORTAL_URL
+} from '../config/env.config';
 import { onboardUploadFile } from './uploadImage.controller';
 import { getPasswordHash } from '../shared/utils/auth-utils';
 
@@ -21,6 +24,7 @@ export const handleDoctorOnboardBasicFormRender = async (
             name: item.name,
             id: item.id,
         }));
+        const loginURL = DOCTOR_PORTAL_URL;
         const specializations = SPECIALIZATIONS;
         res.render('doctor-onboard-basic-form', {
             locals: {
@@ -40,6 +44,11 @@ export const handleDoctorOnboardBasicFormRender = async (
                 nation: '',
                 pincode: '',
                 avgTicketSize: '',
+                loginURL,
+                latitude: '',
+                longitude: '',
+                mapUrl: '',
+                imaNo: '',
             },
         });
     } catch (ex) {
@@ -62,8 +71,13 @@ export const handleDoctorOnboardBasicFormSubmit = async (
         city,
         nation,
         pincode,
-        avgTicketSize
+        avgTicketSize,
+        latitude,
+        longitude,
+        mapUrl,
+        imaNo
     } = req.body;
+    const loginURL = DOCTOR_PORTAL_URL;
     const email = req.body.emailId;
     const phoneNumber = req.body.mobileNumber;
     const state = req.body.state[1];
@@ -85,7 +99,11 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                 email,
                 phoneNumber,
                 avgTicketSize,
-                status
+                status,
+                latitude,
+                longitude,
+                mapUrl,
+                imaNo
             });
             if (onboardData) {
                 res.render('doctor-onboard-basic-form', {
@@ -106,6 +124,11 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                         nation: '',
                         pincode: '',
                         avgTicketSize: '',
+                        loginURL,
+                        latitude: '',
+                        longitude: '',
+                        mapUrl: '',
+                        imaNo: ''
                     },
                 });
             } else {
@@ -128,6 +151,11 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                         nation: '',
                         pincode: '',
                         avgTicketSize: '',
+                        loginURL,
+                        latitude: '',
+                        longitude: '',
+                        mapUrl: '',
+                        imaNo: '',
                     },
                 });
             }
@@ -158,6 +186,11 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                     nation: '',
                     pincode: '',
                     avgTicketSize: '',
+                    loginURL,
+                    latitude: '',
+                    longitude: '',
+                    mapUrl: '',
+                    imaNo: '',
                 },
             });
         }
@@ -203,6 +236,7 @@ export const handleDoctorOnboardAdvanceFormRender = async (
     next: NextFunction
 ) => {
     try {
+        const loginURL = DOCTOR_PORTAL_URL;
         res.render('doctor-onboard-advance-form', {
             locals: {
                 successMessage: '',
@@ -213,6 +247,8 @@ export const handleDoctorOnboardAdvanceFormRender = async (
                 shopAct: '',
                 panCard: '',
                 ifscCode: '',
+                loginURL,
+                upiId: '',
             }
         });
     }
@@ -227,8 +263,9 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
     next: NextFunction
 ) => {
     try {
-        const { ifscCode, panCard, shopAct, registrationNumber, accountNumber } = req.body;
+        const { ifscCode, panCard, shopAct, registrationNumber, accountNumber, upiId } = req.body;
         const { token } = req.params;
+        const loginURL = DOCTOR_PORTAL_URL;
         const secret: JWT.Secret = String(ONBOARD_DOCTOR_ACCESS_TOKEN);
         const options: JWT.SignOptions = {
             algorithm: 'HS256',
@@ -249,6 +286,8 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
                             shopAct: '',
                             panCard: '',
                             ifscCode: '',
+                            loginURL,
+                            upiId: '',
                         }
                     });
                 }
@@ -267,7 +306,8 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
                                 panCardFilePath: uploadResponse?.panCardFilePath,
                                 registrationDetailFilePath: uploadResponse?.registrationFilePath,
                                 shopActFilePath: uploadResponse?.shopActFilePath,
-                                status: ONBOARD_PENDING
+                                status: ONBOARD_PENDING,
+                                upiId,
                             },
                             {
                                 where: {
@@ -286,6 +326,8 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
                             shopAct: '',
                             panCard: '',
                             ifscCode: '',
+                            loginURL,
+                            upiId: '',
                         }
                     });
                 }
@@ -336,13 +378,15 @@ export const handleConfirmDoctor = async (req: Request, res: Response, next: Nex
 
 export const handleSetPasswordRender = async (req: Request, res: Response, next: NextFunction) => {
     try {
+        const loginURL = DOCTOR_PORTAL_URL;
         res.render('account-setup-form', {
             locals: {
                 successMessage: '',
                 linkErrorMessage: '',
                 errorMessage: '',
                 password: '',
-                rePassword: ''
+                rePassword: '',
+                loginURL
             },
         });
     }
@@ -355,6 +399,7 @@ export const handleSubmitSetPassword = async (req: Request, res: Response, next:
     try {
         const { password, rePassword } = req.body;
         const { token } = req.params;
+        const loginURL = DOCTOR_PORTAL_URL;
         let hashedPassword = '';
         const secret: JWT.Secret = String(ONBOARD_DOCTOR_PASSWORD_ACCESS_TOKEN);
         const options: JWT.SignOptions = {
@@ -369,7 +414,8 @@ export const handleSubmitSetPassword = async (req: Request, res: Response, next:
                     linkErrorMessage: 'Invalid password reset link.',
                     errorMessage: '',
                     password: '',
-                    rePassword: ''
+                    rePassword: '',
+                    loginURL
                 },
             });
         }
@@ -383,7 +429,8 @@ export const handleSubmitSetPassword = async (req: Request, res: Response, next:
                             linkErrorMessage,
                             errorMessage: '',
                             password: '',
-                            rePassword: ''
+                            rePassword: '',
+                            loginURL
                         },
                     });
                 }
@@ -398,7 +445,8 @@ export const handleSubmitSetPassword = async (req: Request, res: Response, next:
                                 linkErrorMessage: 'Password do not match.',
                                 errorMessage: '',
                                 password: '',
-                                rePassword: ''
+                                rePassword: '',
+                                loginURL
                             },
                         });
                     }
@@ -421,7 +469,8 @@ export const handleSubmitSetPassword = async (req: Request, res: Response, next:
                                     linkErrorMessage: '',
                                     errorMessage: '',
                                     password: '',
-                                    rePassword: ''
+                                    rePassword: '',
+                                    loginURL
                                 }
                             });
                         }

@@ -57,7 +57,7 @@ export const checkEmailAndPhoneNumberExits = async (typeOfUser: string, email: s
             where: {
                 email
             },
-            raw:true
+            raw: true
         })
     }
     else {
@@ -65,7 +65,7 @@ export const checkEmailAndPhoneNumberExits = async (typeOfUser: string, email: s
             where: {
                 phoneNumber
             },
-            raw:true
+            raw: true
         });
     }
     if (user) {
@@ -112,7 +112,10 @@ export const createUser = async (body: any) => {
         panNumber,
         aadharNumber,
         about,
-        userId
+        userId,
+        latitude,
+        longitude,
+        mapUrl,
     } = body;
 
     let message;
@@ -168,6 +171,9 @@ export const createUser = async (body: any) => {
             aadharNumber: encryptedAadharNumber || '',
             isKycCompleted,
             deleted: false,
+            latitude,
+            longitude,
+            mapUrl,
         });
 
         if (typeOfUser === PATIENT) {
@@ -244,6 +250,9 @@ export const createUser = async (body: any) => {
                 isKycCompleted,
                 panNumber: encryptedPanNumber || '',
                 aadharNumber: encryptedAadharNumber || '',
+                latitude,
+                longitude,
+                mapUrl,
             },
             {
                 where: {
@@ -420,6 +429,9 @@ export const editUser = async (req: any, next: NextFunction) => {
         yearsOfExperience,
         panNumber,
         aadharNumber,
+        latitude,
+        longitude,
+        mapUrl,
     } = req.body;
     try {
         const encryptedPanNumber = panNumber ? await encryptData(panNumber) : '';
@@ -457,6 +469,9 @@ export const editUser = async (req: any, next: NextFunction) => {
                     panNumber: encryptedPanNumber || '',
                     aadharNumber: encryptedAadharNumber || '',
                     isKycCompleted,
+                    latitude,
+                    longitude,
+                    mapUrl,
                 },
                 {
                     where: { userId: loggedInUser },
