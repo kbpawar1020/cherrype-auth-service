@@ -56,3 +56,61 @@ export const addQuickResponseCode = async (
     });
     return res;
 };
+
+const getRegenerateQRCodeLink = (
+    pa: string,
+    pn: string,
+    cu: string,
+    cpReceiverId: string
+): string => `upi://pay?pa=${pa}&pn=${pn}&cu=${cu}&cpReceiverId=${cpReceiverId}`;
+
+export const regenerateQR = async (doctorUpiId: string, doctorName: string, currency: string, doctorId: string) => {
+    const qrCodeLink = getRegenerateQRCodeLink(
+        doctorUpiId,
+        doctorName,
+        currency,
+        doctorId
+    );
+
+    const qrCode = new qr.QRCodeCanvas({
+        width: 300,
+        height: 300,
+        data: encodeURI(qrCodeLink),
+        image: 'https://healthok-public.s3.ap-south-1.amazonaws.com/uploads/healthOk-1670402074755.png',
+        dotsOptions: {
+            color: BLACK,
+            type: 'rounded',
+        },
+        backgroundOptions: {
+            color: LIGHT,
+        },
+        imageOptions: {
+            crossOrigin: 'anonymous',
+            margin: 10,
+            imageSize: 0.4,
+        },
+        cornersDotOptions: {
+            color: BLACK,
+        },
+    });
+    return await qrCode.toBuffer("png");
+}
+
+export const updateRegenerateQuickResponseCode = async (
+    qrCodeLink: any,
+    doctorId: any,
+    qrType: any
+) => {
+    const res = await QuickResponseCode.update({
+        doctorId,
+        qrCodeLink,
+        qrType,
+    },
+    {
+        where: {
+            id: doctorId
+        }
+    }
+    );
+    return res;
+};
