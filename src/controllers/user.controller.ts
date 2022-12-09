@@ -5,6 +5,7 @@ import {
     updateRegenerateQuickResponseCode,
     generateQR,
     regenerateQR,
+    qrImage,
 } from '../services/quick-response-code.service';
 import { getRoleByName } from '../services/role.service';
 import { getDoctorById } from '../services/staff.service';
@@ -77,6 +78,7 @@ export const handleCreateUser = async (
                         doctorId,
                         QR_TYPES.DOCTOR
                     );
+                    await qrImage(doctorUpiId, doctorName, doctorId)
                     res.status(200).json({ userData });
                     return;
                 }
