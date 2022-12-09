@@ -1,11 +1,14 @@
+import { isDevelopment } from "../shared/utils/env-utils";
 const axios = require('axios');
 
 export const sendAuthInitOTPSMS = async (phoneNumber: string, otp: string) => {
-    const message = `Your OTP for registration is ${otp}. Do not share with anyone`;
-    const config = {
-        method: 'get',
-        url: `${process.env.SMS_OTP}/index?key=${process.env.SMS_KEY}&campaign=${process.env.CAMPAIGN}&routeid=${process.env.ROUTE_ID}&type=${process.env.MSG_TYPE}&contacts=${phoneNumber}&senderid=${process.env.SENDER_ID}&msg=${message}&tlv={`,
-
-    };
-    return await axios(config);
+    const isDev = isDevelopment();
+    if (!isDev) {
+        const message = `Your OTP for registration is ${otp}. Do not share with anyone`;
+        const config = {
+            method: 'get',
+            url: `${process.env.SMS_OTP}/index?key=${process.env.SMS_KEY}&campaign=${process.env.CAMPAIGN}&routeid=${process.env.ROUTE_ID}&type=${process.env.MSG_TYPE}&contacts=${phoneNumber}&senderid=${process.env.SENDER_ID}&msg=${message}&tlv={`,
+        };
+        return await axios(config);
+    }
 };

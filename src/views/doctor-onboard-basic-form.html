@@ -108,9 +108,12 @@
                         <label style=" z-index: 9;">Mobile Number<span class="mandetory-field">*</span></label>
                         <input type="tel" id="mobileNumber" class="form-control input-lg"
                             style="font-size: 14px; padding-right: 20px;" placeholder="Enter Mobile Number"
-                            autocomplete="off" data-intl-tel-input-id="0" minlength="10" name="mobileNumber"
+                            autocomplete="off" data-intl-tel-input-id="0" minlength="13" name="mobileNumber"
                             maxlength="13" title="Enter correct mobile number"
-                            onkeypress="return /[0-9+]/i.test(event.key)" required />
+                            onkeypress="return /[0-9+]/i.test(event.key)" 
+                            required 
+                            oninvalid="this.setCustomValidity('Please enter valid mobile number with country code')"
+                            oninput="this.setCustomValidity('')" />
                     </div>
                 </div>
                 <div class="flex">
@@ -168,8 +171,9 @@
                     </div>
                     <div class="form-group">
                         <label>Pin Code<span class="mandetory-field">*</span></label>
-                        <input type="number" id="pincode" class="form-control input-lg" placeholder="Enter Pin Code"
-                            onKeyPress="if(this.value.length>5) return false" name="pincode" value="${pincode}"
+                        <input type="text" id="pincode" class="form-control input-lg" placeholder="Enter Pin Code"
+                            name="pincode" value="${pincode}" pattern="[^0-9]"
+                            oninput="this.value = this.value.replace(/[^0-9,.;'&/.() ]|^ /g,'')" minlength="6"
                             required />
                     </div>
                 </div>
@@ -299,7 +303,7 @@
             }
         });
         $('#pincode').on('keypress', function (e) {
-            if (e.which == 48 && e.target.value.length < 1) {
+            if (e.which == 48 && e.target.value.length < 1 || this.value.length > 5) {
                 return false;
             }
         });

@@ -1,3 +1,10 @@
 import { NODE_ENV } from '../../config/env.config';
 
-export const isDevelopment = () => NODE_ENV === 'development';
+export const isDevelopment = () => {
+    if (NODE_ENV === 'development') {
+        return true;
+    }
+    else {
+        return false;
+    }
+}
