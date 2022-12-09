@@ -4,7 +4,7 @@ export const isDevelopment = () => {
     if (NODE_ENV === 'development') {
         return true;
     }
-    else {
-        return false;
-    }
+
+    return false;
+    
 }
