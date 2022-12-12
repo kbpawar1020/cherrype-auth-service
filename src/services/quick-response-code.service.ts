@@ -177,9 +177,7 @@ export const getQrCode = async (doctorId: any) => {
         }
     })
     return data;
-
 }
-
 
 const getRegenerateQRCodeLink = (
     pa: string,
@@ -238,7 +236,5 @@ export const updateRegenerateQuickResponseCode = async (
         }
     }
     );
-    console.log("----------------res", res);
-
     return res;
 };
