@@ -4,8 +4,7 @@ const axios = require('axios');
 /* eslint-disable consistent-return */
 export const sendAuthInitOTPSMS = async (phoneNumber: string, otp: string) => {
     const isDev = isDevelopment();
-    if (!isDev) {
-        console.log("Inside Sent OTP with OTP:-",otp); 
+    if (!isDev) { 
         const message = `Your OTP for registration is ${otp}. Do not share with anyone`;
         const config = {
             method: 'get',
@@ -13,5 +12,4 @@ export const sendAuthInitOTPSMS = async (phoneNumber: string, otp: string) => {
         };
         return await axios(config);
     }
-    console.log("Outside without Sent OTP");
 };
