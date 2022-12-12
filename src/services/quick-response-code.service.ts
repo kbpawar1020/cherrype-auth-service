@@ -169,16 +169,6 @@ export const addQuickResponseCode = async (
     return res;
 };
 
-
-export const getQrCode = async (doctorId: any) => {
-    const data = await QuickResponseCode.findOne({
-        where: {
-            id: doctorId
-        }
-    })
-    return data;
-}
-
 const getRegenerateQRCodeLink = (
     pa: string,
     pn: string,
