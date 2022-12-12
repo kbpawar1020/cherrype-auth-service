@@ -1,6 +1,8 @@
-const axios = require('axios');
 import { isDevelopment } from '../shared/utils/env-utils';
 
+const axios = require('axios');
+
+/* eslint-disable consistent-return */
 export const sendAuthInitOTPSMS = async (phoneNumber: string, otp: string) => {
     const isDev = isDevelopment();
     if (!isDev) {
