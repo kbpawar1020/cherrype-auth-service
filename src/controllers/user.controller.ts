@@ -78,7 +78,6 @@ export const handleCreateUser = async (
                         doctorId,
                         QR_TYPES.DOCTOR
                     );
-                    await qrImage(doctorUpiId, doctorName, doctorId)
                     res.status(200).json({ userData });
                     return;
                 }
