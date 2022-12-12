@@ -24,4 +24,10 @@ export const {
     TWILIO_AUTH_TOKEN,
     TWILIO_PHONE_NUMBER,
     BOOKING_SERVICE_URL,
+    SMS_OTP,
+    SMS_KEY,
+    CAMPAIGN,
+    ROUTE_ID,
+    MSG_TYPE,
+    SENDER_ID
 } = process.env;
