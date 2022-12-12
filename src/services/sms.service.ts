@@ -1,19 +1,16 @@
-import twilio from 'twilio';
-import {
-    TWILIO_ACCOUNT_SID,
-    TWILIO_AUTH_TOKEN,
-    TWILIO_PHONE_NUMBER,
-} from '../config/env.config';
 import { isDevelopment } from '../shared/utils/env-utils';
 
+const axios = require('axios');
+
+/* eslint-disable consistent-return */
 export const sendAuthInitOTPSMS = async (phoneNumber: string, otp: string) => {
-    if (!isDevelopment()) {
-        const message = `<#> ${otp} is your One Time Password(OTP) for verification at TestApp. Ref: NBa0gyxsT9W`;
-        const client = twilio(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN);
-        await client.messages.create({
-            body: message,
-            from: TWILIO_PHONE_NUMBER,
-            to: phoneNumber,
-        });
+    const isDev = isDevelopment();
+    if (!isDev) {
+        const message = `Your OTP for registration is ${otp}. Do not share with anyone`;
+        const config = {
+            method: 'get',
+            url: `${process.env.SMS_OTP}/index?key=${process.env.SMS_KEY}&campaign=${process.env.CAMPAIGN}&routeid=${process.env.ROUTE_ID}&type=${process.env.MSG_TYPE}&contacts=${phoneNumber}&senderid=${process.env.SENDER_ID}&msg=${message}&tlv={`,
+        };
+        return await axios(config);
     }
 };
