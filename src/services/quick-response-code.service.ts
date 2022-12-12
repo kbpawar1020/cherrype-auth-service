@@ -47,7 +47,7 @@ export const generateQR = async (doctorUpiId: string, doctorName: string, curren
 
 export const qrImage = async (doctorUpiId: string, doctorName: string, doctorId: string) => {
     const qrCodePng = nodeHtmlToImage({
-        output: './image.png',
+        output: './qrcode.png',
         html: `<!DOCTYPE html>
     <html>
       <head>
@@ -148,8 +148,12 @@ export const qrImage = async (doctorUpiId: string, doctorName: string, doctorId:
         </div>
     </body> 
     </html>`
+    }).then((qrCodeImage: any) => {
+        const b64 = Buffer.from(qrCodeImage).toString('base64')
+        const mimeType = 'image/png';
+        return (`<img src="data:${mimeType};base64,${b64}"/>`);
     })
-    return await qrCodePng
+    return qrCodePng
 }
 
 export const addQuickResponseCode = async (
@@ -209,10 +213,12 @@ export const updateRegenerateQuickResponseCode = async (
     doctorId: any,
     qrType: any
 ) => {
+
     const res = await QuickResponseCode.update({
         doctorId,
         qrCodeLink,
         qrType,
+
     },
     {
         where: {

@@ -8,10 +8,12 @@ import {
     handleGetUserDetails,
     handleGetAdminList,
     handleRegenerateQrCode,
+    handleGetQrCode,
 } from '../controllers/user.controller';
 import {
     ADMIN_ROUTE,
     EMPTY_ROUTE,
+    GET_QR_ROUTE,
     ID_ROUTE,
     NAME_ROUTE,
     QR_ROUTE,
@@ -27,5 +29,6 @@ userRouter.put(ID_ROUTE, handleDeleteUser);
 userRouter.put(EMPTY_ROUTE, handleEditUser);
 userRouter.post(NAME_ROUTE, handleGetUserDetails);
 userRouter.post(QR_ROUTE, handleRegenerateQrCode);
+userRouter.get(GET_QR_ROUTE, handleGetQrCode);
 
 export default userRouter;
