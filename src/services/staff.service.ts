@@ -272,3 +272,4 @@ export const getRecentDoctorList = async (
         limit: pageSize
     })
 }
+
