@@ -27,6 +27,9 @@ const DoctorModel = (sequelize: Sequelize, _Sequelize: any) => {
         pgAccountId: {
             type: DataTypes.STRING,
         },
+        upiId: {
+            type: DataTypes.STRING,
+        },
         ...auditColumns,
     });
     return Doctor;
