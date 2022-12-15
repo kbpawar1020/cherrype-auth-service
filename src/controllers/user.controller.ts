@@ -3,8 +3,12 @@ import { uploadQuickResponseCodeToS3 } from '../services/aws.service';
 import {
     addQuickResponseCode,
     generateQR,
+    qrImage,
+    regenerateQR,
+    updateRegenerateQuickResponseCode,
 } from '../services/quick-response-code.service';
 import { getRoleByName } from '../services/role.service';
+import { getDoctorById } from '../services/staff.service';
 import {
     createUser,
     deleteUser,
@@ -23,13 +27,21 @@ export const handleCreateUser = async (
     next: NextFunction
 ) => {
     try {
-        const { roleId, typeOfUser, email, phoneNumber, userId } = req.body;
-        const isEmailAndPhoneNumberExits = !userId ? await checkEmailAndPhoneNumberExits(typeOfUser, email, phoneNumber) : false
-        if (isEmailAndPhoneNumberExits) {
-            res.status(500).json({
-                status: false,
-                message: typeOfUser !== PATIENT ? "Email already exits" : "PhoneNumber already exits"
-            })
+        const { roleId, typeOfUser, email, phoneNumber, userId, appointmentCreation } = req.body;
+        const isEmailAndPhoneNumberExits = !userId ? await checkEmailAndPhoneNumberExits(typeOfUser, email, phoneNumber) : { user: null, status: false }
+        if (isEmailAndPhoneNumberExits.status) {
+            if (appointmentCreation) {
+                res.status(200).json({
+                    status: false,
+                    message: typeOfUser !== PATIENT ? "Email already exits" : "PhoneNumber already exits",
+                    patientId: isEmailAndPhoneNumberExits?.user?.id
+                })
+            } else {
+                res.status(500).json({
+                    status: false,
+                    message: typeOfUser !== PATIENT ? "Email already exits" : "PhoneNumber already exits",
+                })
+            }
         } else {
             const userData = await createUser(req.body);
             if (userData?.data?.length > 0 && userData?.data[0] === 1) {
@@ -47,8 +59,14 @@ export const handleCreateUser = async (
                 res.status(200).json(userData);
                 return;
             }
+            const doctorUpiId = userData.doctor?.dataValues?.upiId
+            const doctorfirstName = userData?.data?.dataValues?.firstName
+            const doctorLastName = userData?.data?.dataValues?.lastName
+            const doctorName = `${doctorfirstName} ${doctorLastName}`
             const doctorId = userData?.data?.dataValues?.id;
-            const qrCodeBuffer = await generateQR(JSON.stringify({ doctorId }));
+            const currency = 'INR';
+            const qrCodeBuffer = await generateQR(doctorUpiId, doctorName, currency, doctorId);
+
             if (qrCodeBuffer) {
                 const s3UploadResponse = await uploadQuickResponseCodeToS3(
                     `QR-${doctorId}`,
@@ -153,3 +171,58 @@ export const handleGetAdminList = async (
     }
 };
 
+export const handleGetQrCode = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const { id } = req.params;
+        const data = await getDoctorById(id)
+        const doctorUpiId = data.doctor?.dataValues?.upiId
+        const doctorfirstName = data?.dataValues?.firstName
+        const doctorLastName = data?.dataValues?.lastName
+        const doctorName = `${doctorfirstName} ${doctorLastName}`
+        const doctorId = id;
+        const qrCode = await qrImage(doctorUpiId, doctorName, doctorId)
+        res.status(200).json({ qrCode })
+    } catch (ex) {
+        next(ex);
+    }
+}
+
+export const handleRegenerateQrCode = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const { id } = req.params;
+        const data = await getDoctorById(id);
+        const doctorUpiId = data.doctor?.dataValues?.upiId
+        const doctorfirstName = data?.dataValues?.firstName
+        const doctorLastName = data?.dataValues?.lastName
+        const doctorName = `${doctorfirstName} ${doctorLastName}`
+        const doctorId = id;
+        const currency = 'INR';
+
+        const qrCodeBuffer = await regenerateQR(doctorUpiId, doctorName, currency, doctorId);
+
+        if (qrCodeBuffer) {
+            const s3UploadResponse = await uploadQuickResponseCodeToS3(
+                `QR-${doctorId}`,
+                qrCodeBuffer
+            );
+            if (s3UploadResponse?.Location) {
+                await updateRegenerateQuickResponseCode(
+                    s3UploadResponse.Location,
+                    doctorId,
+                    QR_TYPES.DOCTOR
+                );
+            }
+        }
+        res.status(200).json({ message: 'QR Code Updated Successfully' });
+    } catch (ex) {
+        next(ex);
+    }
+}

@@ -103,12 +103,18 @@ export const OnboardConfirmDoctor = async (pgKeyId: string, pgKeySecrete: string
         gender: '', profilePicture: '',
         dob: '', maritalStatus: '',
         emergencyContact: '',
-        middle: '', password: '', pinCode: 0, bloodGroup: '', height: '', weight: '', yearsOfExperience: '', imaNo: '',
-        consultationFee: 0.0, followUpFee: 0.0, panNumber: '', aadharNumber: '', about: ' ',
+        middle: '', password: '', bloodGroup: '', height: '', weight: '', yearsOfExperience: '',
+        consultationFee: 0.0, followUpFee: 0.0, pinCode: onboard?.pincode, panNumber: onboard?.panCard, aadharNumber: '', about: '',
     }
     const doctorData = await createUser(onboardPayload);
     const doctorId = doctorData?.data?.dataValues?.id;
-    const qrCodeBuffer = await generateQR(JSON.stringify({ doctorId }));
+    const doctorUpiId = doctorData.doctor?.dataValues?.upiId
+    const doctorfirstName = doctorData?.data?.dataValues?.firstName
+    const doctorLastName = doctorData?.data?.dataValues?.lastName
+    const doctorName = `${doctorfirstName} ${doctorLastName}`
+    const currency = 'INR';
+
+    const qrCodeBuffer = await generateQR(doctorUpiId, doctorName, currency, doctorId);
     if (qrCodeBuffer) {
         const s3UploadResponse = await uploadQuickResponseCodeToS3(
             `QR-${doctorId}`,
@@ -131,4 +137,16 @@ export const OnboardConfirmDoctor = async (pgKeyId: string, pgKeySecrete: string
             where: { id }
         }
     )
+}
+
+export const checkEmailExistInOnboarding = async (email: string) => {
+    const user = await OnboardDoctorModel.findOne({
+        where: {
+            email
+        }
+    })
+    if (user) {
+        return true
+    }
+    return false;
 }

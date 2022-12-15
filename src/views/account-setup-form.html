@@ -70,7 +70,7 @@
             `
             <div class="password-reset-success-message">${successMessage}</div>
             <div class="flex justify-evenly">
-                <p><a href="https://portal-dev.cherrype.com/auth/signin" style="font-weight: bold; ">login here</a>
+                <p><a href="${loginURL}" style="font-weight: bold; ">login here</a>
                 </p>
             </div>
             `
@@ -106,8 +106,7 @@
                     <button type="submit" id="submit_button" class="btn btn-primary" disabled>Confirm</button>
                 </div><br><br>
                 <div class="login-link">
-                    <p>Already have an account ? <a href="https://portal-dev.cherrype.com/auth/signin"
-                            style="font-weight: bold; ">login here</a>
+                    <p>Already have an account ? <a href="${loginURL}" style="font-weight: bold; ">login here</a>
                     </p>
                 </div>
             </form>

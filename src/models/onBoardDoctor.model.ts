@@ -81,6 +81,21 @@ const OnboardDoctorModel = (sequelize: Sequelize, _Sequelize: any) => {
         status: {
             type: DataTypes.STRING,
         },
+        latitude: {
+            type: DataTypes.STRING,
+        },
+        longitude: {
+            type: DataTypes.STRING,
+        },
+        upiId: {
+            type: DataTypes.STRING,
+        },
+        mapUrl: {
+            type: DataTypes.STRING,
+        },
+        imaNo: {
+            type: DataTypes.STRING,
+        },
         ...auditColumns,
     });
     return OnboardDoctor;
