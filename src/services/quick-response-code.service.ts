@@ -102,7 +102,10 @@ export const qrImage = async (doctorUpiId: string, doctorName: string, doctorId:
                 width: 100%;
                 align-items: center;
             }
-    
+
+            .doctor-name {
+                text-transform: uppercase;
+            }
             .container {
                 padding: 2px 16px;
             }
@@ -115,7 +118,7 @@ export const qrImage = async (doctorUpiId: string, doctorName: string, doctorId:
                 <div style="display:flex; justify-content: center;">
                     <div>
                         <div style="width:100%;">
-                            <h1><b>DR. ${doctorName}</b></h1>
+                            <h1><b> <div class="doctor-name">DR. ${doctorName}</div></b></h1>
 
                             <img src = "https://healthok-public.s3.ap-south-1.amazonaws.com/QRCode/QR-${doctorId}.png
                             "width="300px" height="300px" align-item: center>
