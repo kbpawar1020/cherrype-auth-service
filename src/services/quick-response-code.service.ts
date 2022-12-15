@@ -47,7 +47,6 @@ export const generateQR = async (doctorUpiId: string, doctorName: string, curren
 
 export const qrImage = async (doctorUpiId: string, doctorName: string, doctorId: string) => {
     const qrCodePng = nodeHtmlToImage({
-        output: './qrcode.png',
         html: `<!DOCTYPE html>
     <html>
       <head>
@@ -57,6 +56,11 @@ export const qrImage = async (doctorUpiId: string, doctorName: string, doctorId:
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
         <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
         <style>
+        body { 
+            width: 450px; 
+            height: 620px; 
+            border-radius: 40px;
+        }
             img {
                 display: block;
                 margin-left: auto;
@@ -66,10 +70,11 @@ export const qrImage = async (doctorUpiId: string, doctorName: string, doctorId:
     
             h1 {
                 text-align: center;
-                margin-bottom: 20px;
                 font-size: 2.5vw;
                 background-color: aliceblue;
                 padding: 20px;
+                margin-top:30px;
+                margin-bottom: 5px;
             }
     
             h2 {
@@ -88,6 +93,7 @@ export const qrImage = async (doctorUpiId: string, doctorName: string, doctorId:
     
             .grid-item {
                 text-align: center;
+                margin-bottom: 20px;
             }
     
             .card {
@@ -109,7 +115,7 @@ export const qrImage = async (doctorUpiId: string, doctorName: string, doctorId:
                 <div style="display:flex; justify-content: center;">
                     <div>
                         <div style="width:100%;">
-                            <h1><b>${doctorName}</b></h1>
+                            <h1><b>DR. ${doctorName}</b></h1>
 
                             <img src = "https://healthok-public.s3.ap-south-1.amazonaws.com/QRCode/QR-${doctorId}.png
                             "width="300px" height="300px" align-item: center>
@@ -127,8 +133,8 @@ export const qrImage = async (doctorUpiId: string, doctorName: string, doctorId:
                                 alt="G-pay" width="70px">
                         </div>
                         <div class="grid-item">
-                            <img src="https://healthok-public.s3.ap-south-1.amazonaws.com/uploads/healthOk-1670500947704.png"
-                                alt="phone-pe" height="25px" width="100px">
+                            <img src="https://healthok-public.s3.ap-south-1.amazonaws.com/uploads/healthOk-1671096961321.png"
+                                alt="phone-pe" width="100px">
                         </div>
                         <div class="grid-item">
                             <img src="https://healthok-public.s3.ap-south-1.amazonaws.com/uploads/healthOk-1670500797051.png"
@@ -150,8 +156,7 @@ export const qrImage = async (doctorUpiId: string, doctorName: string, doctorId:
     </html>`
     }).then((qrCodeImage: any) => {
         const b64 = Buffer.from(qrCodeImage).toString('base64')
-        const mimeType = 'image/png';
-        return (`<img src="data:${mimeType};base64,${b64}"/>`);
+        return b64;
     })
     return qrCodePng
 }
@@ -220,11 +225,11 @@ export const updateRegenerateQuickResponseCode = async (
         qrType,
 
     },
-    {
-        where: {
-            id: doctorId
+        {
+            where: {
+                id: doctorId
+            }
         }
-    }
     );
     return res;
 };
