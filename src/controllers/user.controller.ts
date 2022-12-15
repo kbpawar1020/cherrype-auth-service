@@ -105,7 +105,8 @@ export const handleGetQrCode = async (
         const doctorName = `${doctorfirstName} ${doctorLastName}`
         const doctorId = id;
         const qrCode = await qrImage(doctorUpiId, doctorName, doctorId)
-        res.status(200).json({ qrCode })
+        res.setHeader('Content-Type', 'application/png')
+        res.status(200).send({ qrCode })
     } catch (ex) {
         next(ex);
     }
