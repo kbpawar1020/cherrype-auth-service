@@ -192,27 +192,6 @@ export const handleGetAdminList = async (
     }
 };
 
-export const handleGetQrCode = async (
-    req: Request,
-    res: Response,
-    next: NextFunction
-) => {
-    try {
-        const { id } = req.params;
-        const data = await getDoctorById(id)
-        const doctorUpiId = data.doctor?.dataValues?.upiId
-        const doctorfirstName = data?.dataValues?.firstName
-        const doctorLastName = data?.dataValues?.lastName
-        const doctorName = `${doctorfirstName} ${doctorLastName}`
-        const doctorId = id;
-        const qrCode = await qrImage(doctorUpiId, doctorName, doctorId)
-        res.setHeader('Content-Type', 'application/png')
-        res.status(200).json({ qrCode })
-    } catch (ex) {
-        next(ex);
-    }
-}
-
 export const handleRegenerateQrCode = async (
     req: Request,
     res: Response,
