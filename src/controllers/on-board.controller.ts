@@ -75,12 +75,12 @@ export const handleDoctorOnboardBasicFormSubmit = async (
         latitude,
         longitude,
         mapUrl,
-        imaNo
+        imaNo,
+        state
     } = req.body;
     const loginURL = DOCTOR_PORTAL_URL;
     const email = req.body.emailId;
     const phoneNumber = req.body.mobileNumber;
-    const state = req.body.state[1];
     try {
         const status = RECEIVED;
         const isEmailOrPhoneExist = await checkEmailExistInOnboarding(email);

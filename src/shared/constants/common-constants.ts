@@ -38,6 +38,7 @@ export const SPECIALIZATIONS = [
     "Psychiatrist",    
     "Radiologist",
     "Surgeon",
+    "General Physician"
 ];
 
 export const PENDING = 'PENDING';
