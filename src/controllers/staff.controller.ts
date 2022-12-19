@@ -20,7 +20,7 @@ export const getStaffDetails = async (
         const roleType = String(req.query.roleType);
         const data = await getStaff(roleType, pageSize, pageNumber, Boolean(topFiveRatedFlag));
         // console.log(data);
-
+    /* eslint-disable no-await-in-loop */
         for (let i = 0; i < data?.rows.length; i++) {
             const doctorId = data?.rows[i]?.id;
             const timeslot = await getAllTimeSlotsByDoctorId(doctorId, req.headers.authorization!)

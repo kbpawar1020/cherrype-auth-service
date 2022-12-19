@@ -7,7 +7,6 @@ import {
     RECEPTIONIST,
     PRACTICESTAFF,
 } from '../shared/constants/common-constants';
-import { getAllTimeSlotsByDoctorId } from './booking-service.service';
 import { getDoctorTotalRating } from './review.service';
 import { getRoleByName } from './role.service';
 
@@ -191,9 +190,9 @@ export const getDoctorBasedOnFilter = async (searchKey: string) => {
                             Sequelize.col("userDetail.city"), " ",
                             Sequelize.col("userDetail.state"), " ",
                             Sequelize.col("userDetail.country")),
-                            {
-                                [Op.iLike]: `%${searchKey}%`
-                            }),
+                        {
+                            [Op.iLike]: `%${searchKey}%`
+                        }),
                     ],
                 },
             ],

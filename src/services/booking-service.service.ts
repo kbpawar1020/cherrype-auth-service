@@ -25,7 +25,7 @@ export const getHospitalById = async (hospitalId: any, authorizationToken: strin
 }
 
 export const getAllTimeSlotsByDoctorId = async (doctorId: any, authorizationToken: string) => {
-    var config = {
+    const config = {
         method: 'get',
         url: `${process.env.BOOKING_SERVICE_URL}/timeslot/doctor/${doctorId}/all`,
         headers: {
