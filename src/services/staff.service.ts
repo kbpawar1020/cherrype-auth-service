@@ -7,6 +7,7 @@ import {
     RECEPTIONIST,
     PRACTICESTAFF,
 } from '../shared/constants/common-constants';
+import { getAllTimeSlotsByDoctorId } from './booking-service.service';
 import { getDoctorTotalRating } from './review.service';
 import { getRoleByName } from './role.service';
 
@@ -95,6 +96,7 @@ export const getStaff = async (
                 },
             ],
         });
+        return data;
     }
 
     /* eslint-disable no-await-in-loop */
@@ -134,7 +136,6 @@ export const getDoctorById = async (id: any) => {
             },
         ],
     });
-
     if (data && data.staff) {
         data.staff.avgRating = (await getDoctorTotalRating(data?.id)).avgRating
     }
@@ -190,9 +191,9 @@ export const getDoctorBasedOnFilter = async (searchKey: string) => {
                             Sequelize.col("userDetail.city"), " ",
                             Sequelize.col("userDetail.state"), " ",
                             Sequelize.col("userDetail.country")),
-                        {
-                            [Op.iLike]: `%${searchKey}%`
-                        }),
+                            {
+                                [Op.iLike]: `%${searchKey}%`
+                            }),
                     ],
                 },
             ],
