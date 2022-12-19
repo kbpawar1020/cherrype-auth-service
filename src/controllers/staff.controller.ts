@@ -18,7 +18,7 @@ export const getStaffDetails = async (
         const pageNumber = Number(req.query.pageNumber) || 1;
         const topFiveRatedFlag = req.query.topFiveRatedFlag || false
         const roleType = String(req.query.roleType);
-        const data = await getStaff(roleType, pageSize, pageNumber);
+        const data = await getStaff(roleType, pageSize, pageNumber, Boolean(topFiveRatedFlag));
         // console.log(data);
 
         for (let i = 0; i < data?.rows.length; i++) {
