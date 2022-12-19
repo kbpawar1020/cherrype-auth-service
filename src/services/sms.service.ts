@@ -1,10 +1,11 @@
-import { isDevelopment } from "../shared/utils/env-utils";
+import { isDevelopment } from '../shared/utils/env-utils';
 
 const axios = require('axios');
+
 /* eslint-disable consistent-return */
 export const sendAuthInitOTPSMS = async (phoneNumber: string, otp: string) => {
     const isDev = isDevelopment();
-    if (!isDev) { 
+    if (!isDev) {
         const message = `Your OTP for registration is ${otp}. Do not share with anyone`;
         const config = {
             method: 'get',

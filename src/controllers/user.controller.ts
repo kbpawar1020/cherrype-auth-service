@@ -2,10 +2,10 @@ import { NextFunction, Request, Response } from 'express';
 import { uploadQuickResponseCodeToS3 } from '../services/aws.service';
 import {
     addQuickResponseCode,
-    updateRegenerateQuickResponseCode,
     generateQR,
-    regenerateQR,
     qrImage,
+    regenerateQR,
+    updateRegenerateQuickResponseCode,
 } from '../services/quick-response-code.service';
 import { getRoleByName } from '../services/role.service';
 import { getDoctorById } from '../services/staff.service';
