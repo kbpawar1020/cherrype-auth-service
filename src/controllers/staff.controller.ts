@@ -19,25 +19,18 @@ export const getStaffDetails = async (
         const topFiveRatedFlag = req.query.topFiveRatedFlag || false
         const roleType = String(req.query.roleType);
         const data = await getStaff(roleType, pageSize, pageNumber, Boolean(topFiveRatedFlag));
-        // console.log(data);
-        /* eslint-disable no-await-in-loop */
-        for (let i = 0; i < data?.rows.length; i++) {
-            const doctorId = data?.rows[i]?.id;
-            const timeslot = await getAllTimeSlotsByDoctorId(doctorId, req.headers.authorization!)
-            if (timeslot.doctorId !== null) {
-                timeslot.data.isPracticeTimeAvilable = true;
-            } else {
-                timeslot.data[i].isPracticeTimeAvilable = false;
-            }
-            for (let t = 0; t < timeslot.data.data.length; t++) {
-                console.log("timeslot-id------>>>>>>", timeslot?.data.data[t].isPracticeTimeAvilable);
-            }
-            // console.log("timeslot",timeslot);
 
-            // console.log(" timeslot.isPracticeTimeAvilable", timeslot.data.isPracticeTimeAvilable = true);
-
-            // console.log("element------------", doctorId);
-        }
+        const practiceTimeSavedDoctorsResponse = await getAllTimeSlotsByDoctorId(req.headers.authorization!)
+        const practiceTimeSavedDoctors = practiceTimeSavedDoctorsResponse.data.data;
+        const doctorsHavePracticeTime: any = [];
+        data.rows.forEach((element: any) => {
+            const doctor = practiceTimeSavedDoctors.find((ptd: any) => ptd.doctorId === element.id);
+            if (doctor) {
+                doctorsHavePracticeTime.push(element);
+            }
+        });
+        data.rows = doctorsHavePracticeTime;
+        data.count = doctorsHavePracticeTime.length;
         res.status(200).json({ data });
     } catch (ex) {
         next(ex);
