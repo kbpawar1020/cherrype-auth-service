@@ -95,6 +95,7 @@ export const getStaff = async (
                 },
             ],
         });
+        return data;
     }
 
     /* eslint-disable no-await-in-loop */
@@ -134,7 +135,6 @@ export const getDoctorById = async (id: any) => {
             },
         ],
     });
-
     if (data && data.staff) {
         data.staff.avgRating = (await getDoctorTotalRating(data?.id)).avgRating
     }
