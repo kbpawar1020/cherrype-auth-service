@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import { getAllTimeSlotsByDoctorId } from '../services/booking-service.service';
+// import { getAllTimeSlotsByDoctorId } from '../services/booking-service.service';
 import {
     getStaff,
     getDoctorBasedOnFilter,
