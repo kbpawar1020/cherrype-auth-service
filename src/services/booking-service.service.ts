@@ -23,3 +23,14 @@ export const getHospitalById = async (hospitalId: any, authorizationToken: strin
 
     return await axios(config);
 }
+
+export const getAllTimeSlotsByDoctorId = async (authorizationToken: string) => {
+    const config = {
+        method: 'get',
+        url: `${process.env.BOOKING_SERVICE_URL}/timeslot/`,
+        headers: {
+            Authorization: authorizationToken
+        }
+    };
+    return await axios(config);
+}

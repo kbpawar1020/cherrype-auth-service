@@ -429,6 +429,9 @@ export const editUser = async (req: any, next: NextFunction) => {
         yearsOfExperience,
         panNumber,
         aadharNumber,
+        latitude,
+        longitude,
+        mapUrl,
     } = req.body;
     try {
         const encryptedPanNumber = panNumber ? await encryptData(panNumber) : '';
@@ -466,6 +469,9 @@ export const editUser = async (req: any, next: NextFunction) => {
                     panNumber: encryptedPanNumber || '',
                     aadharNumber: encryptedAadharNumber || '',
                     isKycCompleted,
+                    latitude,
+                    longitude,
+                    mapUrl,
                 },
                 {
                     where: { userId: loggedInUser },

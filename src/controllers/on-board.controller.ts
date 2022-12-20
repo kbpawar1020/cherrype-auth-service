@@ -84,27 +84,51 @@ export const handleDoctorOnboardBasicFormSubmit = async (
     try {
         const status = RECEIVED;
         const isEmailOrPhoneExist = await checkEmailExistInOnboarding(email);
+        let onboardData;
         if (!isEmailOrPhoneExist) {
-            const onboardData = await OnboardDoctorModel.create({
-                firstName,
-                lastName,
-                hospitalId: hospitalList,
-                specialization: specializations,
-                addressLine1: address1,
-                addressLine2: address2,
-                city,
-                state,
-                country: nation,
-                pincode,
-                email,
-                phoneNumber,
-                avgTicketSize,
-                status,
-                latitude,
-                longitude,
-                mapUrl,
-                imaNo
-            });
+            if (hospitalList) {
+                onboardData = await OnboardDoctorModel.create({
+                    firstName,
+                    lastName,
+                    hospitalId: hospitalList || "",
+                    specialization: specializations,
+                    addressLine1: address1,
+                    addressLine2: address2,
+                    city,
+                    state,
+                    country: nation,
+                    pincode,
+                    email,
+                    phoneNumber,
+                    avgTicketSize,
+                    status,
+                    latitude,
+                    longitude,
+                    mapUrl,
+                    imaNo
+                });
+            }
+            else {
+                onboardData = await OnboardDoctorModel.create({
+                    firstName,
+                    lastName,
+                    specialization: specializations,
+                    addressLine1: address1,
+                    addressLine2: address2,
+                    city,
+                    state,
+                    country: nation,
+                    pincode,
+                    email,
+                    phoneNumber,
+                    avgTicketSize,
+                    status,
+                    latitude,
+                    longitude,
+                    mapUrl,
+                    imaNo
+                });
+            }
             if (onboardData) {
                 res.render('doctor-onboard-basic-form', {
                     locals: {
@@ -354,10 +378,12 @@ export const handleGetOnboardDetailsById = async (req: Request, res: Response, n
     try {
         const { id } = req.params;
         const onboardResponse = await getDoctorOnboardDetailsById(id);
-        const hospitals = await getHospitalById(onboardResponse.hospitalId, req.headers.authorization!);
-        const hospitalName = hospitals?.data?.data?.name;
         const onboard = JSON.parse(JSON.stringify(onboardResponse));
-        onboard.hospitalName = hospitalName;
+        if (onboardResponse.hospitalId) {
+            const hospitals = await getHospitalById(onboardResponse.hospitalId, req.headers.authorization!);
+            const hospitalName = hospitals?.data?.data?.name;
+            onboard.hospitalName = hospitalName;
+        }
         res.status(200).json({ data: onboard });
     }
     catch (ex) {

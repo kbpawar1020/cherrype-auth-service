@@ -16,10 +16,11 @@ import SubscribeModel from './subscribe.model';
 import OnboardDoctorModel from './onBoardDoctor.model';
 import PushNotificationModel from './push-notification-token.model';
 import FeedbackModel from './feedback.model';
+import DoctorHospitalModel from './doctor-hospital.model';
 
 const sequelize = new Sequelize(config.DB, config.USER, config.PASSWORD, {
     host: config.HOST,
-    port:config.DB_PORT,
+    port: config.DB_PORT,
     dialect: config.dialect,
     operatorsAliases: <any>0,
     pool: {
@@ -47,7 +48,8 @@ const db = {
     subscribe: SubscribeModel(sequelize, Sequelize),
     onboardDoctor: OnboardDoctorModel(sequelize, Sequelize),
     pushNotification: PushNotificationModel(sequelize, Sequelize),
-    feedback: FeedbackModel(sequelize, Sequelize)
+    feedback: FeedbackModel(sequelize, Sequelize),
+    doctorHospital: DoctorHospitalModel(sequelize, Sequelize)
 };
 
 db.role.belongsToMany(db.permission, { through: db.rolePermission });

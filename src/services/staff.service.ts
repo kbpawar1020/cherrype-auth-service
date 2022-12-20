@@ -1,4 +1,5 @@
 import { Op, WhereOptions } from 'sequelize';
+import { Sequelize } from 'sequelize-typescript';
 import db from '../models';
 import {
     STAFF,
@@ -94,6 +95,7 @@ export const getStaff = async (
                 },
             ],
         });
+        return data;
     }
 
     /* eslint-disable no-await-in-loop */
@@ -133,7 +135,6 @@ export const getDoctorById = async (id: any) => {
             },
         ],
     });
-
     if (data && data.staff) {
         data.staff.avgRating = (await getDoctorTotalRating(data?.id)).avgRating
     }
@@ -180,46 +181,18 @@ export const getDoctorBasedOnFilter = async (searchKey: string) => {
                 },
                 {
                     [Op.or]: [
+                        Sequelize.where(Sequelize.fn("concat",
+                            Sequelize.col("user.firstName"), " ",
+                            Sequelize.col("user.lastName"), " ",
+                            Sequelize.col("staff.specialization"), " ",
+                            Sequelize.col("userDetail.addressLine1"), " ",
+                            Sequelize.col("userDetail.addressLine2"), " ",
+                            Sequelize.col("userDetail.city"), " ",
+                            Sequelize.col("userDetail.state"), " ",
+                            Sequelize.col("userDetail.country")),
                         {
-                            '$userDetail.addressLine1$': {
-                                [Op.iLike]: `%${searchKey}%`,
-                            },
-                        },
-                        {
-                            '$userDetail.addressLine2$': {
-                                [Op.iLike]: `%${searchKey}%`,
-                            },
-                        },
-                        {
-                            '$userDetail.city$': {
-                                [Op.iLike]: `%${searchKey}%`,
-                            },
-                        },
-                        {
-                            '$userDetail.country$': {
-                                [Op.iLike]: `%${searchKey}%`,
-                            },
-                        },
-                        {
-                            '$userDetail.state$': {
-                                [Op.iLike]: `%${searchKey}%`,
-                            },
-                        },
-                        {
-                            '$staff.specialization$': {
-                                [Op.iLike]: `%${searchKey}%`,
-                            },
-                        },
-                        {
-                            '$user.firstName$': {
-                                [Op.iLike]: `%${searchKey}%`,
-                            },
-                        },
-                        {
-                            '$user.lastName$': {
-                                [Op.iLike]: `%${searchKey}%`,
-                            },
-                        },
+                            [Op.iLike]: `%${searchKey}%`
+                        }),
                     ],
                 },
             ],
