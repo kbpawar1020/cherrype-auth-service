@@ -28,6 +28,6 @@ export const getGeoLocationByLatitudeAndLongitude = async (latitude: any, longit
     return { level2 }
 }
 
-export const getNearDoctors = async (latitude: any, longitude: any) => {
-    const doctors = User.findAndCountAll()
-}
+// export const getNearDoctors = async (latitude: any, longitude: any) => {
+//     const doctors = User.findAndCountAll()
+// }
