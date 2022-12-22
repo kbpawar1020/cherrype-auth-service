@@ -1,8 +1,8 @@
 import axios from 'axios';
 import db from '../models';
 
-const User: any = db.user;
-const UserDetail: any = db.userDetail;
+// const User: any = db.user;
+// const UserDetail: any = db.userDetail;
 
 export const getGeoLocationByLatitudeAndLongitude = async (latitude: any, longitude: any) => {
     let level2 = { long_name: "", short_name: "", country: 'IN' };
