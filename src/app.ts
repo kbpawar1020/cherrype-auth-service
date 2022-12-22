@@ -17,6 +17,7 @@ import pushNotificationRouter from './routes/push-notification-token.route';
 import { updateWeeklyKycReminder } from './cron/cron-function'
 import feedbackRouter from './routes/feedback.route';
 import doctorRouter from './routes/doctor.route';
+import locationRouter from './routes/location.route';
 
 const {
     verifyAuth,
@@ -59,6 +60,7 @@ app.use(BASE_ROUTES.ONBOARD_DATA, verifyAuth, onboardDataRouter);
 app.use(BASE_ROUTES.PUSH_NOTIFICATION, pushNotificationRouter);
 app.use(BASE_ROUTES.FEEDBACK, feedbackRouter);
 app.use(BASE_ROUTES.DOCTOR, verifyAuth, doctorRouter);
+app.use(BASE_ROUTES.LOCATION, verifyAuth, locationRouter);
 
 app.use(errorHandler);
 
