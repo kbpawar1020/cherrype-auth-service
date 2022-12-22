@@ -1,5 +1,5 @@
 import axios from 'axios';
-import db from '../models';
+// import db from '../models';
 
 // const User: any = db.user;
 // const UserDetail: any = db.userDetail;
