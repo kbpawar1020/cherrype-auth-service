@@ -21,6 +21,7 @@ export const SET_PASSWORD = '/doctor/setup-account/:token'
 export const QR_ROUTE = '/regenerate/qr-code/:id';
 export const GET_QR_ROUTE = '/get/qrcode/:id';
 export const NEAR = '/near';
+export const ALL = '/all';
 
 export const BASE_ROUTES = {
     HEALTH_CHECK: `${BASE_URL}healthcheck`,
