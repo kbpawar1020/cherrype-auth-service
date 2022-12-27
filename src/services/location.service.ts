@@ -1,8 +1,6 @@
 import axios from 'axios';
-// import db from '../models';
-
-// const User: any = db.user;
-// const UserDetail: any = db.userDetail;
+import db from '../models';
+import { getNearByDoctors } from './query/query';
 
 export const getGeoLocationByLatitudeAndLongitude = async (latitude: any, longitude: any) => {
     let level2 = { long_name: "", short_name: "", country: 'IN' };
@@ -28,6 +26,5 @@ export const getGeoLocationByLatitudeAndLongitude = async (latitude: any, longit
     return { level2 }
 }
 
-// export const getNearDoctors = async (latitude: any, longitude: any) => {
-//     const doctors = User.findAndCountAll()
-// }
+export const getNearDoctors = async (latitude: any, longitude: any) => 
+    db.sequelize.query(getNearByDoctors(longitude, latitude), { type: db.Sequelize.QueryTypes.SELECT })
