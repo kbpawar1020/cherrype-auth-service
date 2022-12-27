@@ -182,6 +182,37 @@
                 document.getElementById("submit_button").disabled = true;
             }
         }
+
+        $('#accountNumber').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                return false;
+            }
+        });
+        $('#ifscCode').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                return false;
+            }
+        });
+        $('#registrationNumber').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                return false;
+            }
+        });
+        $('#panCard').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                return false;
+            }
+        });
+        $('#shopAct').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                return false;
+            }
+        });
+        $('#upiId').on('keypress', function (e) {
+            if (e.which == 32 && e.target.value.length <= 1) {
+                return false;
+            }
+        });
     </script>
     <script>
         const files = document.getElementById("accountFile");
