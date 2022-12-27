@@ -20,6 +20,7 @@ export const ONBOARD_DOCTOR = '/doctor/confirm'
 export const SET_PASSWORD = '/doctor/setup-account/:token'
 export const QR_ROUTE = '/regenerate/qr-code/:id';
 export const GET_QR_ROUTE = '/get/qrcode/:id';
+export const ALL = '/all';
 
 export const BASE_ROUTES = {
     HEALTH_CHECK: `${BASE_URL}healthcheck`,
@@ -34,7 +35,8 @@ export const BASE_ROUTES = {
     ONBOARD: `${BASE_URL}onboard`,
     ONBOARD_DATA: `${BASE_URL}onboard-doctor`,
     PUSH_NOTIFICATION: `${BASE_URL}push-notification`,
-    FEEDBACK: `${BASE_URL}feedback`
+    FEEDBACK: `${BASE_URL}feedback`,
+    LOCATION: `${BASE_URL}location`,
 };
 
 export const ROUTES = {
