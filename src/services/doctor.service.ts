@@ -6,6 +6,7 @@ const User: any = db.user;
 const UserDetail: any = db.userDetail;
 const Staff: any = db.staff;
 const Doctor: any = db.doctor;
+const QuickResponseCode: any = db.quickResponseCode;
 
 export const getAllDoctors = async (
     pageSize: number,
@@ -20,13 +21,18 @@ export const getAllDoctors = async (
             deleted: false,
             include: [
                 {
-                    model: Doctor,
+                    model: Staff,
                 },
                 {
                     model: UserDetail,
                 },
                 {
-                    model: Staff
+                    model: Doctor,
+                    include: [
+                        {
+                            model: QuickResponseCode,
+                        },
+                    ],
                 },
             ],
             offset,
