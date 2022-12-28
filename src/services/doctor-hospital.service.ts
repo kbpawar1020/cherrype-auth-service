@@ -9,7 +9,7 @@ export const getDoctorHospitalByDoctorId = async (filter: WhereOptions) => {
     })
 }
 
-export const createDoctorHospitals = async (body: any) => {
+export const addDoctorsHospital = async (body: any) => {
     const { hospitalId, doctorId } = body
     await DoctorHospital.create({
         hospitalId,

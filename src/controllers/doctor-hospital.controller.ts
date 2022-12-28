@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import { createDoctorHospitals, getDoctorHospitalByDoctorId } from '../services/doctor-hospital.service';
+import { addDoctorsHospital, getDoctorHospitalByDoctorId } from '../services/doctor-hospital.service';
 
 export const handleGetDoctorHospitalByDoctorId = async (
     req: Request,
@@ -15,13 +15,13 @@ export const handleGetDoctorHospitalByDoctorId = async (
     }
 }
 
-export const handleCreateDoctorHospitals = async (
+export const handleAddDoctorsHospital = async (
     req: Request,
     res: Response,
     next: NextFunction
 ) => {
     try {
-        await createDoctorHospitals(req.body)
+        await addDoctorsHospital(req.body)
         res.status(200).json({ message: 'Doctor-Hospitals created successfully' })
     } catch (ex) {
         next(ex);
