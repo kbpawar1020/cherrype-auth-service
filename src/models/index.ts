@@ -30,7 +30,7 @@ const sequelize = new Sequelize(config.DB, config.USER, config.PASSWORD, {
         idle: config.pool.idle,
     },
 });
-const db = {
+const db:any = {
     Sequelize,
     sequelize,
     user: UserModel(sequelize, Sequelize),
