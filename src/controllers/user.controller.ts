@@ -18,6 +18,7 @@ import {
     getUserDetailsByUserIds,
     getAdminList,
     checkEmailAndPhoneNumberExits,
+    editActiveInactiveDoctor,
 } from '../services/user.service';
 import { DOCTOR, PATIENT, QR_TYPES } from '../shared/constants/common-constants';
 
@@ -223,6 +224,21 @@ export const handleRegenerateQrCode = async (
             }
         }
         res.status(200).json({ message: 'QR Code Updated Successfully' });
+    } catch (ex) {
+        next(ex);
+    }
+}
+
+export const handleChangeActiveInactiveDoctor = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const { active } = req.body;
+        const { id } = req.params;
+        const response = await editActiveInactiveDoctor(active, id);
+        res.status(200).json({ data: response, message: 'Updated successfully' });
     } catch (ex) {
         next(ex);
     }
