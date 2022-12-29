@@ -536,7 +536,7 @@ export const getAdminList = async (pageSize: number, pageNumber: number) => {
 };
 
 export const editActiveInactiveDoctor = async (active: boolean, id: string) => {
-    const user = User.update(
+    const user = await User.update(
         {
             active
         },
