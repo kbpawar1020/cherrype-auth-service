@@ -171,8 +171,8 @@ export const createUser = async (body: any) => {
             aadharNumber: encryptedAadharNumber || '',
             isKycCompleted,
             deleted: false,
-            latitude,
-            longitude,
+            latitude: latitude || 0.0,
+            longitude: longitude || 0.0,
             mapUrl,
         });
 
@@ -250,8 +250,8 @@ export const createUser = async (body: any) => {
                 isKycCompleted,
                 panNumber: encryptedPanNumber || '',
                 aadharNumber: encryptedAadharNumber || '',
-                latitude,
-                longitude,
+                latitude: latitude || 0.0,
+                longitude: longitude || 0.0,
                 mapUrl,
             },
             {
@@ -469,8 +469,8 @@ export const editUser = async (req: any, next: NextFunction) => {
                     panNumber: encryptedPanNumber || '',
                     aadharNumber: encryptedAadharNumber || '',
                     isKycCompleted,
-                    latitude,
-                    longitude,
+                    latitude: latitude || 0.0,
+                    longitude: longitude || 0.0,
                     mapUrl,
                 },
                 {
