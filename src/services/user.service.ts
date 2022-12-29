@@ -151,7 +151,7 @@ export const createUser = async (body: any) => {
             password: hashedPassword,
             roleId,
             typeOfUser,
-            active,
+            active: true,
             deleted: false,
         });
         await UserDetail.create({
@@ -535,3 +535,16 @@ export const getAdminList = async (pageSize: number, pageNumber: number) => {
     return adminList;
 };
 
+export const editActiveInactiveDoctor = async (active: boolean, id: string) => {
+    const user = await User.update(
+        {
+            active
+        },
+        {
+            where: {
+                id
+            }
+        }
+    );
+    return user;
+} 
