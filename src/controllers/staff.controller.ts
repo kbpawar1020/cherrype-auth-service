@@ -93,6 +93,17 @@ export const handleGetRecentDoctorList = async (
         const pageSize = Number(req.query.pageSize) || 5;
         const pageNumber = Number(req.query.pageNumber) || 1;
         const data = await getRecentDoctorList(pageSize, pageNumber);
+        const practiceTimeSavedDoctorsResponse = await getAllTimeSlotsByDoctorId(req.headers.authorization!)
+        const practiceTimeSavedDoctors = practiceTimeSavedDoctorsResponse.data.data;
+        const doctorsHavePracticeTime: any = [];
+        data.rows.forEach((element: any) => {
+            const doctor = practiceTimeSavedDoctors.find((ptd: any) => ptd.doctorId === element.id);
+            if (doctor) {
+                doctorsHavePracticeTime.push(element);
+            }
+        });
+        data.rows = doctorsHavePracticeTime;
+        data.count = doctorsHavePracticeTime.length;
         res.status(200).json({ data });
     } catch (ex) {
         next(ex);
