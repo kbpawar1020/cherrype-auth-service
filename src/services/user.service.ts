@@ -151,7 +151,7 @@ export const createUser = async (body: any) => {
             password: hashedPassword,
             roleId,
             typeOfUser,
-            active,
+            active: true,
             deleted: false,
         });
         await UserDetail.create({
