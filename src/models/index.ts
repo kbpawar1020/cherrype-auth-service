@@ -30,7 +30,7 @@ const sequelize = new Sequelize(config.DB, config.USER, config.PASSWORD, {
         idle: config.pool.idle,
     },
 });
-const db:any = {
+const db: any = {
     Sequelize,
     sequelize,
     user: UserModel(sequelize, Sequelize),
@@ -70,6 +70,11 @@ db.user.hasOne(db.userDetail);
 db.userDetail.belongsTo(db.user, { foreignKey: 'userId' });
 db.user.hasOne(db.doctor);
 db.doctor.belongsTo(db.user, { foreignKey: 'userId' });
+
+db.user.belongsTo(db.doctorHospital,{
+    foreignKey: 'id',
+    targetKey: 'doctorId',
+})
 
 db.doctor.belongsTo(db.quickResponseCode, {
     foreignKey: 'userId',
