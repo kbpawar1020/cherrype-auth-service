@@ -17,6 +17,7 @@ import OnboardDoctorModel from './onBoardDoctor.model';
 import PushNotificationModel from './push-notification-token.model';
 import FeedbackModel from './feedback.model';
 import DoctorHospitalModel from './doctor-hospital.model';
+import { HasMany } from 'sequelize-typescript';
 
 const sequelize = new Sequelize(config.DB, config.USER, config.PASSWORD, {
     host: config.HOST,
@@ -71,8 +72,10 @@ db.userDetail.belongsTo(db.user, { foreignKey: 'userId' });
 db.user.hasOne(db.doctor);
 db.doctor.belongsTo(db.user, { foreignKey: 'userId' });
 
-db.doctor.hasOne(db.doctorHospital)
-db.doctorHospital.belongsTo(db.doctor, { foreignKey: 'doctorId' });
+db.user.belongsTo(db.doctorHospital,{
+    foreignKey: 'id',
+    targetKey: 'doctorId',
+})
 
 db.doctor.belongsTo(db.quickResponseCode, {
     foreignKey: 'userId',

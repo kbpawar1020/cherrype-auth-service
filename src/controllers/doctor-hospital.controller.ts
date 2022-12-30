@@ -8,9 +8,9 @@ export const handleGetDoctorHospitalByDoctorId = async (
     next: NextFunction
 ) => {
     try {
-        const { id } = req.query;
+        const { id } = req.params;
 
-        const response = await getDoctorHospitalByDoctorId({ id });
+        const response = await getDoctorHospitalByDoctorId(id);
         // const hospitals = await getHospitalList();
 
         res.status(200).json({ data: response });
