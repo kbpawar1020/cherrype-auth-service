@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import { getHospitalList } from '../services/booking-service.service';
+// import { getHospitalList } from '../services/booking-service.service';
 import { addDoctorsHospital, getDoctorHospitalByDoctorId } from '../services/doctor-hospital.service';
 
 export const handleGetDoctorHospitalByDoctorId = async (
