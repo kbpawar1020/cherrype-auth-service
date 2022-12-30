@@ -17,7 +17,6 @@ import OnboardDoctorModel from './onBoardDoctor.model';
 import PushNotificationModel from './push-notification-token.model';
 import FeedbackModel from './feedback.model';
 import DoctorHospitalModel from './doctor-hospital.model';
-import { HasMany } from 'sequelize-typescript';
 
 const sequelize = new Sequelize(config.DB, config.USER, config.PASSWORD, {
     host: config.HOST,
