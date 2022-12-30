@@ -118,7 +118,6 @@ export const getDoctorById = async (id: any) => {
     const data = await User.findOne({
         where: {
             id,
-            active: true,
         },
         include: [
             {
