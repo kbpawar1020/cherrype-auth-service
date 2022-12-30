@@ -13,7 +13,7 @@ const UserModel = (sequelize: Sequelize, _Sequelize: any) => {
                 primaryKey: true,
             },
             typeOfUser: {
-                type: DataTypes.ENUM(STAFF, PATIENT, ADMIN),
+                type: DataTypes.STRING,
             },
             firstName: {
                 type: DataTypes.STRING,
@@ -37,7 +37,7 @@ const UserModel = (sequelize: Sequelize, _Sequelize: any) => {
                 type: DataTypes.INTEGER,
             },
             active: {
-                type: DataTypes.STRING,
+                type: DataTypes.BOOLEAN,
             },
 
             ...auditColumns,

@@ -129,7 +129,7 @@ export const createUser = async (body: any) => {
         hashedPassword = await getPasswordHash(password);
     }
 
-    if (firstName && lastName && email && phoneNumber && panNumber && aadharNumber && addressLine1 && addressLine2 && city && pinCode) {
+    if (firstName && lastName && email && phoneNumber && panNumber && aadharNumber) {
         isKycCompleted = true
     } else {
         isKycCompleted = false
@@ -137,7 +137,7 @@ export const createUser = async (body: any) => {
     const encryptedPanNumber = panNumber ? await encryptData(panNumber) : '';
     const encryptedAadharNumber = aadharNumber ? await encryptData(aadharNumber) : '';
     if (!userId) {
-        if (firstName && lastName && email && phoneNumber && panNumber && aadharNumber && addressLine1 && addressLine2 && city && pinCode) {
+        if (firstName && lastName && email && phoneNumber && panNumber && aadharNumber) {
             isKycCompleted = true
         } else {
             isKycCompleted = false
@@ -151,7 +151,7 @@ export const createUser = async (body: any) => {
             password: hashedPassword,
             roleId,
             typeOfUser,
-            active,
+            active: true,
             deleted: false,
         });
         await UserDetail.create({
@@ -171,8 +171,8 @@ export const createUser = async (body: any) => {
             aadharNumber: encryptedAadharNumber || '',
             isKycCompleted,
             deleted: false,
-            latitude,
-            longitude,
+            latitude: latitude || 0.0,
+            longitude: longitude || 0.0,
             mapUrl,
         });
 
@@ -250,8 +250,8 @@ export const createUser = async (body: any) => {
                 isKycCompleted,
                 panNumber: encryptedPanNumber || '',
                 aadharNumber: encryptedAadharNumber || '',
-                latitude,
-                longitude,
+                latitude: latitude || 0.0,
+                longitude: longitude || 0.0,
                 mapUrl,
             },
             {
@@ -437,7 +437,7 @@ export const editUser = async (req: any, next: NextFunction) => {
         const encryptedPanNumber = panNumber ? await encryptData(panNumber) : '';
         const encryptedAadharNumber = aadharNumber ? await encryptData(aadharNumber) : '';
         let isKycCompleted;
-        if (firstName && lastName && email && panNumber && aadharNumber && addressLine1 && addressLine2 && city && pinCode) {
+        if (firstName && lastName && email && panNumber && aadharNumber) {
             isKycCompleted = true
         } else {
             isKycCompleted = false
@@ -469,8 +469,8 @@ export const editUser = async (req: any, next: NextFunction) => {
                     panNumber: encryptedPanNumber || '',
                     aadharNumber: encryptedAadharNumber || '',
                     isKycCompleted,
-                    latitude,
-                    longitude,
+                    latitude: latitude || 0.0,
+                    longitude: longitude || 0.0,
                     mapUrl,
                 },
                 {
@@ -535,3 +535,16 @@ export const getAdminList = async (pageSize: number, pageNumber: number) => {
     return adminList;
 };
 
+export const editActiveInactiveDoctor = async (active: boolean, id: string) => {
+    const user = await User.update(
+        {
+            active
+        },
+        {
+            where: {
+                id
+            }
+        }
+    );
+    return user;
+} 

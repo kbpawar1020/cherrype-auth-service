@@ -26,6 +26,7 @@ export const getStaff = async (
     let whereClause: WhereOptions = {
         typeOfUser: STAFF,
         deleted: false,
+        active: true,
     };
     if (roleType === DOCTOR) {
         const role = await getRoleByName(DOCTOR);
@@ -148,7 +149,7 @@ export const getPracticeStaffByDoctorId = async (
 ) => {
     const offset = (pageNumber - 1) * pageSize;
     const data = await User.findAndCountAll({
-        where: { deleted: false },
+        where: { deleted: false, active: true },
         include: [
             {
                 model: Staff,
@@ -178,6 +179,7 @@ export const getDoctorBasedOnFilter = async (searchKey: string) => {
                     typeOfUser: STAFF,
                     roleId: role.id,
                     deleted: false,
+                    active: true,
                 },
                 {
                     [Op.or]: [
@@ -221,7 +223,8 @@ export const getRecentDoctorList = async (
         where: {
             typeOfUser: STAFF,
             roleId: role.id,
-            deleted: false
+            deleted: false,
+            active: true
         },
         order: [['createdAt', 'DESC']],
 

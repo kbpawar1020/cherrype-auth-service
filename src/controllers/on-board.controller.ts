@@ -468,8 +468,8 @@ export const handleSubmitSetPassword = async (req: Request, res: Response, next:
                         res.render('account-setup-form', {
                             locals: {
                                 successMessage: '',
-                                linkErrorMessage: 'Password do not match.',
-                                errorMessage: '',
+                                linkErrorMessage: '',
+                                errorMessage: 'Password do not match.',
                                 password: '',
                                 rePassword: '',
                                 loginURL

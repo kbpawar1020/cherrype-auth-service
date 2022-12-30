@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
+import { Op } from 'sequelize';
 import passport from 'passport';
 import JWT from 'jsonwebtoken';
 import HTTPResponse from '../interfaces/http-response.success';
@@ -150,7 +151,7 @@ export const handleSignInViaEmailIdPassword = async (
 ) => {
     try {
         const { email } = req.body;
-        const user = await getUserByEmailId({ email, deleted: false });
+        const user = await getUserByEmailId({ email, deleted: false, active: true });
         if (!user) {
             throw new InvalidCredentialsError('Invalid email or password');
         }
@@ -276,7 +277,10 @@ export const handleSubmitForgotPassword = async (
 ) => {
     try {
         const { email } = req.body;
-        const user = await getUserByEmailId({ email, deleted: false })
+        const roleId = {
+            [Op.ne]: 5
+        }
+        const user = await getUserByEmailId({ email, deleted: false, roleId })
         let message;
         if (!user) {
             res.render('reset-password', {

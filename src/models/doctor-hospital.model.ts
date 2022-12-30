@@ -13,10 +13,10 @@ const DoctorHospitalModel = (sequelize: Sequelize, _Sequelize: any) => {
             type: DataTypes.UUID,
         },
         doctorId: {
-            type: DataTypes.FLOAT,
+            type: DataTypes.UUID,
         },
         isPrimary: {
-            type: DataTypes.FLOAT,
+            type: DataTypes.BOOLEAN,
         },
         ...auditColumns,
     });
