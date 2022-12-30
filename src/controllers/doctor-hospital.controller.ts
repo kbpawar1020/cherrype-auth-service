@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-// import { getHospitalList } from '../services/booking-service.service';
+import { getHospitalList } from '../services/booking-service.service';
 import { addDoctorsHospital, getDoctorHospitalByDoctorId } from '../services/doctor-hospital.service';
 
 export const handleGetDoctorHospitalByDoctorId = async (
@@ -11,9 +11,14 @@ export const handleGetDoctorHospitalByDoctorId = async (
         const { id } = req.params;
 
         const response = await getDoctorHospitalByDoctorId(id);
-        // const hospitals = await getHospitalList();
-
-        res.status(200).json({ data: response });
+        const doctorHospitalList = JSON.parse(JSON.stringify(response));
+        const hospitalList = await getHospitalList();
+        const hospitals = hospitalList?.data?.data;
+        for (let i = 0; i < doctorHospitalList.length; i++) {
+            const hospital = hospitals.find((h: any) => h.id === doctorHospitalList[i].doctorHospital.hospitalId);
+            doctorHospitalList[i].doctorHospital.hospital = hospital;
+        }
+        res.status(200).json({ data: doctorHospitalList });
     } catch (ex) {
         next(ex);
     }

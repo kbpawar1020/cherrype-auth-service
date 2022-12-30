@@ -6,7 +6,7 @@ const UserDetail: any = db.userDetail;
 const Doctor: any = db.doctor;
 
 export const getDoctorHospitalByDoctorId = async (id: any) => {
-    const data =  await User.findAll({
+    const data = await User.findAll({
         where: { id },
         include: [
             {
@@ -15,9 +15,6 @@ export const getDoctorHospitalByDoctorId = async (id: any) => {
             {
                 model: UserDetail
             },
-            {
-                model: Doctor
-            }
         ],
     })
     return data
