@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import { getHospitalList } from '../services/booking-service.service';
-import { addDoctorsHospital, getDoctorHospitalByDoctorId } from '../services/doctor-hospital.service';
+import { checkHospitalExists, getDoctorHospitalByDoctorId } from '../services/doctor-hospital.service';
 
 export const handleGetDoctorHospitalByDoctorId = async (
     req: Request,
@@ -29,7 +29,10 @@ export const handleAddDoctorsHospital = async (
     next: NextFunction
 ) => {
     try {
-        await addDoctorsHospital(req.body);
+        const { id, hospitalId } = req.body;
+        const isExists = await checkHospitalExists(id, hospitalId)
+        console.log("isExists", isExists);
+        // await addDoctorsHospital(req.body);
         res.status(200).json({ message: 'Doctor-Hospitals created successfully' })
     } catch (ex) {
         next(ex);

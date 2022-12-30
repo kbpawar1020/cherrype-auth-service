@@ -9,6 +9,17 @@ export const getDoctorHospitalByDoctorId = async (id: any) => {
     return data;
 }
 
+export const checkHospitalExists = async (id: any, hospitalId: any) => {
+    await DoctorHospital.findOne(
+        {
+            where: {
+                doctorId: id,
+                hospitalId: hospitalId,
+            }
+        }
+    )
+}
+
 export const addDoctorsHospital = async (body: any) => {
     const { hospitalId, doctorId } = body
     await DoctorHospital.create({
