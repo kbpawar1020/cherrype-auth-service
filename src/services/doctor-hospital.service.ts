@@ -1,22 +1,12 @@
+import { WhereOptions } from 'sequelize';
 import db from '../models';
 
 const DoctorHospital: any = db.doctorHospital;
-const User: any = db.user;
-const UserDetail: any = db.userDetail;
 
-export const getDoctorHospitalByDoctorId = async (id: any) => {
-    const data = await User.findAll({
-        where: { id },
-        include: [
-            {
-                model: DoctorHospital,
-            },
-            {
-                model: UserDetail
-            },
-        ],
+export const getDoctorHospitalByDoctorId = async (filter: WhereOptions) => {
+    DoctorHospital.findAll({
+        where: filter,
     })
-    return data
 }
 
 export const addDoctorsHospital = async (body: any) => {
