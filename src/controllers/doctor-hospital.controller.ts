@@ -11,7 +11,7 @@ export const handleGetDoctorHospitalByDoctorId = async (
         const { id } = req.query;
 
         const response = await getDoctorHospitalByDoctorId({ id });
-        const hospitals = await getHospitalList();
+        // const hospitals = await getHospitalList();
 
         res.status(200).json({ data: response });
     } catch (ex) {

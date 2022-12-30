@@ -1,4 +1,3 @@
-import { WhereOptions } from 'sequelize';
 import db from '../models';
 
 const DoctorHospital: any = db.doctorHospital;
