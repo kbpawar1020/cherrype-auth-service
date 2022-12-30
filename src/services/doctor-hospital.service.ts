@@ -14,7 +14,7 @@ export const checkHospitalExists = async (id: any, hospitalId: any) => {
         {
             where: {
                 doctorId: id,
-                hospitalId: hospitalId,
+                hospitalId,
             }
         }
     )
