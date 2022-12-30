@@ -3,10 +3,11 @@ import db from '../models';
 
 const DoctorHospital: any = db.doctorHospital;
 
-export const getDoctorHospitalByDoctorId = async (filter: WhereOptions) => {
-    DoctorHospital.findAll({
-        where: filter,
-    })
+export const getDoctorHospitalByDoctorId = async (id: any) => {
+    const data = await DoctorHospital.findAll({
+        where: { doctorId: id },
+    });
+    return data;
 }
 
 export const addDoctorsHospital = async (body: any) => {
