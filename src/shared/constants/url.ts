@@ -24,6 +24,7 @@ export const ACTIVE_INACTIVE = '/active-inactive/:id'
 export const NEAR = '/near';
 export const ALL = '/all';
 export const GEO_LOCATION = '/geo-location';
+export const DELETE = '/delete'
 
 export const BASE_ROUTES = {
     HEALTH_CHECK: `${BASE_URL}healthcheck`,
