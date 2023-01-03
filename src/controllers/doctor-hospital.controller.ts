@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import { getHospitalList } from '../services/booking-service.service';
-import { addDoctorsHospital, checkHospitalExists, getDoctorHospitalByDoctorId } from '../services/doctor-hospital.service';
+import { addDoctorsHospital, checkHospitalExists, deleteHospitalByDoctorId, getDoctorHospitalByDoctorId } from '../services/doctor-hospital.service';
 
 export const handleGetDoctorHospitalByDoctorId = async (
     req: Request,
@@ -38,6 +38,16 @@ export const handleAddDoctorsHospital = async (
         else {
             res.status(500).json({ message: 'Hospital already present in your list' });
         }
+    } catch (ex) {
+        next(ex);
+    }
+}
+
+export const handleDeleteHospitalByDoctorId = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const { doctorId, hospitalId } = req.body;
+        await deleteHospitalByDoctorId(doctorId, hospitalId);
+        res.status(200).json({ message: 'Doctor-Hospital Deleted Successfully' });
     } catch (ex) {
         next(ex);
     }
