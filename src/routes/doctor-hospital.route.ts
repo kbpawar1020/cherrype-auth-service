@@ -1,6 +1,6 @@
 import express from 'express';
 import { handleAddDoctorsHospital, handleDeleteHospitalByDoctorId, handleGetDoctorHospitalByDoctorId } from '../controllers/doctor-hospital.controller';
-import { DELETE, EMPTY_ROUTE, ID_ROUTE } from '../shared/constants/url';
+import { EMPTY_ROUTE, ID_ROUTE } from '../shared/constants/url';
 
 
 const doctorHospitalRouter = express.Router();
