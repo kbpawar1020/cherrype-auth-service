@@ -24,6 +24,7 @@ export const ACTIVE_INACTIVE = '/active-inactive/:id'
 export const NEAR = '/near';
 export const ALL = '/all';
 export const GEO_LOCATION = '/geo-location';
+export const SYMPTOMS = '/symptoms/:symptom';
 
 export const BASE_ROUTES = {
     HEALTH_CHECK: `${BASE_URL}healthcheck`,
@@ -39,7 +40,7 @@ export const BASE_ROUTES = {
     ONBOARD_DATA: `${BASE_URL}onboard-doctor`,
     PUSH_NOTIFICATION: `${BASE_URL}push-notification`,
     FEEDBACK: `${BASE_URL}feedback`,
-    DOCTOR_HOSPITAL:`${BASE_URL}doctor-hospital`,
+    DOCTOR_HOSPITAL: `${BASE_URL}doctor-hospital`,
     LOCATION: `${BASE_URL}location`,
 };
 

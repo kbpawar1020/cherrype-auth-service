@@ -19,23 +19,23 @@ export const SPECIALIZATIONS = [
     "Dentist",
     "Allergist",
     "Endocrinologist",
-    "Anaesthesiologist",    
-    "Cardiologist",    
+    "Anaesthesiologist",
+    "Cardiologist",
     "Chiropractor",
-    "Dentist",    
+    "Dentist",
     "Dermatologist",
     "Fertility specialist",
-    "Gynaecologist",    
-    "Naturopath",    
-    "Neurologist",    
-    "Obstetrician",    
-    "Occupational therapist",    
-    "Oncologist",    
-    "Ophthalmologist",    
-    "Paediatrician",    
-    "Physical therapist",    
+    "Gynaecologist",
+    "Naturopath",
+    "Neurologist",
+    "Obstetrician",
+    "Occupational therapist",
+    "Oncologist",
+    "Ophthalmologist",
+    "Paediatrician",
+    "Physical therapist",
     "Podiatrist",
-    "Psychiatrist",    
+    "Psychiatrist",
     "Radiologist",
     "Surgeon",
     "General Physician"
@@ -45,3 +45,15 @@ export const PENDING = 'PENDING';
 export const ONBOARD_PENDING = 'ONBOARD_PENDING';
 export const RECEIVED = 'RECEIVED';
 export const ONBOARDED = 'ONBOARDED';
+
+export const SYMPTOMS_TYPE: any = {
+    Cough: "Ear, Nose, and Throat Specialist",
+    Fever: "General Physician",
+    Sore_throat: "Ear, Nose, and Throat Specialist",
+    Headaches: "General Physician",
+    Ear_Pain: "Ear, Nose, and Throat Specialist",
+    Stomach_pain: "General Physician",
+    Dizziness: "General Physician",
+    Back_Pain: "Orthopedic",
+    Fungal_Infection: "Dermatology"
+}
