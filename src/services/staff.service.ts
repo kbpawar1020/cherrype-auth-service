@@ -192,9 +192,9 @@ export const getDoctorBasedOnFilter = async (searchKey: string) => {
                             Sequelize.col("userDetail.city"), " ",
                             Sequelize.col("userDetail.state"), " ",
                             Sequelize.col("userDetail.country")),
-                            {
-                                [Op.iLike]: `%${searchKey}%`
-                            }),
+                        {
+                            [Op.iLike]: `%${searchKey}%`
+                        }),
                     ],
                 },
             ],
