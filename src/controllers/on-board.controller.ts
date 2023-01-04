@@ -49,6 +49,7 @@ export const handleDoctorOnboardBasicFormRender = async (
                 longitude: '',
                 mapUrl: '',
                 imaNo: '',
+                hospitalName:'',
             },
         });
     } catch (ex) {
@@ -76,7 +77,8 @@ export const handleDoctorOnboardBasicFormSubmit = async (
         longitude,
         mapUrl,
         imaNo,
-        state
+        state,
+        hospitalName
     } = req.body;
     const loginURL = DOCTOR_PORTAL_URL;
     const email = req.body.emailId;
@@ -105,7 +107,8 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                     latitude,
                     longitude,
                     mapUrl,
-                    imaNo
+                    imaNo,
+                    hospitalName
                 });
             }
             else {
@@ -126,7 +129,8 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                     latitude,
                     longitude,
                     mapUrl,
-                    imaNo
+                    imaNo,
+                    hospitalName
                 });
             }
             if (onboardData) {
@@ -152,7 +156,8 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                         latitude: '',
                         longitude: '',
                         mapUrl: '',
-                        imaNo: ''
+                        imaNo: '',
+                        hospitalName:'',
                     },
                 });
             } else {
@@ -180,6 +185,7 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                         longitude: '',
                         mapUrl: '',
                         imaNo: '',
+                        hospitalName:'',
                     },
                 });
             }
@@ -215,6 +221,7 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                     longitude: '',
                     mapUrl: '',
                     imaNo: '',
+                    hospitalName:'',
                 },
             });
         }
