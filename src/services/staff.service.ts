@@ -249,3 +249,26 @@ export const getRecentDoctorList = async (
     })
 }
 
+export const getDoctorBySymptoms = async (specialization: any) => {
+    const doctors = await User.findAll({
+        attributes: ['firstName', 'lastName', 'id', 'typeOfUser', 'phoneNumber', 'email'],
+        where: { active: true },
+        include: [
+            {
+                model: UserDetail,
+                attributes: ['gender', 'profilePicture', 'addressLine1', 'addressLine2', 'city', 'pinCode', 'state', 'country', 'emergencyContact', 'mapUrl', 'latitude', 'longitude']
+
+            },
+            {
+                model: Staff,
+                attributes: ['specialization', 'yearsOfExperience', 'avgRating', 'about'],
+                where: { specialization },
+            },
+            {
+                model: Doctor,
+                attributes: ['consultationFee', 'followUpFee', 'upiId'],
+            }
+        ]
+    });
+    return doctors;
+}
