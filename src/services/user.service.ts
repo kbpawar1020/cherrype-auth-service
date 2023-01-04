@@ -321,7 +321,7 @@ export const createUser = async (body: any) => {
         }
         message = 'User Updated Successfully';
     }
-    return { status, message, patientData, data, doctor };
+    return { status, message, patientData, data, doctor, doctorHospital };
 };
 
 export const getAllUsers = async () =>
