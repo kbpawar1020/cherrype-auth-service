@@ -69,8 +69,8 @@ export const handleSetPrimaryHospitalByDoctorId = async (req: Request, res: Resp
         const isPrimaryHospital = doctorHospitalList.filter((item: any) => item?.isPrimary === true);
         if (isPrimaryHospital.length > 0) {
             const primaryId = isPrimaryHospital[0]?.id;
-            const value = false;
-            await setPrimaryHospitalByDoctorId(primaryId, value);
+            const setPrimary = false;
+            await setPrimaryHospitalByDoctorId(primaryId, setPrimary);
         }
         await setPrimaryHospitalByDoctorId(id, isPrimary);
         res.status(200).json({ message: 'Primary hospital saved successfully' });
