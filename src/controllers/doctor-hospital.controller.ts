@@ -49,7 +49,7 @@ export const handleDeleteHospitalByDoctorId = async (req: Request, res: Response
         const practiceTime = await getAllTimeSlotsByDoctorId(doctorId, req.headers.authorization!)
         const doctorsPracticeTimeHospitals = practiceTime?.data?.data;
         const hospitals = doctorsPracticeTimeHospitals[0]?.practiceTimeSchedules.filter((hp: any) => hp.hospitalId === hospitalId)
-        if (hospitals.length == 0) {
+        if (hospitals.length === 0) {
             const deleteHospital = await deleteHospitalByDoctorId(doctorId, hospitalId);
             res.status(200).json({ data: deleteHospital, message: 'Doctor-Hospital Deleted Successfully' });
         } else {
