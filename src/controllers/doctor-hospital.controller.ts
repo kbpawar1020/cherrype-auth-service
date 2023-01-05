@@ -66,9 +66,9 @@ export const handleSetPrimaryHospitalByDoctorId = async (req: Request, res: Resp
         const { isPrimary } = req.body
         const response = await getDoctorHospitalByDoctorId(doctorId);
         const doctorHospitalList = JSON.parse(JSON.stringify(response));
-        const isPrimaryHospital = doctorHospitalList.filter((item: any) => item?.isPrimary === true);
-        if (isPrimaryHospital.length > 0) {
-            const primaryId = isPrimaryHospital[0]?.id;
+        const isPrimaryHospital = doctorHospitalList.find((item: any) => item?.isPrimary === true);
+        if (isPrimaryHospital !== undefined) {
+            const primaryId = isPrimaryHospital?.id;
             const setPrimary = false;
             await setPrimaryHospitalByDoctorId(primaryId, setPrimary);
         }
