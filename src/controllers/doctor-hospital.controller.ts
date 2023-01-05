@@ -62,7 +62,7 @@ export const handleSetPrimaryHospitalByDoctorId = async (req: Request, res: Resp
         const isPrimaryHospital = doctorHospitalList.filter((item: any) => item?.isPrimary === true);
         if (isPrimaryHospital.length > 0) {
             const primaryId = isPrimaryHospital[0]?.id;
-            let value = false;
+            const value = false;
             await setPrimaryHospitalByDoctorId(primaryId, value);
         }
         await setPrimaryHospitalByDoctorId(id, isPrimary);
