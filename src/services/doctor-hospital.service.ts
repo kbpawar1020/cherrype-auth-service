@@ -38,3 +38,12 @@ export const deleteHospitalByDoctorId = async (doctorId: string, hospitalId: str
         },
     });
 }
+
+export const setPrimaryHospitalByDoctorId = async (id: any, isPrimary: boolean) => {
+    await DoctorHospital.update({
+        isPrimary,
+    }, {
+        where: { id }
+
+    })
+}

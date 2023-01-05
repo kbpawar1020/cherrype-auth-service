@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import { getHospitalList } from '../services/booking-service.service';
-import { addDoctorsHospital, checkHospitalExists, deleteHospitalByDoctorId, getDoctorHospitalByDoctorId } from '../services/doctor-hospital.service';
+import { addDoctorsHospital, checkHospitalExists, deleteHospitalByDoctorId, getDoctorHospitalByDoctorId, setPrimaryHospitalByDoctorId } from '../services/doctor-hospital.service';
 
 export const handleGetDoctorHospitalByDoctorId = async (
     req: Request,
@@ -52,3 +52,25 @@ export const handleDeleteHospitalByDoctorId = async (req: Request, res: Response
         next(ex);
     }
 }
+
+export const handleSetPrimaryHospitalByDoctorId = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const { id, doctorId } = req.query;
+        const { isPrimary } = req.body
+        const response = await getDoctorHospitalByDoctorId(doctorId);
+        const doctorHospitalList = JSON.parse(JSON.stringify(response));
+        const isPrimaryHospital = doctorHospitalList.filter((item: any) => item?.isPrimary === true);
+        if (isPrimaryHospital.length > 0) {
+            const primaryId = isPrimaryHospital[0]?.id;
+            let value = false;
+            await setPrimaryHospitalByDoctorId(primaryId, value);
+        }
+        await setPrimaryHospitalByDoctorId(id, isPrimary);
+        res.status(200).json({ message: 'Primary hospital saved successfully' });
+    } catch (ex) {
+        next(ex);
+    }
+}
+
+
+
