@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import { getHospitalList } from '../services/booking-service.service';
+import { getAllTimeSlotsByDoctorId, getHospitalList } from '../services/booking-service.service';
 import { addDoctorsHospital, checkHospitalExists, deleteHospitalByDoctorId, getDoctorHospitalByDoctorId, setPrimaryHospitalByDoctorId } from '../services/doctor-hospital.service';
 
 export const handleGetDoctorHospitalByDoctorId = async (
@@ -46,8 +46,15 @@ export const handleAddDoctorsHospital = async (
 export const handleDeleteHospitalByDoctorId = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const { doctorId, hospitalId } = req.body;
-        await deleteHospitalByDoctorId(doctorId, hospitalId);
-        res.status(200).json({ message: 'Doctor-Hospital Deleted Successfully' });
+        const practiceTime = await getAllTimeSlotsByDoctorId(doctorId, req.headers.authorization!)
+        const doctorsPracticeTimeHospitals = practiceTime?.data?.data;
+        const hospitals = doctorsPracticeTimeHospitals[0]?.practiceTimeSchedules.filter((hp: any) => hp.hospitalId === hospitalId)
+        if (hospitals.length == 0) {
+            const deleteHospital = await deleteHospitalByDoctorId(doctorId, hospitalId);
+            res.status(200).json({ data: deleteHospital, message: 'Doctor-Hospital Deleted Successfully' });
+        } else {
+            res.status(500).json({ message: 'Hospital is saved in practice time' })
+        }
     } catch (ex) {
         next(ex);
     }
@@ -71,6 +78,3 @@ export const handleSetPrimaryHospitalByDoctorId = async (req: Request, res: Resp
         next(ex);
     }
 }
-
-
-
