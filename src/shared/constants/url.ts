@@ -25,7 +25,7 @@ export const NEAR = '/near';
 export const ALL = '/all';
 export const GEO_LOCATION = '/geo-location';
 export const DELETE = '/delete'
-export const SET_HOSPITAL_PRIMARY = '/set-hospital-primary'
+export const SET_PRIMARY = '/isprimary'
 export const SYMPTOMS = '/symptoms/:symptom';
 
 export const BASE_ROUTES = {
