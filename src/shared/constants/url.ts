@@ -26,6 +26,7 @@ export const ALL = '/all';
 export const GEO_LOCATION = '/geo-location';
 export const DELETE = '/delete'
 export const SET_HOSPITAL_PRIMARY = '/set-hospital-primary'
+export const SYMPTOMS = '/symptoms/:symptom';
 
 export const BASE_ROUTES = {
     HEALTH_CHECK: `${BASE_URL}healthcheck`,

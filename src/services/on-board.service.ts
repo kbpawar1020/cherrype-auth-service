@@ -9,14 +9,14 @@ import { getRoleByName } from './role.service';
 import { addQuickResponseCode, generateQR } from './quick-response-code.service';
 import { uploadQuickResponseCodeToS3 } from './aws.service';
 
-const OnboardDoctorModel: any = db.onboardDoctor;
+const OnboardDoctor: any = db.onboardDoctor;
 
 export const getOnboardDoctorList = async (
     pageSize: number,
     pageNumber: number
 ) => {
     const offset = (pageNumber - 1) * pageSize;
-    const onBoardList = await OnboardDoctorModel.findAndCountAll({
+    const onBoardList = await OnboardDoctor.findAndCountAll({
         order: [['createdAt', 'DESC']],
         where: {
             deleted: false,
@@ -28,7 +28,7 @@ export const getOnboardDoctorList = async (
 }
 
 export const sendOnboardAdvanceFormViaEmail = async (id: string) => {
-    const onboardedResponse = await OnboardDoctorModel.findOne({
+    const onboardedResponse = await OnboardDoctor.findOne({
         where: {
             id,
             deleted: false
@@ -55,7 +55,7 @@ export const sendOnboardAdvanceFormViaEmail = async (id: string) => {
     const isMailSent = await sendMail(emailId, "CherryPe | Registration", getAccountSetupEmailBody(firstName, advanceFormLink, headerMessage), '');
     if (isMailSent) {
         message = 'Email sent';
-        await OnboardDoctorModel.update(
+        await OnboardDoctor.update(
             {
                 status: PENDING
             },
@@ -71,7 +71,7 @@ export const sendOnboardAdvanceFormViaEmail = async (id: string) => {
 }
 
 export const getDoctorOnboardDetailsById = async (id: any) =>
-    await OnboardDoctorModel.findOne({
+    await OnboardDoctor.findOne({
         where: {
             id
         }
@@ -80,7 +80,7 @@ export const getDoctorOnboardDetailsById = async (id: any) =>
 export const uploadImage = async (
     profilePicture: string,
     userId: any) => {
-    const res = await OnboardDoctorModel.update(
+    const res = await OnboardDoctor.update(
         {
             profilePicture,
         },
@@ -129,7 +129,7 @@ export const OnboardConfirmDoctor = async (pgKeyId: string, pgKeySecrete: string
         }
     }
 
-    await OnboardDoctorModel.update(
+    await OnboardDoctor.update(
         {
             status: ONBOARDED
         },
@@ -140,7 +140,7 @@ export const OnboardConfirmDoctor = async (pgKeyId: string, pgKeySecrete: string
 }
 
 export const checkEmailExistInOnboarding = async (email: string) => {
-    const user = await OnboardDoctorModel.findOne({
+    const user = await OnboardDoctor.findOne({
         where: {
             email
         }

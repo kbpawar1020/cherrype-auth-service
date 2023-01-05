@@ -11,7 +11,7 @@ import {
 import { onboardUploadFile } from './uploadImage.controller';
 import { getPasswordHash } from '../shared/utils/auth-utils';
 
-const OnboardDoctorModel: any = db.onboardDoctor;
+const OnboardDoctor: any = db.onboardDoctor;
 const User: any = db.user;
 export const handleDoctorOnboardBasicFormRender = async (
     req: Request,
@@ -89,7 +89,7 @@ export const handleDoctorOnboardBasicFormSubmit = async (
         let onboardData;
         if (!isEmailOrPhoneExist) {
             if (hospitalList) {
-                onboardData = await OnboardDoctorModel.create({
+                onboardData = await OnboardDoctor.create({
                     firstName,
                     lastName,
                     hospitalId: hospitalList || "",
@@ -112,7 +112,7 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                 });
             }
             else {
-                onboardData = await OnboardDoctorModel.create({
+                onboardData = await OnboardDoctor.create({
                     firstName,
                     lastName,
                     specialization: specializations,
@@ -325,7 +325,7 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
                 else {
                     const uploadResponse = await onboardUploadFile(req);
                     if (uploadResponse) {
-                        await OnboardDoctorModel.update(
+                        await OnboardDoctor.update(
                             {
                                 ifsc: ifscCode,
                                 panCard,
