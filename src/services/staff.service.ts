@@ -173,6 +173,7 @@ export const getPracticeStaffByDoctorId = async (
 export const getDoctorBasedOnFilter = async (searchKey: string) => {
     const role = await getRoleByName(DOCTOR);
     return await User.findAll({
+        attributes: ['firstName', 'lastName'],
         where: {
             [Op.and]: [
                 {
@@ -192,9 +193,9 @@ export const getDoctorBasedOnFilter = async (searchKey: string) => {
                             Sequelize.col("userDetail.city"), " ",
                             Sequelize.col("userDetail.state"), " ",
                             Sequelize.col("userDetail.country")),
-                        {
-                            [Op.iLike]: `%${searchKey}%`
-                        }),
+                            {
+                                [Op.iLike]: `%${searchKey}%`
+                            }),
                     ],
                 },
             ],
@@ -202,12 +203,11 @@ export const getDoctorBasedOnFilter = async (searchKey: string) => {
         include: [
             {
                 model: Staff,
+                attributes: ['specialization']
             },
             {
                 model: UserDetail,
-            },
-            {
-                model: Doctor,
+                attributes: ['addressLine1', 'addressLine2', 'city', 'state', 'country']
             },
         ],
     });
