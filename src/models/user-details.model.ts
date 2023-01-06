@@ -65,16 +65,16 @@ const UserDetailModel = (sequelize: Sequelize, _Sequelize: any) => {
         },
         ...auditColumns,
     },
-        {
-            defaultScope: {
-                attributes: { exclude: ['createdAt', 'createdBy', 'updatedAt', 'updatedBy', 'deleted'] },
-            },
-            scopes: {
-                withAuditColumns: {
-                    attributes: { exclude: [] },
-                },
+    {
+        defaultScope: {
+            attributes: { exclude: ['createdAt', 'createdBy', 'updatedAt', 'updatedBy', 'deleted'] },
+        },
+        scopes: {
+            withAuditColumns: {
+                attributes: { exclude: [] },
             },
         },
+    },
     );
     return UserDetails;
 };
