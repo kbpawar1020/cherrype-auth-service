@@ -24,7 +24,6 @@ export const handleGetNearDoctorsBasedOnPatientsGeoLocation = async (
         const { latitude, longitude } = req.query;
         const nearDoctorsToYouResponse = await getNearDoctors(latitude, longitude);
         res.status(200).json({ data: nearDoctorsToYouResponse });
-
     } catch (ex) {
         next(ex);
     }
