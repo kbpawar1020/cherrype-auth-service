@@ -119,18 +119,23 @@ export const getDoctorById = async (id: any) => {
         where: {
             id,
         },
+        attributes: { exclude: ['createdAt', 'createdBy', 'updatedAt', 'updatedBy', 'deleted'] },
         include: [
             {
                 model: Staff,
+                attributes: { exclude: ['createdAt', 'createdBy', 'updatedAt', 'updatedBy', 'deleted'] },
             },
             {
                 model: UserDetail,
+                attributes: { exclude: ['createdAt', 'createdBy', 'updatedAt', 'updatedBy', 'deleted'] },
             },
             {
                 model: Doctor,
+                attributes: { exclude: ['createdAt', 'createdBy', 'updatedAt', 'updatedBy', 'deleted'] },
                 include: [
                     {
                         model: QuickResponseCode,
+                        attributes: { exclude: ['createdAt', 'createdBy', 'updatedAt', 'updatedBy', 'deleted'] },
                     },
                 ],
             },
@@ -193,9 +198,9 @@ export const getDoctorBasedOnFilter = async (searchKey: string) => {
                             Sequelize.col("userDetail.city"), " ",
                             Sequelize.col("userDetail.state"), " ",
                             Sequelize.col("userDetail.country")),
-                        {
-                            [Op.iLike]: `%${searchKey}%`
-                        }),
+                            {
+                                [Op.iLike]: `%${searchKey}%`
+                            }),
                     ],
                 },
             ],
