@@ -97,7 +97,17 @@ const OnboardDoctorModel = (sequelize: Sequelize, _Sequelize: any) => {
             type: DataTypes.STRING,
         },
         ...auditColumns,
-    });
+    },
+    {
+        defaultScope: {
+            attributes: { exclude: ['createdAt', 'createdBy', 'updatedAt', 'updatedBy', 'deleted'] },
+        },
+        scopes: {
+            withAuditColumns: {
+                attributes: { exclude: [] },
+            },
+        },
+    },);
     return OnboardDoctor;
 };
 

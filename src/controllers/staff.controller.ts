@@ -96,7 +96,7 @@ export const handleGetRecentDoctorList = async (
         const pageNumber = Number(req.query.pageNumber) || 1;
         const data = await getRecentDoctorList(pageSize, pageNumber);
         const practiceTimeSavedDoctorsResponse = await getAllTimeSlotsByDoctorId(req.headers.authorization!)
-        const practiceTimeSavedDoctors = practiceTimeSavedDoctorsResponse.data.data;
+        const practiceTimeSavedDoctors = practiceTimeSavedDoctorsResponse?.data?.data;
         const doctorsHavePracticeTime: any = [];
         data.rows.forEach((element: any) => {
             const doctor = practiceTimeSavedDoctors.find((ptd: any) => ptd.doctorId === element.id);
