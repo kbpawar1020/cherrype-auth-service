@@ -137,9 +137,7 @@ export const getDoctorById = async (id: any) => {
             },
             {
                 model: DoctorHospital,
-                where: {
-                    doctorId: id
-                }
+
             },
         ],
     });
@@ -240,6 +238,10 @@ export const getRecentDoctorList = async (
             active: true
         },
         include: [
+            {
+                model: UserDetail,
+                attributes: ['profilePicture']
+            },
             {
                 model: Staff,
                 attributes: ['specialization']
