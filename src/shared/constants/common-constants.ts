@@ -57,3 +57,51 @@ export const SYMPTOMS_TYPE: any = {
     Back_Pain: "Orthopedic",
     Fungal_Infection: "Dermatology"
 }
+
+export const SYMPTONS = [
+    {
+        symptomType: 'Cough',
+        specialization: 'Ear, Nose, and Throat Specialist',
+        symptom: 'Cough'
+    },
+    {
+        symptomType: 'Fever',
+        specialization: 'General Physician',
+        symptom: 'Fever'
+    },
+    {
+        symptomType: 'Sore_throat',
+        specialization: 'Ear, Nose, and Throat Specialist',
+        symptom: 'Sore throat'
+    },
+    {
+        symptomType: 'Headaches',
+        specialization: 'General Physician',
+        symptom: 'Headaches'
+    },
+    {
+        symptomType: 'Ear_Pain',
+        specialization: 'Ear, Nose, and Throat Specialist',
+        symptom: 'Ear Pain'
+    },
+    {
+        symptomType: 'Stomach_pain',
+        specialization: 'General Physician',
+        symptom: 'Stomach Pain'
+    },
+    {
+        symptomType: 'Dizziness',
+        specialization: 'General Physician',
+        symptom: 'Dizziness'
+    },
+    {
+        symptomType: 'Back_Pain',
+        specialization: 'Orthopedic',
+        symptom: 'Back Pain'
+    },
+    {
+        symptomType: 'Fungal_Infection',
+        specialization: 'Dermatology',
+        symptom: 'Fungal Infection'
+    },
+]

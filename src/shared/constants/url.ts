@@ -25,6 +25,7 @@ export const NEAR = '/near';
 export const ALL = '/all';
 export const GEO_LOCATION = '/geo-location';
 export const SYMPTOMS = '/symptoms/:symptom';
+export const SYMPTOMS_TYPES='/symptom/types';
 
 export const BASE_ROUTES = {
     HEALTH_CHECK: `${BASE_URL}healthcheck`,
