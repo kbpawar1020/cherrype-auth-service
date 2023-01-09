@@ -96,6 +96,9 @@ const OnboardDoctorModel = (sequelize: Sequelize, _Sequelize: any) => {
         imaNo: {
             type: DataTypes.STRING,
         },
+        hospitalName: {
+            type: DataTypes.STRING,
+        },
         ...auditColumns,
     },
     {

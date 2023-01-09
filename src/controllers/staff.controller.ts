@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import { getAllTimeSlotsByDoctorId } from '../services/booking-service.service';
+import { getAllTimeSlots } from '../services/booking-service.service';
 import {
     getStaff,
     getDoctorBasedOnFilter,
@@ -21,7 +21,7 @@ export const getStaffDetails = async (
         const topFiveRatedFlag = req.query.topFiveRatedFlag || false
         const roleType = String(req.query.roleType);
         const data = await getStaff(roleType, pageSize, pageNumber, Boolean(topFiveRatedFlag));
-        const practiceTimeSavedDoctorsResponse = await getAllTimeSlotsByDoctorId(req.headers.authorization!)
+        const practiceTimeSavedDoctorsResponse = await getAllTimeSlots(req.headers.authorization!)
         const practiceTimeSavedDoctors = practiceTimeSavedDoctorsResponse.data.data;
         const doctorsHavePracticeTime: any = [];
         data.rows.forEach((element: any) => {
@@ -95,8 +95,8 @@ export const handleGetRecentDoctorList = async (
         const pageSize = Number(req.query.pageSize) || 5;
         const pageNumber = Number(req.query.pageNumber) || 1;
         const data = await getRecentDoctorList(pageSize, pageNumber);
-        const practiceTimeSavedDoctorsResponse = await getAllTimeSlotsByDoctorId(req.headers.authorization!)
-        const practiceTimeSavedDoctors = practiceTimeSavedDoctorsResponse?.data?.data;
+        const practiceTimeSavedDoctorsResponse = await getAllTimeSlots(req.headers.authorization!)
+        const practiceTimeSavedDoctors = practiceTimeSavedDoctorsResponse.data.data;
         const doctorsHavePracticeTime: any = [];
         data.rows.forEach((element: any) => {
             const doctor = practiceTimeSavedDoctors.find((ptd: any) => ptd.doctorId === element.id);

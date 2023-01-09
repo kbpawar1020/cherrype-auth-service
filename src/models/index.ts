@@ -71,6 +71,11 @@ db.userDetail.belongsTo(db.user, { foreignKey: 'userId' });
 db.user.hasOne(db.doctor);
 db.doctor.belongsTo(db.user, { foreignKey: 'userId' });
 
+db.user.belongsTo(db.doctorHospital,{
+    foreignKey: 'id',
+    targetKey: 'doctorId',
+});
+
 db.doctor.belongsTo(db.quickResponseCode, {
     foreignKey: 'userId',
     targetKey: 'doctorId',

@@ -15,6 +15,7 @@ const User: any = db.user;
 const UserDetail: any = db.userDetail;
 const Doctor: any = db.doctor;
 const QuickResponseCode: any = db.quickResponseCode;
+const DoctorHospital: any = db.doctorHospital;
 
 export const getStaff = async (
     roleType: string,
@@ -133,6 +134,12 @@ export const getDoctorById = async (id: any) => {
                         model: QuickResponseCode,
                     },
                 ],
+            },
+            {
+                model: DoctorHospital,
+                where: {
+                    doctorId: id
+                }
             },
         ],
     });

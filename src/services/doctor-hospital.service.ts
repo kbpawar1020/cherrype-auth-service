@@ -29,3 +29,21 @@ export const addDoctorsHospital = async (body: any) => {
         isPrimary: false
     })
 }
+
+export const deleteHospitalByDoctorId = async (doctorId: string, hospitalId: string) => {
+    await DoctorHospital.destroy({
+        where: {
+            doctorId,
+            hospitalId,
+        },
+    });
+}
+
+export const setPrimaryHospitalByDoctorId = async (id: any, isPrimary: boolean) => {
+    await DoctorHospital.update({
+        isPrimary,
+    }, {
+        where: { id }
+
+    })
+}
