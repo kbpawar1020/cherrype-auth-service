@@ -8,7 +8,7 @@ import {
     getRecentDoctorList,
     getDoctorBySymptoms,
 } from '../services/staff.service';
-import { SYMPTOMS_TYPE } from '../shared/constants/common-constants';
+import { SYMPTOMS_TYPE, SYMPTONS } from '../shared/constants/common-constants';
 
 export const getStaffDetails = async (
     req: Request,
@@ -121,6 +121,18 @@ export const handleGetDoctosBySymptoms = async (
         const specialization = SYMPTOMS_TYPE[symptom];
         const doctorList = await getDoctorBySymptoms(specialization);
         res.status(200).json({ data: doctorList });
+    } catch (ex) {
+        next(ex);
+    }
+}
+
+export const handleGetSymptoms = async (
+    req: Request,
+    res: Response,
+    next: NextFunction) => {
+    try {
+        const symptomsData = SYMPTONS;
+        res.status(200).json({ data: symptomsData });
     } catch (ex) {
         next(ex);
     }

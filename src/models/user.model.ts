@@ -44,7 +44,7 @@ const UserModel = (sequelize: Sequelize, _Sequelize: any) => {
         },
         {
             defaultScope: {
-                attributes: { exclude: ['password'] },
+                attributes: { exclude: ['password', 'createdAt', 'createdBy', 'updatedAt', 'updatedBy', 'deleted'] },
             },
             scopes: {
                 withPassword: {

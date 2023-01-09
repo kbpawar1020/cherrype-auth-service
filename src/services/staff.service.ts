@@ -180,6 +180,7 @@ export const getPracticeStaffByDoctorId = async (
 export const getDoctorBasedOnFilter = async (searchKey: string) => {
     const role = await getRoleByName(DOCTOR);
     return await User.findAll({
+        attributes: ['id', 'firstName', 'lastName'],
         where: {
             [Op.and]: [
                 {
@@ -209,12 +210,15 @@ export const getDoctorBasedOnFilter = async (searchKey: string) => {
         include: [
             {
                 model: Staff,
+                attributes: ['specialization', 'yearsOfExperience']
             },
             {
                 model: UserDetail,
+                attributes: ['addressLine1', 'addressLine2', 'city', 'state', 'country']
             },
             {
                 model: Doctor,
+                attributes: ['consultationFee']
             },
         ],
     });
@@ -227,28 +231,18 @@ export const getRecentDoctorList = async (
     const offset = (pageNumber - 1) * pageSize;
     const role = await getRoleByName(DOCTOR);
     return await User.findAndCountAll({
+        attributes: ['id', 'firstName', 'lastName', 'createdAt'],
+        order: [['createdAt', 'DESC']],
         where: {
             typeOfUser: STAFF,
             roleId: role.id,
             deleted: false,
             active: true
         },
-        order: [['createdAt', 'DESC']],
-
         include: [
             {
                 model: Staff,
-            },
-            {
-                model: UserDetail,
-            },
-            {
-                model: Doctor,
-                include: [
-                    {
-                        model: QuickResponseCode,
-                    },
-                ],
+                attributes: ['specialization']
             },
         ],
         offset,
