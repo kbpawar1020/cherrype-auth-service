@@ -127,15 +127,10 @@
                         </select>
                     </div>
                     <div class="form-group">
-                        <label>Specialization<span class="mandetory-field">*</span></label>
-                        <select type="text" required id="specializations" class="form-control input-lg"
-                            placeholder="Select Specialization" name="specializations" value="${specializations}">
-                            <option value="">--Select Specialization--</option>
-                            ${specializations.map((specialization)=>`
-                            <option value="${specialization}">${specialization}</option>
-                            `).join('')}</option>
-
-                        </select>
+                        <label>Hospital Name</label>
+                        <input type="text" id="hospitalName" class="form-control input-lg"
+                            placeholder="Enter Hospital Name" name="hospitalName" value="${hospitalName}"
+                            onkeypress="return /[a-z A-Z 0-9]/i.test(event.key)" />
                     </div>
                 </div>
                 <div class="flex">
@@ -207,6 +202,17 @@
                         <input type="text" id="imaNo" value="${imaNo}" class="form-control input-lg"
                             placeholder="Enter IMA Number" name="imaNo"
                             onkeypress="return /[0-9A-Za-z]/i.test(event.key)">
+                    </div>
+                    <div class="form-group">
+                        <label>Specialization<span class="mandetory-field">*</span></label>
+                        <select type="text" required id="specializations" class="form-control input-lg"
+                            placeholder="Select Specialization" name="specializations" value="${specializations}">
+                            <option value="">--Select Specialization--</option>
+                            ${specializations.map((specialization)=>`
+                            <option value="${specialization}">${specialization}</option>
+                            `).join('')}</option>
+
+                        </select>
                     </div>
                 </div>
                 <div class="toc">

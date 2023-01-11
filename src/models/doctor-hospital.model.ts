@@ -19,7 +19,17 @@ const DoctorHospitalModel = (sequelize: Sequelize, _Sequelize: any) => {
             type: DataTypes.BOOLEAN,
         },
         ...auditColumns,
-    });
+    },
+    {
+        defaultScope: {
+            attributes: { exclude: ['createdAt', 'createdBy', 'updatedAt', 'updatedBy', 'deleted'] },
+        },
+        scopes: {
+            withAuditColumns: {
+                attributes: { exclude: [] },
+            },
+        },
+    },);
     return DoctorHospital;
 };
 
