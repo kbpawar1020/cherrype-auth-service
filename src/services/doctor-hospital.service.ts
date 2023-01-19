@@ -5,6 +5,7 @@ const DoctorHospital: any = db.doctorHospital;
 export const getDoctorHospitalByDoctorId = async (id: any) => {
     const data = await DoctorHospital.findAll({
         where: { doctorId: id },
+        order: [['createdAt', 'ASC']],
     });
     return data;
 }
