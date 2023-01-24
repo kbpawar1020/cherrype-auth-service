@@ -97,7 +97,7 @@ export const OnboardConfirmDoctor = async (pgKeyId: string, pgKeySecrete: string
     await OnboardDoctor.update({
         hospitalId,
     },
-        { where: { hospitalId } }
+    { where: { hospitalId } }
     );
     const onboardResponse = await getDoctorOnboardDetailsById(id);
     const role = await getRoleByName(DOCTOR);
