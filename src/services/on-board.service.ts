@@ -94,10 +94,13 @@ export const uploadImage = async (
 };
 
 export const OnboardConfirmDoctor = async (pgKeyId: string, pgKeySecrete: string, pgAccountId: string, id: string, hospitalId: string) => {
-    await OnboardDoctor.update({
-        hospitalId,
-    },
-    { where: { hospitalId } }
+    await OnboardDoctor.update(
+        {
+            hospitalId,
+        },
+        {
+            where: { id }
+        }
     );
     const onboardResponse = await getDoctorOnboardDetailsById(id);
     const role = await getRoleByName(DOCTOR);
