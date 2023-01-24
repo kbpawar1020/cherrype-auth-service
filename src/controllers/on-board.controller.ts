@@ -49,7 +49,7 @@ export const handleDoctorOnboardBasicFormRender = async (
                 longitude: '',
                 mapUrl: '',
                 imaNo: '',
-                hospitalName:'',
+                hospitalName: '',
             },
         });
     } catch (ex) {
@@ -157,7 +157,7 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                         longitude: '',
                         mapUrl: '',
                         imaNo: '',
-                        hospitalName:'',
+                        hospitalName: '',
                     },
                 });
             } else {
@@ -185,7 +185,7 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                         longitude: '',
                         mapUrl: '',
                         imaNo: '',
-                        hospitalName:'',
+                        hospitalName: '',
                     },
                 });
             }
@@ -221,7 +221,7 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                     longitude: '',
                     mapUrl: '',
                     imaNo: '',
-                    hospitalName:'',
+                    hospitalName: '',
                 },
             });
         }
@@ -400,9 +400,9 @@ export const handleGetOnboardDetailsById = async (req: Request, res: Response, n
 
 export const handleConfirmDoctor = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const { pgKeyId, pgKeySecrete, pgAccountId, id } = req.body;
-        const message = await OnboardConfirmDoctor(pgKeyId, pgKeySecrete, pgAccountId, id);
-        res.status(200).json({ message })
+        const { pgKeyId, pgKeySecrete, pgAccountId, id, hospitalId } = req.body;
+        const message = await OnboardConfirmDoctor(pgKeyId, pgKeySecrete, pgAccountId, id, hospitalId);
+        res.status(200).json({ message });
     }
     catch (ex) {
         next(ex);
