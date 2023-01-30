@@ -1,5 +1,4 @@
-import { Op, WhereOptions } from 'sequelize';
-import { Sequelize } from 'sequelize-typescript';
+import { WhereOptions } from 'sequelize';
 import db from '../models';
 import {
     STAFF,

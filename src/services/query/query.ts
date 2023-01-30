@@ -12,7 +12,7 @@ export const getDoctorBasedOnFilters = (searchKey: any) => {
         const word = searchKeyWords[i];
         const filterQueryPart = `u."firstName" ilike '%${word}%' or u."lastName"  ilike '%${word}%' or s.specialization  ilike '%${word}%' or ud."addressLine1" ilike '%${word}%' 
         or ud."addressLine2" ilike '%${word}%' or ud."city" ilike '%${word}%' or ud.state ilike '%${word}%' or ud.country ilike '%${word}%'`;
-        filterQuery = i=== 0 ? filterQueryPart :  filterQuery + ' or ' + filterQueryPart;
+        filterQuery = i=== 0 ? filterQueryPart :  `${filterQuery  } or ${  filterQueryPart}`;
     }
 
     return `select u.id, u."firstName" , u."lastName", s."specialization", s."yearsOfExperience", 
