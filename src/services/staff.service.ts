@@ -7,6 +7,7 @@ import {
     RECEPTIONIST,
     PRACTICESTAFF,
 } from '../shared/constants/common-constants';
+import { getDoctorBasedOnFilters } from './query/query';
 import { getDoctorTotalRating } from './review.service';
 import { getRoleByName } from './role.service';
 
@@ -175,52 +176,8 @@ export const getPracticeStaffByDoctorId = async (
     return data;
 };
 
-export const getDoctorBasedOnFilter = async (searchKey: string) => {
-    const role = await getRoleByName(DOCTOR);
-    return await User.findAll({
-        attributes: ['id', 'firstName', 'lastName'],
-        where: {
-            [Op.and]: [
-                {
-                    typeOfUser: STAFF,
-                    roleId: role.id,
-                    deleted: false,
-                    active: true,
-                },
-                {
-                    [Op.or]: [
-                        Sequelize.where(Sequelize.fn("concat",
-                            Sequelize.col("user.firstName"), " ",
-                            Sequelize.col("user.lastName"), " ",
-                            Sequelize.col("staff.specialization"), " ",
-                            Sequelize.col("userDetail.addressLine1"), " ",
-                            Sequelize.col("userDetail.addressLine2"), " ",
-                            Sequelize.col("userDetail.city"), " ",
-                            Sequelize.col("userDetail.state"), " ",
-                            Sequelize.col("userDetail.country")),
-                        {
-                            [Op.iLike]: `%${searchKey}%`
-                        }),
-                    ],
-                },
-            ],
-        },
-        include: [
-            {
-                model: Staff,
-                attributes: ['specialization', 'yearsOfExperience']
-            },
-            {
-                model: UserDetail,
-                attributes: ['addressLine1', 'addressLine2', 'city', 'state', 'country']
-            },
-            {
-                model: Doctor,
-                attributes: ['consultationFee']
-            },
-        ],
-    });
-}
+export const getDoctorBasedOnFilter = async (searchKey: string) =>
+    db.sequelize.query(getDoctorBasedOnFilters(searchKey), { type: db.Sequelize.QueryTypes.SELECT });
 
 export const getRecentDoctorList = async (
     pageSize: number,
