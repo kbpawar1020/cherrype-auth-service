@@ -16,7 +16,7 @@ export const getDoctorBasedOnFilters = (searchKey: any) => {
     }
 
     return `select u.id, u."firstName" , u."lastName", s."specialization", s."yearsOfExperience", 
-    ud."addressLine1" , ud."addressLine2" ,ud."city" , ud."state" , ud."country", d."consultationFee"  
+    ud."addressLine1" , ud."addressLine2" ,ud."city" , ud."state" , ud."country", ud."profilePicture", d."consultationFee"  
     from users u
     left outer join staffs s on u."id" = s."userId" 
     left outer join "userDetails" ud on u."id" = ud."userId" 
