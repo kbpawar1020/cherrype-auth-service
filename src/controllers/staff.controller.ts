@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import { getAllTimeSlots } from '../services/booking-service.service';
+import { getAllTimeSlots, getHospitalById } from '../services/booking-service.service';
 import {
     getStaff,
     getDoctorBasedOnFilter,
@@ -45,7 +45,14 @@ export const getDoctorDetailsById = async (
 ) => {
     try {
         const { id } = req.params;
+        let primaryHospital: any = {};
         const data = await getDoctorById(id);
+        const hospitalId = data?.doctorHospital?.hospitalId;
+        if (hospitalId) {
+            const hospitalResponse = await getHospitalById(hospitalId, req.headers.authorization!);
+            primaryHospital = hospitalResponse.data.data;
+            data.doctorHospital.dataValues.hospital = primaryHospital;
+        }
         res.status(200).json({ data });
     } catch (ex) {
         next(ex);

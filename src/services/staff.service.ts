@@ -137,7 +137,7 @@ export const getDoctorById = async (id: any) => {
             },
             {
                 model: DoctorHospital,
-
+                where: { isPrimary: true }
             },
         ],
     });
