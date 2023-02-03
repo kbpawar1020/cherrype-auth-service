@@ -9,7 +9,7 @@ export const getGeoLocationByLatitudeAndLongitude = async (latitude: any, longit
         const { data }: any = response;
         if (data?.results?.length > 0) {
             if (data?.results[0].address_components.length > 0) {
-                level2 = data?.results[0].address_components.find((x: any) => x.types.includes("administrative_area_level_2"));
+                level2 = data?.results[0].address_components.find((x: any) => x.types.includes("locality"));
                 const locality = data?.results[0].address_components.find((x: any) => x.types.includes("sublocality_level_1") && x.types.includes("sublocality"));
                 if (!level2) {
                     level2 = data?.results[0].address_components.find((x: any) => x.types.includes("administrative_area_level_3"));

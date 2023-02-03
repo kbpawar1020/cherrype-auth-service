@@ -327,6 +327,11 @@ export const createUser = async (body: any) => {
 export const getAllUsers = async () =>
     await User.findAll({
         where: { deleted: false },
+        include: [
+            {
+                model: UserDetail
+            },
+        ],
     });
 
 export const getUser = async (filter: WhereOptions) =>
