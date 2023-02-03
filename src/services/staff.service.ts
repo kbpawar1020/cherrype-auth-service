@@ -1,5 +1,4 @@
-import { Op, WhereOptions } from 'sequelize';
-import { Sequelize } from 'sequelize-typescript';
+import { WhereOptions } from 'sequelize';
 import db from '../models';
 import {
     STAFF,
@@ -7,6 +6,7 @@ import {
     RECEPTIONIST,
     PRACTICESTAFF,
 } from '../shared/constants/common-constants';
+import { getDoctorBasedOnFilters } from './query/query';
 import { getDoctorTotalRating } from './review.service';
 import { getRoleByName } from './role.service';
 
@@ -15,6 +15,7 @@ const User: any = db.user;
 const UserDetail: any = db.userDetail;
 const Doctor: any = db.doctor;
 const QuickResponseCode: any = db.quickResponseCode;
+const DoctorHospital: any = db.doctorHospital;
 
 export const getStaff = async (
     roleType: string,
@@ -134,6 +135,10 @@ export const getDoctorById = async (id: any) => {
                     },
                 ],
             },
+            {
+                model: DoctorHospital,
+                where: { isPrimary: true }
+            },
         ],
     });
     if (data && data.staff) {
@@ -170,48 +175,8 @@ export const getPracticeStaffByDoctorId = async (
     return data;
 };
 
-export const getDoctorBasedOnFilter = async (searchKey: string) => {
-    const role = await getRoleByName(DOCTOR);
-    return await User.findAll({
-        where: {
-            [Op.and]: [
-                {
-                    typeOfUser: STAFF,
-                    roleId: role.id,
-                    deleted: false,
-                    active: true,
-                },
-                {
-                    [Op.or]: [
-                        Sequelize.where(Sequelize.fn("concat",
-                            Sequelize.col("user.firstName"), " ",
-                            Sequelize.col("user.lastName"), " ",
-                            Sequelize.col("staff.specialization"), " ",
-                            Sequelize.col("userDetail.addressLine1"), " ",
-                            Sequelize.col("userDetail.addressLine2"), " ",
-                            Sequelize.col("userDetail.city"), " ",
-                            Sequelize.col("userDetail.state"), " ",
-                            Sequelize.col("userDetail.country")),
-                        {
-                            [Op.iLike]: `%${searchKey}%`
-                        }),
-                    ],
-                },
-            ],
-        },
-        include: [
-            {
-                model: Staff,
-            },
-            {
-                model: UserDetail,
-            },
-            {
-                model: Doctor,
-            },
-        ],
-    });
-}
+export const getDoctorBasedOnFilter = async (searchKey: string) =>
+    db.sequelize.query(getDoctorBasedOnFilters(searchKey), { type: db.Sequelize.QueryTypes.SELECT });
 
 export const getRecentDoctorList = async (
     pageSize: number,
@@ -220,28 +185,22 @@ export const getRecentDoctorList = async (
     const offset = (pageNumber - 1) * pageSize;
     const role = await getRoleByName(DOCTOR);
     return await User.findAndCountAll({
+        attributes: ['id', 'firstName', 'lastName', 'createdAt'],
+        order: [['createdAt', 'DESC']],
         where: {
             typeOfUser: STAFF,
             roleId: role.id,
             deleted: false,
             active: true
         },
-        order: [['createdAt', 'DESC']],
-
         include: [
             {
-                model: Staff,
-            },
-            {
                 model: UserDetail,
+                attributes: ['profilePicture']
             },
             {
-                model: Doctor,
-                include: [
-                    {
-                        model: QuickResponseCode,
-                    },
-                ],
+                model: Staff,
+                attributes: ['specialization']
             },
         ],
         offset,
@@ -249,3 +208,26 @@ export const getRecentDoctorList = async (
     })
 }
 
+export const getDoctorBySymptoms = async (specialization: any) => {
+    const doctors = await User.findAll({
+        attributes: ['firstName', 'lastName', 'id', 'typeOfUser', 'phoneNumber', 'email'],
+        where: { active: true },
+        include: [
+            {
+                model: UserDetail,
+                attributes: ['gender', 'profilePicture', 'addressLine1', 'addressLine2', 'city', 'pinCode', 'state', 'country', 'emergencyContact', 'mapUrl', 'latitude', 'longitude']
+
+            },
+            {
+                model: Staff,
+                attributes: ['specialization', 'yearsOfExperience', 'avgRating', 'about'],
+                where: { specialization },
+            },
+            {
+                model: Doctor,
+                attributes: ['consultationFee', 'followUpFee', 'upiId'],
+            }
+        ]
+    });
+    return doctors;
+}

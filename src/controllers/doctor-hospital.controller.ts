@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
-import { getHospitalList } from '../services/booking-service.service';
-import { addDoctorsHospital, checkHospitalExists, getDoctorHospitalByDoctorId } from '../services/doctor-hospital.service';
+import { getAllTimeSlotsByDoctorId, getHospitalList } from '../services/booking-service.service';
+import { addDoctorsHospital, checkHospitalExists, deleteHospitalByDoctorId, getDoctorHospitalByDoctorId, setPrimaryHospitalByDoctorId } from '../services/doctor-hospital.service';
 
 export const handleGetDoctorHospitalByDoctorId = async (
     req: Request,
@@ -38,6 +38,46 @@ export const handleAddDoctorsHospital = async (
         else {
             res.status(500).json({ message: 'Hospital already present in your list' });
         }
+    } catch (ex) {
+        next(ex);
+    }
+}
+
+export const handleDeleteHospitalByDoctorId = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const { doctorId, hospitalId } = req.body;
+        const practiceTime = await getAllTimeSlotsByDoctorId(doctorId, req.headers.authorization!)
+        const doctorsPracticeTimeHospitals = practiceTime?.data?.data;
+        let hospitals: any[] = [];
+        if (doctorsPracticeTimeHospitals.length > 0) {
+            hospitals = doctorsPracticeTimeHospitals[0]?.practiceTimeSchedules.filter((hp: any) => hp.hospitalId === hospitalId)
+        }
+        if (hospitals.length === 0) {
+            const deleteHospital = await deleteHospitalByDoctorId(doctorId, hospitalId);
+            res.status(200).json({ data: deleteHospital, message: 'Doctor-Hospital Deleted Successfully' });
+        } else {
+            res.status(500).json({ message: 'Hospital is saved in practice time' })
+        }
+
+    } catch (ex) {
+        next(ex);
+    }
+}
+
+export const handleSetPrimaryHospitalByDoctorId = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+        const { id, doctorId } = req.query;
+        const { isPrimary } = req.body
+        const response = await getDoctorHospitalByDoctorId(doctorId);
+        const doctorHospitalList = JSON.parse(JSON.stringify(response));
+        const isPrimaryHospital = doctorHospitalList.find((item: any) => item?.isPrimary === true);
+        if (isPrimaryHospital) {
+            const primaryId = isPrimaryHospital?.id;
+            const setPrimary = false;
+            await setPrimaryHospitalByDoctorId(primaryId, setPrimary);
+        }
+        await setPrimaryHospitalByDoctorId(id, isPrimary);
+        res.status(200).json({ message: 'Primary hospital saved successfully' });
     } catch (ex) {
         next(ex);
     }

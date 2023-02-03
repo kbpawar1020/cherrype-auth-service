@@ -96,8 +96,21 @@ const OnboardDoctorModel = (sequelize: Sequelize, _Sequelize: any) => {
         imaNo: {
             type: DataTypes.STRING,
         },
+        hospitalName: {
+            type: DataTypes.STRING,
+        },
         ...auditColumns,
-    });
+    },
+    {
+        defaultScope: {
+            attributes: { exclude: ['createdAt', 'createdBy', 'updatedAt', 'updatedBy', 'deleted'] },
+        },
+        scopes: {
+            withAuditColumns: {
+                attributes: { exclude: [] },
+            },
+        },
+    },);
     return OnboardDoctor;
 };
 

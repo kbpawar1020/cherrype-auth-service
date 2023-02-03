@@ -11,7 +11,7 @@ import {
 import { onboardUploadFile } from './uploadImage.controller';
 import { getPasswordHash } from '../shared/utils/auth-utils';
 
-const OnboardDoctorModel: any = db.onboardDoctor;
+const OnboardDoctor: any = db.onboardDoctor;
 const User: any = db.user;
 export const handleDoctorOnboardBasicFormRender = async (
     req: Request,
@@ -49,6 +49,7 @@ export const handleDoctorOnboardBasicFormRender = async (
                 longitude: '',
                 mapUrl: '',
                 imaNo: '',
+                hospitalName: '',
             },
         });
     } catch (ex) {
@@ -76,7 +77,8 @@ export const handleDoctorOnboardBasicFormSubmit = async (
         longitude,
         mapUrl,
         imaNo,
-        state
+        state,
+        hospitalName
     } = req.body;
     const loginURL = DOCTOR_PORTAL_URL;
     const email = req.body.emailId;
@@ -87,7 +89,7 @@ export const handleDoctorOnboardBasicFormSubmit = async (
         let onboardData;
         if (!isEmailOrPhoneExist) {
             if (hospitalList) {
-                onboardData = await OnboardDoctorModel.create({
+                onboardData = await OnboardDoctor.create({
                     firstName,
                     lastName,
                     hospitalId: hospitalList || "",
@@ -105,11 +107,12 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                     latitude,
                     longitude,
                     mapUrl,
-                    imaNo
+                    imaNo,
+                    hospitalName
                 });
             }
             else {
-                onboardData = await OnboardDoctorModel.create({
+                onboardData = await OnboardDoctor.create({
                     firstName,
                     lastName,
                     specialization: specializations,
@@ -126,7 +129,8 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                     latitude,
                     longitude,
                     mapUrl,
-                    imaNo
+                    imaNo,
+                    hospitalName
                 });
             }
             if (onboardData) {
@@ -152,7 +156,8 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                         latitude: '',
                         longitude: '',
                         mapUrl: '',
-                        imaNo: ''
+                        imaNo: '',
+                        hospitalName: '',
                     },
                 });
             } else {
@@ -180,6 +185,7 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                         longitude: '',
                         mapUrl: '',
                         imaNo: '',
+                        hospitalName: '',
                     },
                 });
             }
@@ -215,6 +221,7 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                     longitude: '',
                     mapUrl: '',
                     imaNo: '',
+                    hospitalName: '',
                 },
             });
         }
@@ -318,7 +325,7 @@ export const handleDoctorOnboardAdvanceFormSubmit = async (
                 else {
                     const uploadResponse = await onboardUploadFile(req);
                     if (uploadResponse) {
-                        await OnboardDoctorModel.update(
+                        await OnboardDoctor.update(
                             {
                                 ifsc: ifscCode,
                                 panCard,
@@ -393,9 +400,9 @@ export const handleGetOnboardDetailsById = async (req: Request, res: Response, n
 
 export const handleConfirmDoctor = async (req: Request, res: Response, next: NextFunction) => {
     try {
-        const { pgKeyId, pgKeySecrete, pgAccountId, id } = req.body;
-        const message = await OnboardConfirmDoctor(pgKeyId, pgKeySecrete, pgAccountId, id);
-        res.status(200).json({ message })
+        const { pgKeyId, pgKeySecrete, pgAccountId, id, hospitalId } = req.body;
+        const message = await OnboardConfirmDoctor(pgKeyId, pgKeySecrete, pgAccountId, id, hospitalId);
+        res.status(200).json({ message });
     }
     catch (ex) {
         next(ex);

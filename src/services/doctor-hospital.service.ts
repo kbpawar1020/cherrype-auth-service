@@ -5,6 +5,7 @@ const DoctorHospital: any = db.doctorHospital;
 export const getDoctorHospitalByDoctorId = async (id: any) => {
     const data = await DoctorHospital.findAll({
         where: { doctorId: id },
+        order: [['createdAt', 'ASC']],
     });
     return data;
 }
@@ -27,5 +28,23 @@ export const addDoctorsHospital = async (body: any) => {
         hospitalId,
         doctorId,
         isPrimary: false
+    })
+}
+
+export const deleteHospitalByDoctorId = async (doctorId: string, hospitalId: string) => {
+    await DoctorHospital.destroy({
+        where: {
+            doctorId,
+            hospitalId,
+        },
+    });
+}
+
+export const setPrimaryHospitalByDoctorId = async (id: any, isPrimary: boolean) => {
+    await DoctorHospital.update({
+        isPrimary,
+    }, {
+        where: { id }
+
     })
 }

@@ -25,6 +25,7 @@ const Staff: any = db.staff;
 const Doctor: any = db.doctor;
 const Permission: any = db.permission;
 const RolePermission: any = db.rolePermission;
+const DoctorHospital: any = db.doctorHospital;
 
 export const sendPasswordSetupEmail = async (id: string, email: string, firstName: string) => {
     const payload = {
@@ -116,13 +117,14 @@ export const createUser = async (body: any) => {
         latitude,
         longitude,
         mapUrl,
+        hospitalId,
     } = body;
-
     let message;
     let patientData;
     let isKycCompleted;
     let data;
     let doctor;
+    let doctorHospital;
     let hashedPassword = '';
     const status = true
     if (password) {
@@ -208,6 +210,11 @@ export const createUser = async (body: any) => {
                 pgAccountId,
                 upiId,
                 deleted: false,
+            });
+            doctorHospital = await DoctorHospital.create({
+                doctorId: data.id,
+                hospitalId,
+                isPrimary: true,
             });
         }
         message = 'User added successfully';
@@ -314,12 +321,17 @@ export const createUser = async (body: any) => {
         }
         message = 'User Updated Successfully';
     }
-    return { status, message, patientData, data, doctor };
+    return { status, message, patientData, data, doctor, doctorHospital };
 };
 
 export const getAllUsers = async () =>
     await User.findAll({
         where: { deleted: false },
+        include: [
+            {
+                model: UserDetail
+            },
+        ],
     });
 
 export const getUser = async (filter: WhereOptions) =>

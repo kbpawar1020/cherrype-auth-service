@@ -64,7 +64,18 @@ const UserDetailModel = (sequelize: Sequelize, _Sequelize: any) => {
             type: DataTypes.DECIMAL(11, 8)
         },
         ...auditColumns,
-    });
+    },
+    {
+        defaultScope: {
+            attributes: { exclude: ['createdAt', 'createdBy', 'updatedAt', 'updatedBy', 'deleted'] },
+        },
+        scopes: {
+            withAuditColumns: {
+                attributes: { exclude: [] },
+            },
+        },
+    },
+    );
     return UserDetails;
 };
 
