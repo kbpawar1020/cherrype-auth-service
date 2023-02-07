@@ -196,11 +196,11 @@ export const getRecentDoctorList = async (
         include: [
             {
                 model: UserDetail,
-                attributes: ['profilePicture']
+                attributes: ['profilePicture', 'addressLine1', 'addressLine2', 'city']
             },
             {
                 model: Staff,
-                attributes: ['specialization']
+                attributes: ['specialization', 'yearsOfExperience']
             },
         ],
         offset,
