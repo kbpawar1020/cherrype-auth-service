@@ -21,3 +21,20 @@ export const getTestimonial = async () => {
     })
     return data;
 }
+
+export const updateTestimonialById = async (id: any, name: any, age: any, designation: any, message: any, profilePhoto: any) => {
+    const data = await Testimonial.update(
+        {
+            name,
+            age,
+            designation,
+            message,
+            profilePhoto
+        },
+        {
+            where: {
+                id
+            }
+        })
+    return data;
+}
