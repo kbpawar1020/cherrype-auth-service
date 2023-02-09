@@ -45,6 +45,7 @@ export const BASE_ROUTES = {
     FEEDBACK: `${BASE_URL}feedback`,
     DOCTOR_HOSPITAL: `${BASE_URL}doctor-hospital`,
     LOCATION: `${BASE_URL}location`,
+    TESTIMONIAL: `${BASE_URL}testimonial`
 };
 
 export const ROUTES = {

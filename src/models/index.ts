@@ -17,6 +17,7 @@ import OnboardDoctorModel from './onBoardDoctor.model';
 import PushNotificationModel from './push-notification-token.model';
 import FeedbackModel from './feedback.model';
 import DoctorHospitalModel from './doctor-hospital.model';
+import TestimonialModel from './testimonial.model';
 
 const sequelize = new Sequelize(config.DB, config.USER, config.PASSWORD, {
     host: config.HOST,
@@ -30,7 +31,7 @@ const sequelize = new Sequelize(config.DB, config.USER, config.PASSWORD, {
         idle: config.pool.idle,
     },
 });
-const db:any = {
+const db: any = {
     Sequelize,
     sequelize,
     user: UserModel(sequelize, Sequelize),
@@ -49,7 +50,8 @@ const db:any = {
     onboardDoctor: OnboardDoctorModel(sequelize, Sequelize),
     pushNotification: PushNotificationModel(sequelize, Sequelize),
     feedback: FeedbackModel(sequelize, Sequelize),
-    doctorHospital: DoctorHospitalModel(sequelize, Sequelize)
+    doctorHospital: DoctorHospitalModel(sequelize, Sequelize),
+    testimonial: TestimonialModel(sequelize, Sequelize),
 };
 
 db.role.belongsToMany(db.permission, { through: db.rolePermission });
@@ -71,7 +73,7 @@ db.userDetail.belongsTo(db.user, { foreignKey: 'userId' });
 db.user.hasOne(db.doctor);
 db.doctor.belongsTo(db.user, { foreignKey: 'userId' });
 
-db.user.belongsTo(db.doctorHospital,{
+db.user.belongsTo(db.doctorHospital, {
     foreignKey: 'id',
     targetKey: 'doctorId',
 });
