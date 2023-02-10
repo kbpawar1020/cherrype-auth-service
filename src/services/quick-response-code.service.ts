@@ -25,7 +25,7 @@ export const generateQR = async (doctorUpiId: string, doctorName: string, curren
         width: 300,
         height: 300,
         data: encodeURI(qrCodeLink),
-        image: 'https://healthok-public.s3.ap-south-1.amazonaws.com/uploads/healthOk-1670402074755.png',
+        image: 'https://healthok-public.s3.ap-south-1.amazonaws.com/uploads/healthOk-1675924157170.png',
         dotsOptions: {
             color: BLACK,
             type: 'rounded',
@@ -58,7 +58,7 @@ export const qrImage = async (doctorUpiId: string, doctorName: string, doctorId:
         <style>
         body { 
             width: 450px; 
-            height: 620px; 
+            height: 750px; 
             border-radius: 40px;
         }
             img {
@@ -74,7 +74,7 @@ export const qrImage = async (doctorUpiId: string, doctorName: string, doctorId:
                 background-color: aliceblue;
                 padding: 20px;
                 margin-top:30px;
-                margin-bottom: 5px;
+                margin-bottom: 25px;
             }
     
             h2 {
@@ -87,22 +87,25 @@ export const qrImage = async (doctorUpiId: string, doctorName: string, doctorId:
                 display: grid;
                 column-gap: 20px;
                 grid-template-columns: auto auto auto auto;
-                margin-top: 30px;
-                margin-bottom: 20px;
+                 margin-top: 30px;
+                 margin-bottom: 20px;
             }
     
             .grid-item {
                 text-align: center;
-                margin-bottom: 20px;
+                 margin-bottom: 20px;
             }
     
             .card {
                 box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
                 transition: 0.3s;
                 width: 100%;
+                height: 100%
                 align-items: center;
             }
-
+            .cherrype-logo{
+                margin-top: 20px
+            }
             .doctor-name {
                 text-transform: uppercase;
             }
@@ -113,41 +116,43 @@ export const qrImage = async (doctorUpiId: string, doctorName: string, doctorId:
     </head>
     
     <body>
-        <div class="card">
+        <div class="card" height="100%">
             <div class="container-fluid">
                 <div style="display:flex; justify-content: center;">
                     <div>
                         <div style="width:100%;">
-                            <h1><b> <div class="doctor-name">DR. ${doctorName}</div></b></h1>
+                        <img class="cherrype-logo" src="https://healthok-public.s3.ap-south-1.amazonaws.com/uploads/healthOk-1675924124434.png" alt="cherryPe logo" width="180px"> 
+
+                        <h1><b> <div class="doctor-name">DR. ${doctorName}</div></b></h1>
 
                             <img src = "https://healthok-public.s3.ap-south-1.amazonaws.com/QRCode/QR-${doctorId}.png
                             "width="300px" height="300px" align-item: center>
                        
                                 <h4 style=" text-align: center">${doctorUpiId}</h4>
 
-                            <h2><b>Scan and pay with any BHIM UPI app</b></h1>
+                            <h2><b>Scan and pay with any BHIM UPI app</b></h2>
                                 <img src="https://healthok-public.s3.ap-south-1.amazonaws.com/uploads/healthOk-1670500547302.png"
                                     alt="bhim-upi" width="300px">
                         </div>
     
                         <div class="grid-container">
-                        <div class="grid-item">
-                            <img src="https://healthok-public.s3.ap-south-1.amazonaws.com/uploads/healthOk-1670501065034.png"
+                            <div class="grid-item">
+                                <img src="https://healthok-public.s3.ap-south-1.amazonaws.com/uploads/healthOk-1670501065034.png"
                                 alt="G-pay" width="70px">
-                        </div>
-                        <div class="grid-item">
-                            <img src="https://healthok-public.s3.ap-south-1.amazonaws.com/uploads/healthOk-1671096961321.png"
+                            </div>
+                            <div class="grid-item">
+                                <img src="https://healthok-public.s3.ap-south-1.amazonaws.com/uploads/healthOk-1671096961321.png"
                                 alt="phone-pe" width="100px">
-                        </div>
-                        <div class="grid-item">
-                            <img src="https://healthok-public.s3.ap-south-1.amazonaws.com/uploads/healthOk-1670500797051.png"
+                            </div>
+                            <div class="grid-item">
+                                <img src="https://healthok-public.s3.ap-south-1.amazonaws.com/uploads/healthOk-1670500797051.png"
                                 alt="paytm" width="70px">
-                        </div>
-                        <div class="grid-item">
-                            <img src="https://healthok-public.s3.ap-south-1.amazonaws.com/uploads/healthOk-1670576238330.png"
+                            </div>
+                            <div class="grid-item">
+                                <img src="https://healthok-public.s3.ap-south-1.amazonaws.com/uploads/healthOk-1670576238330.png"
                                 alt="amazon-pay" width="100px">
+                            </div>
                         </div>
-                    </div>
                     </div>
                 </div>
             </div>
@@ -196,7 +201,7 @@ export const regenerateQR = async (doctorUpiId: string, doctorName: string, curr
         width: 300,
         height: 300,
         data: encodeURI(qrCodeLink),
-        image: 'https://healthok-public.s3.ap-south-1.amazonaws.com/uploads/healthOk-1670402074755.png',
+        image: 'https://healthok-public.s3.ap-south-1.amazonaws.com/uploads/healthOk-1675924157170.png',
         dotsOptions: {
             color: BLACK,
             type: 'rounded',
