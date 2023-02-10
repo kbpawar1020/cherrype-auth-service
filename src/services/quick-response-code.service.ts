@@ -233,11 +233,11 @@ export const updateRegenerateQuickResponseCode = async (
         qrType,
 
     },
-        {
-            where: {
-                id: doctorId
-            }
+    {
+        where: {
+            id: doctorId
         }
+    }
     );
     return res;
 };
