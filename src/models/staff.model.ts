@@ -31,6 +31,9 @@ const StaffModel = (sequelize: Sequelize, _Sequelize: any) => {
         about: {
             type: DataTypes.STRING,
         },
+        qualification:{
+            type:DataTypes.STRING
+        },
         ...auditColumns,
     },
     {
