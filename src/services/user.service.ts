@@ -118,6 +118,7 @@ export const createUser = async (body: any) => {
         longitude,
         mapUrl,
         hospitalId,
+        qualification
     } = body;
     let message;
     let patientData;
@@ -196,6 +197,7 @@ export const createUser = async (body: any) => {
                 imaNo,
                 doctorId,
                 about,
+                qualification,
                 deleted: false,
             });
         }
@@ -292,6 +294,7 @@ export const createUser = async (body: any) => {
                     imaNo,
                     doctorId,
                     about,
+                    qualification
                 },
                 {
                     where: {
@@ -444,6 +447,7 @@ export const editUser = async (req: any, next: NextFunction) => {
         latitude,
         longitude,
         mapUrl,
+        qualification
     } = req.body;
     try {
         const encryptedPanNumber = panNumber ? await encryptData(panNumber) : '';
@@ -502,6 +506,7 @@ export const editUser = async (req: any, next: NextFunction) => {
                 {
                     specialization,
                     yearsOfExperience,
+                    qualification
                 },
                 {
                     where: { userId: loggedInUser },

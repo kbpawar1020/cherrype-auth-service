@@ -200,7 +200,7 @@ export const getRecentDoctorList = async (
             },
             {
                 model: Staff,
-                attributes: ['specialization', 'yearsOfExperience']
+                attributes: ['specialization', 'yearsOfExperience', 'qualification']
             },
         ],
         offset,
@@ -220,7 +220,7 @@ export const getDoctorBySymptoms = async (specialization: any) => {
             },
             {
                 model: Staff,
-                attributes: ['specialization', 'yearsOfExperience', 'avgRating', 'about'],
+                attributes: ['specialization', 'yearsOfExperience', 'avgRating', 'about', 'qualification'],
                 where: { specialization },
             },
             {
