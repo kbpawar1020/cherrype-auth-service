@@ -50,6 +50,7 @@ export const handleDoctorOnboardBasicFormRender = async (
                 mapUrl: '',
                 imaNo: '',
                 hospitalName: '',
+                qualification: '',
             },
         });
     } catch (ex) {
@@ -78,7 +79,8 @@ export const handleDoctorOnboardBasicFormSubmit = async (
         mapUrl,
         imaNo,
         state,
-        hospitalName
+        hospitalName,
+        qualification
     } = req.body;
     const loginURL = DOCTOR_PORTAL_URL;
     const email = req.body.emailId;
@@ -108,7 +110,8 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                     longitude,
                     mapUrl,
                     imaNo,
-                    hospitalName
+                    hospitalName,
+                    qualification
                 });
             }
             else {
@@ -130,7 +133,8 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                     longitude,
                     mapUrl,
                     imaNo,
-                    hospitalName
+                    hospitalName,
+                    qualification
                 });
             }
             if (onboardData) {
@@ -158,6 +162,7 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                         mapUrl: '',
                         imaNo: '',
                         hospitalName: '',
+                        qualification: '',
                     },
                 });
             } else {
@@ -186,6 +191,7 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                         mapUrl: '',
                         imaNo: '',
                         hospitalName: '',
+                        qualification: '',
                     },
                 });
             }
@@ -222,6 +228,7 @@ export const handleDoctorOnboardBasicFormSubmit = async (
                     mapUrl: '',
                     imaNo: '',
                     hospitalName: '',
+                    qualification: '',
                 },
             });
         }
