@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
+import { getDistance } from 'geolib';
 import { getAllTimeSlots, getHospitalById } from '../services/booking-service.service';
 import {
     getStaff,
@@ -45,13 +46,19 @@ export const getDoctorDetailsById = async (
 ) => {
     try {
         const { id } = req.params;
+        const { longitude, latitude } = req.query;
         let primaryHospital: any = {};
         const data = await getDoctorById(id);
         const hospitalId = data?.doctorHospital?.hospitalId;
         if (hospitalId) {
             const hospitalResponse = await getHospitalById(hospitalId, req.headers.authorization!);
             primaryHospital = hospitalResponse.data.data;
+            const distance = getDistance(
+                { latitude: String(latitude), longitude: String(longitude) },
+                { latitude: primaryHospital.latitude, longitude: primaryHospital.longitude }
+            )
             data.doctorHospital.dataValues.hospital = primaryHospital;
+            data.doctorHospital.dataValues.hospital.distance = distance;
         }
         res.status(200).json({ data });
     } catch (ex) {
