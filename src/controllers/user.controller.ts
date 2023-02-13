@@ -75,7 +75,7 @@ export const handleCreateUser = async (
                 );
                 if (s3UploadResponse?.Location) {
                     await addQuickResponseCode(
-                        s3UploadResponse.Location,
+                        s3UploadResponse.Key,
                         doctorId,
                         QR_TYPES.DOCTOR
                     );
