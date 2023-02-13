@@ -15,7 +15,6 @@ import {
     ACTIVE_INACTIVE,
     ADMIN_ROUTE,
     EMPTY_ROUTE,
-    FAQ,
     GET_QR_ROUTE,
     ID_ROUTE,
     NAME_ROUTE,
