@@ -30,6 +30,7 @@ export const SYMPTOMS = '/symptoms/:symptom';
 export const SYMPTOMS_TYPES = '/symptom/types';
 export const FAQ = '/faq';
 export const BANNER = '/banner';
+export const SPECIALIZATION = '/specialization';
 
 export const BASE_ROUTES = {
     HEALTH_CHECK: `${BASE_URL}healthcheck`,
