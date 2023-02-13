@@ -29,7 +29,7 @@ export const handleGetNearDoctorsBasedOnPatientsGeoLocation = async (
 
         const doctorsHavePracticeTime: any = [];
         data.forEach((element: any) => {
-            const doctor = practiceTimeSavedDoctorsResponse.find((ptsd: any) => ptsd.doctorId === element.userId);
+            const doctor = practiceTimeSavedDoctorsResponse.find((ptsd: any) => ptsd.doctorId === element.id);
             if (doctor) {
                 doctorsHavePracticeTime.push(element);
             }
