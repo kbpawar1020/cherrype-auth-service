@@ -250,7 +250,11 @@ export const handleGetFAQDetails = (
     res: Response,
     next: NextFunction
 ) => {
+    try {
+        const response = faqList;
+        res.status(200).json({ data: response, message: 'FAQ Details' });
 
-    const response = faqList;
-    res.status(200).json({ data: response, message: 'FAQ Details' });
+    } catch (ex) {
+        next(ex);
+    }
 }
