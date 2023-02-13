@@ -14,7 +14,7 @@ export const QR_TYPES = {
 };
 
 export const SPECIALIZATIONS = [
-    "Ear, Nose, and Throat Specialist",
+    "ENT",
     "Neurologist",
     "Dentist",
     "Allergist",
@@ -31,14 +31,19 @@ export const SPECIALIZATIONS = [
     "Obstetrician",
     "Occupational therapist",
     "Oncologist",
-    "Ophthalmologist",
+    "Optometry",
     "Paediatrician",
     "Physical therapist",
     "Podiatrist",
     "Psychiatrist",
     "Radiologist",
     "Surgeon",
-    "General Physician"
+    "General Physician",
+    "Orthopedian",
+    "Hematology",
+    "Gastroenterologist",
+    "Lab Test",
+    "Pulmonologist"
 ];
 
 export const PENDING = 'PENDING';
