@@ -20,6 +20,7 @@ import doctorHospitalRouter from './routes/doctor-hospital.route';
 import doctorRouter from './routes/doctor.route';
 import locationRouter from './routes/location.route';
 import testimonialRouter from './routes/testimonial.route';
+import faqRouter from './routes/faq.route';
 
 const {
     verifyAuth,
@@ -64,7 +65,8 @@ app.use(BASE_ROUTES.FEEDBACK, feedbackRouter);
 app.use(BASE_ROUTES.DOCTOR_HOSPITAL, doctorHospitalRouter)
 app.use(BASE_ROUTES.DOCTOR, verifyAuth, doctorRouter);
 app.use(BASE_ROUTES.LOCATION, verifyAuth, locationRouter);
-app.use(BASE_ROUTES.TESTIMONIAL, testimonialRouter)
+app.use(BASE_ROUTES.TESTIMONIAL, testimonialRouter);
+app.use(BASE_ROUTES.FAQ, faqRouter);
 
 app.use(errorHandler);
 
