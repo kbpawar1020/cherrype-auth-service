@@ -21,6 +21,7 @@ import {
     editActiveInactiveDoctor,
 } from '../services/user.service';
 import { DOCTOR, PATIENT, QR_TYPES } from '../shared/constants/common-constants';
+import { faqList } from '../shared/constants/faq';
 
 export const handleCreateUser = async (
     req: Request,
@@ -242,4 +243,14 @@ export const handleChangeActiveInactiveDoctor = async (
     } catch (ex) {
         next(ex);
     }
+}
+
+export const handleGetFAQDetails = (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+
+    const response = faqList;
+    res.status(200).json({ data: response, message: 'FAQ Details' });
 }
