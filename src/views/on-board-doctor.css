@@ -105,7 +105,12 @@ html * {
     padding: 10px 0;
     position: relative;
 }
-
+.or{
+    display: flex;
+    color:gray;
+    margin-top: 5%;
+    padding: 5px 6px 0px 0px;
+}
 .errorMsg {
     color: #d11124;
     margin-left: 20px;
@@ -132,6 +137,7 @@ html * {
 
 #selectHospital{
     font-size: 14px;
+    cursor: pointer;
 }
 
 #specializations{
