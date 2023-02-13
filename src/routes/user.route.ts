@@ -10,7 +10,6 @@ import {
     handleRegenerateQrCode,
     handleGetQrCode,
     handleChangeActiveInactiveDoctor,
-    handleGetFAQDetails,
 } from '../controllers/user.controller';
 import {
     ACTIVE_INACTIVE,
@@ -25,7 +24,6 @@ import {
 
 const userRouter = express.Router();
 
-userRouter.get(FAQ, handleGetFAQDetails);
 userRouter.post(EMPTY_ROUTE, handleCreateUser);
 userRouter.get(ADMIN_ROUTE, handleGetAdminList);
 userRouter.get(EMPTY_ROUTE, handleGetAllUsers);
