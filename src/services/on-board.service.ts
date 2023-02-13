@@ -130,7 +130,7 @@ export const OnboardConfirmDoctor = async (pgKeyId: string, pgKeySecrete: string
         );
         if (s3UploadResponse?.Location) {
             await addQuickResponseCode(
-                s3UploadResponse.Location,
+                s3UploadResponse.key,
                 doctorId,
                 QR_TYPES.DOCTOR
             );
