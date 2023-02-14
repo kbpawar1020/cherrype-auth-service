@@ -106,21 +106,28 @@ export const handleGetRecentDoctorList = async (
     next: NextFunction
 ) => {
     try {
-        const pageSize = Number(req.query.pageSize) || 5;
-        const pageNumber = Number(req.query.pageNumber) || 1;
-        const data = await getRecentDoctorList(pageSize, pageNumber);
-        const practiceTimeSavedDoctorsResponse = await getAllTimeSlots(req.headers.authorization!)
-        const practiceTimeSavedDoctors = practiceTimeSavedDoctorsResponse.data.data;
-        const doctorsHavePracticeTime: any = [];
-        data.rows.forEach((element: any) => {
-            const doctor = practiceTimeSavedDoctors.find((ptd: any) => ptd.doctorId === element.id);
-            if (doctor) {
-                doctorsHavePracticeTime.push(element);
+        const { userId } = req.query;
+        const getRecentDoctor = await getRecentDoctorList(userId);
+        const uniqByKeepLast = async (data: any, key: any) =>
+            [...new Map(data?.map((x: any) => [key(x), x])).values()]
+
+        const data: any = await uniqByKeepLast(getRecentDoctor, (it: any) => it?.doctorId)
+        /* eslint no-param-reassign: "off" */
+        data.map((i: any) => {
+            i.userDetail = {
+                profilePicture: i.profilePicture,
+                addressLine1: i.addressLine1,
+                addressLine2: i.addressLine2,
+                city: i.city
             }
+            i.staff = {
+                specialization: i.specialization,
+                yearsOfExperience: i.yearsOfExperience,
+                qualification: i.qualification
+            }
+            return i
         });
-        data.rows = doctorsHavePracticeTime;
-        data.count = doctorsHavePracticeTime.length;
-        res.status(200).json({ data });
+        res.status(200).json({ data: { rows: data || [] } });
     } catch (ex) {
         next(ex);
     }
