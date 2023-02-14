@@ -197,11 +197,14 @@ option:first-of-type {
     font-size: 14px;
 }
 
-.btn-primary {
+.btn-color {
     background-color: #046465;
     color: #fff;
 }
-
+.btn-color:hover {
+    background-color: #046465;
+    color: #fff;
+}
 .error-message,
 .link-error-message {
     font-weight: 500;
