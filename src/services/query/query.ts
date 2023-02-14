@@ -7,7 +7,7 @@ left outer JOIN "userDetails" ud ON u.id = ud."userId" and u.active = 'true' and
 left outer join doctors d on u.id = d."userId" left outer join staffs s on u.id= s."userId" 
 left outer join ( select COUNT(*) as "countT" ,"doctorId" from  "practiceTimes" group by "doctorId"  ) as pt on u.id=pt."doctorId"
 left outer join   (select h.longitude as h_longitude ,h.latitude as h_latitude,dh."isPrimary",dh."doctorId" from "doctorHospitals" dh left outer join "hospitals" h on dh."hospitalId"=h.id
- where dh."isPrimary"=true) as dhh on u.id=dhh."doctorId"		   
+ where dh."isPrimary"=true) as dhh on u.id=dhh."doctorId" where u.active = 'true' and u.deleted='false'			   
  order by kilometers asc) as nearest where kilometers < 25 and "countT">0`
 
 export const getDoctorBasedOnFilters = (searchKey: any) => {
