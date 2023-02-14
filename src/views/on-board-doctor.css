@@ -46,12 +46,10 @@ html * {
 .info-section {
     flex: 0.6;
     padding: 15vh 30px 12vh 30px;
-    background-color: #27368b;
+    background-color: #69adad;
     color: #fff;
     background-image: url("./img/bg-login.png");
     background-size: cover;
-    border-top-right-radius: 14px;
-    border-bottom-right-radius: 14px;
 }
 
 .portal-features {
@@ -74,7 +72,6 @@ html * {
     font-size: 36px;
     font-weight: 900;
     margin-bottom: 50px;
-    /* margin-top: 200px; */
     margin-left: -20px;
 }
 
@@ -86,6 +83,9 @@ html * {
     margin-left: -20px;
 }
 
+.main-cherrype-logo{
+    margin-left: 15px;
+}
 .welcome {
     font-size: 20px;
 }
@@ -130,7 +130,7 @@ html * {
     top: 2px;
     left: 20px;
     background-color: white;
-    color: #3f51b5;
+    color: #046465;
     font-weight: 400;
     font-size: 11px;
 }
@@ -176,7 +176,7 @@ option:first-of-type {
 }
 
 .login-title {
-    color: #3f51b5;
+    color: #046465;
     font-size: 14px;
     font-weight: 700;
     margin-left: 15px;
@@ -188,6 +188,9 @@ option:first-of-type {
     margin: 15px 0;
     color: #1e293b;
 }
+input[type=checkbox] {
+    accent-color: #046465;
+  }
 
 .btn-group {
     margin: 0;
@@ -200,11 +203,14 @@ option:first-of-type {
     font-size: 14px;
 }
 
-.btn-primary {
-    background-color: #3f51b5;
+.btn-color {
+    background-color: #046465;
     color: #fff;
 }
-
+.btn-color:hover {
+    background-color: #046465;
+    color: #fff;
+}
 .error-message,
 .link-error-message {
     font-weight: 500;
@@ -214,6 +220,7 @@ option:first-of-type {
 
 .register-title {
     margin-bottom: 45px;
+    color: #046465;
 }
 
 .register-title>h3,
