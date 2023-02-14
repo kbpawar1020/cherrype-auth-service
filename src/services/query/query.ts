@@ -29,3 +29,14 @@ export const getDoctorBasedOnFilters = (searchKey: any) => {
     where "typeOfUser" = 'STAFF' and u."roleId" = 2 and u.deleted = false and u.active = true 
     and  ${filterQuery}`;
 }
+
+export const getRecentDoctorsList = (userId: any) => `select a."doctorId",a."scheduledDate",u."firstName",u."lastName",u."createdAt",ud."profilePicture" ,ud."addressLine1" 
+    ,ud."addressLine2" ,ud.city,s."yearsOfExperience" ,s.specialization ,s.qualification 
+    from appointments a 
+    left outer join "practiceTimes" pt on a."doctorId" = pt."doctorId"
+    left outer join users u on a."doctorId" = u.id
+    LEFT OUTER join "userDetails" ud on u.id  = ud."userId" 
+    LEFT OUTER join staffs s on u.id = s."userId" 
+    where a."userId" = '${userId}' and u."roleId" = 2  and u.deleted = false and u.active = true
+    group by a."doctorId",u.id,ud.id,s.id,a."scheduledDate"
+    order by a."scheduledDate" DESC`
