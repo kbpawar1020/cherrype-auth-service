@@ -188,6 +188,9 @@ option:first-of-type {
     margin: 15px 0;
     color: #1e293b;
 }
+input[type=checkbox] {
+    accent-color: #046465;
+  }
 
 .btn-group {
     margin: 0;
