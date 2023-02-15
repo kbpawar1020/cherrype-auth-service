@@ -10,8 +10,8 @@ left outer join   (select h.longitude as h_longitude ,h.latitude as h_latitude,d
  where dh."isPrimary"=true) as dhh on u.id=dhh."doctorId" where u.active = 'true' and u.deleted='false'			   
  order by kilometers asc) as nearest where kilometers < ${kilometers} and "countT">0`
 
-export const getDoctorBasedOnFilters = (searchKey: any) => {
-    return `select u.id, u."firstName" , u."lastName", s."specialization", s."yearsOfExperience", 
+export const getDoctorBasedOnFilters = (searchKey: any) =>
+    `select u.id, u."firstName" , u."lastName", s."specialization", s."yearsOfExperience", 
     ud."addressLine1" , ud."addressLine2" ,ud."city" , ud."state" , ud."country", ud."profilePicture", d."consultationFee"  
     from users u
     left outer join staffs s on u."id" = s."userId" 
@@ -20,7 +20,7 @@ export const getDoctorBasedOnFilters = (searchKey: any) => {
     where "typeOfUser" = 'STAFF' and u."roleId" = 2 and u.deleted = false and u.active = true 
     and concat(u."firstName",' ',u."lastName",' ',s.specialization,' ',ud."addressLine1",' ',ud."addressLine2",
     ' ',ud."city",' ',ud.state,' ',ud.country,' ') ilike '%${searchKey}%'`;
-}
+
 
 export const getRecentDoctorsList = (userId: any) => `select a."doctorId",a."scheduledDate",u."firstName",u."lastName",u."createdAt",ud."profilePicture" ,ud."addressLine1" 
     ,ud."addressLine2" ,ud.city,s."yearsOfExperience" ,s.specialization ,s.qualification 
