@@ -142,9 +142,7 @@ export const decode = (string: string) => {
 };
 
 export const generateOTP = () => {
-    const otp = isDevelopment()
-        ? DEFAULT_OTP
-        : otpGenerator.generate(6, {
+    const otp = otpGenerator.generate(6, {
             digits: true,
             lowerCaseAlphabets: false,
             upperCaseAlphabets: false,
