@@ -52,13 +52,15 @@ export const getDoctorDetailsById = async (
         const hospitalId = data?.doctorHospital?.hospitalId;
         if (hospitalId) {
             const hospitalResponse = await getHospitalById(hospitalId, req.headers.authorization!);
-            primaryHospital = hospitalResponse.data.data;
-            const distance = getDistance(
-                { latitude: String(latitude), longitude: String(longitude) },
-                { latitude: primaryHospital.latitude, longitude: primaryHospital.longitude }
-            )
+            primaryHospital = hospitalResponse?.data?.data;
             data.doctorHospital.dataValues.hospital = primaryHospital;
-            data.doctorHospital.dataValues.hospital.distance = distance;
+            if (longitude && latitude) {
+                const distance = getDistance(
+                    { latitude: String(latitude), longitude: String(longitude) },
+                    { latitude: primaryHospital.latitude, longitude: primaryHospital.longitude }
+                )
+                data.doctorHospital.dataValues.hospital.distance = distance;
+            }
         }
         res.status(200).json({ data });
     } catch (ex) {
