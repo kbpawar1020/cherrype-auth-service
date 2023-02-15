@@ -20,8 +20,6 @@ import {
     JWT_SECRET_FOR_ACCESS_TOKEN,
     JWT_SECRET_FOR_REFRESH_TOKEN,
 } from '../../config/env.config';
-import { isDevelopment } from './env-utils';
-import { DEFAULT_OTP } from '../constants/common-constants';
 
 const scryptAsync = promisify(scrypt);
 
@@ -143,11 +141,11 @@ export const decode = (string: string) => {
 
 export const generateOTP = () => {
     const otp = otpGenerator.generate(6, {
-            digits: true,
-            lowerCaseAlphabets: false,
-            upperCaseAlphabets: false,
-            specialChars: false,
-        });
+        digits: true,
+        lowerCaseAlphabets: false,
+        upperCaseAlphabets: false,
+        specialChars: false,
+    });
     const expiry = new Date();
     expiry.setSeconds(expiry.getSeconds() + AUTH_OTP_EXPIRY_SECONDS);
     return {
