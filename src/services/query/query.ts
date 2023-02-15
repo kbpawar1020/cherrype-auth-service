@@ -11,15 +11,6 @@ left outer join   (select h.longitude as h_longitude ,h.latitude as h_latitude,d
  order by kilometers asc) as nearest where kilometers < ${kilometers} and "countT">0`
 
 export const getDoctorBasedOnFilters = (searchKey: any) => {
-    const searchKeyWords = searchKey.split(' ');
-    let filterQuery = '';
-    for (let i = 0; i < searchKeyWords.length; i++) {
-        const word = searchKeyWords[i];
-        const filterQueryPart = `u."firstName" ilike '%${word}%' or u."lastName"  ilike '%${word}%' or s.specialization  ilike '%${word}%' or ud."addressLine1" ilike '%${word}%' 
-        or ud."addressLine2" ilike '%${word}%' or ud."city" ilike '%${word}%' or ud.state ilike '%${word}%' or ud.country ilike '%${word}%'`;
-        filterQuery = i === 0 ? filterQueryPart : `${filterQuery} or ${filterQueryPart}`;
-    }
-
     return `select u.id, u."firstName" , u."lastName", s."specialization", s."yearsOfExperience", 
     ud."addressLine1" , ud."addressLine2" ,ud."city" , ud."state" , ud."country", ud."profilePicture", d."consultationFee"  
     from users u
@@ -27,7 +18,8 @@ export const getDoctorBasedOnFilters = (searchKey: any) => {
     left outer join "userDetails" ud on u."id" = ud."userId" 
     left outer join doctors d on u."id" = d."userId" 
     where "typeOfUser" = 'STAFF' and u."roleId" = 2 and u.deleted = false and u.active = true 
-    and  ${filterQuery}`;
+    and concat(u."firstName",' ',u."lastName",' ',s.specialization,' ',ud."addressLine1",' ',ud."addressLine2",
+    ' ',ud."city",' ',ud.state,' ',ud.country,' ') ilike '%${searchKey}%'`;
 }
 
 export const getRecentDoctorsList = (userId: any) => `select a."doctorId",a."scheduledDate",u."firstName",u."lastName",u."createdAt",ud."profilePicture" ,ud."addressLine1" 
