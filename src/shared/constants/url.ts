@@ -27,7 +27,10 @@ export const GEO_LOCATION = '/geo-location';
 export const HOSPITAL_DELETE = '/hospital-delete'
 export const SET_PRIMARY = '/primary-hospital'
 export const SYMPTOMS = '/symptoms/:symptom';
-export const SYMPTOMS_TYPES='/symptom/types';
+export const SYMPTOMS_TYPES = '/symptom/types';
+export const FAQ = '/faq';
+export const BANNER = '/banner';
+export const SPECIALIZATION = '/specialization';
 
 export const BASE_ROUTES = {
     HEALTH_CHECK: `${BASE_URL}healthcheck`,
@@ -45,6 +48,8 @@ export const BASE_ROUTES = {
     FEEDBACK: `${BASE_URL}feedback`,
     DOCTOR_HOSPITAL: `${BASE_URL}doctor-hospital`,
     LOCATION: `${BASE_URL}location`,
+    TESTIMONIAL: `${BASE_URL}testimonial`,
+    FAQ: `${BASE_URL}faq`,
 };
 
 export const ROUTES = {

@@ -475,7 +475,7 @@ export const getAccountSetupEmailBody = (firstName: string, advanceFormLink: any
                     <tr>
                         <td class="email-masthead">
                         <a href="https://www.cherrype.com/" class="f-fallback email-masthead_name">
-                        <img src="https://healthok-public.s3.ap-south-1.amazonaws.com/Onboard-files/CherryPe-1668237188345.png" width="27%" alt=""/>
+                        <img src="https://cdn.cherrype.com/Onboard-files/CherryPe-1668237188345.png" width="27%" alt=""/>
                     </a>
                         </td>
                     </tr>

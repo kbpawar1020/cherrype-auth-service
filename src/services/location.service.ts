@@ -26,5 +26,5 @@ export const getGeoLocationByLatitudeAndLongitude = async (latitude: any, longit
     return { level2 }
 }
 
-export const getNearDoctors = async (latitude: any, longitude: any) => 
-    db.sequelize.query(getNearByDoctors(longitude, latitude), { type: db.Sequelize.QueryTypes.SELECT })
+export const getNearDoctors = async (latitude: any, longitude: any, kilometers: any) =>
+    db.sequelize.query(getNearByDoctors(longitude, latitude, kilometers), { type: db.Sequelize.QueryTypes.SELECT })

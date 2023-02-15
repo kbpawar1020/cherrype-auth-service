@@ -6,7 +6,7 @@ import {
     RECEPTIONIST,
     PRACTICESTAFF,
 } from '../shared/constants/common-constants';
-import { getDoctorBasedOnFilters } from './query/query';
+import { getDoctorBasedOnFilters, getRecentDoctorsList } from './query/query';
 import { getDoctorTotalRating } from './review.service';
 import { getRoleByName } from './role.service';
 
@@ -179,34 +179,8 @@ export const getDoctorBasedOnFilter = async (searchKey: string) =>
     db.sequelize.query(getDoctorBasedOnFilters(searchKey), { type: db.Sequelize.QueryTypes.SELECT });
 
 export const getRecentDoctorList = async (
-    pageSize: number,
-    pageNumber: number
-) => {
-    const offset = (pageNumber - 1) * pageSize;
-    const role = await getRoleByName(DOCTOR);
-    return await User.findAndCountAll({
-        attributes: ['id', 'firstName', 'lastName', 'createdAt'],
-        order: [['createdAt', 'DESC']],
-        where: {
-            typeOfUser: STAFF,
-            roleId: role.id,
-            deleted: false,
-            active: true
-        },
-        include: [
-            {
-                model: UserDetail,
-                attributes: ['profilePicture']
-            },
-            {
-                model: Staff,
-                attributes: ['specialization']
-            },
-        ],
-        offset,
-        limit: pageSize
-    })
-}
+    userId: any,
+) => await db.sequelize.query(getRecentDoctorsList(userId), { type: db.Sequelize.QueryTypes.SELECT })
 
 export const getDoctorBySymptoms = async (specialization: any) => {
     const doctors = await User.findAll({
@@ -220,7 +194,7 @@ export const getDoctorBySymptoms = async (specialization: any) => {
             },
             {
                 model: Staff,
-                attributes: ['specialization', 'yearsOfExperience', 'avgRating', 'about'],
+                attributes: ['specialization', 'yearsOfExperience', 'avgRating', 'about', 'qualification'],
                 where: { specialization },
             },
             {

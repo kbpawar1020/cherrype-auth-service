@@ -1,4 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
+import { getDistance } from 'geolib';
 import { getAllTimeSlots, getHospitalById } from '../services/booking-service.service';
 import {
     getStaff,
@@ -45,13 +46,21 @@ export const getDoctorDetailsById = async (
 ) => {
     try {
         const { id } = req.params;
+        const { longitude, latitude } = req.query;
         let primaryHospital: any = {};
         const data = await getDoctorById(id);
         const hospitalId = data?.doctorHospital?.hospitalId;
         if (hospitalId) {
             const hospitalResponse = await getHospitalById(hospitalId, req.headers.authorization!);
-            primaryHospital = hospitalResponse.data.data;
+            primaryHospital = hospitalResponse?.data?.data;
             data.doctorHospital.dataValues.hospital = primaryHospital;
+            if (longitude && latitude) {
+                const distance = getDistance(
+                    { latitude: String(latitude), longitude: String(longitude) },
+                    { latitude: primaryHospital.latitude, longitude: primaryHospital.longitude }
+                )
+                data.doctorHospital.dataValues.hospital.distance = distance;
+            }
         }
         res.status(200).json({ data });
     } catch (ex) {
@@ -99,21 +108,28 @@ export const handleGetRecentDoctorList = async (
     next: NextFunction
 ) => {
     try {
-        const pageSize = Number(req.query.pageSize) || 5;
-        const pageNumber = Number(req.query.pageNumber) || 1;
-        const data = await getRecentDoctorList(pageSize, pageNumber);
-        const practiceTimeSavedDoctorsResponse = await getAllTimeSlots(req.headers.authorization!)
-        const practiceTimeSavedDoctors = practiceTimeSavedDoctorsResponse.data.data;
-        const doctorsHavePracticeTime: any = [];
-        data.rows.forEach((element: any) => {
-            const doctor = practiceTimeSavedDoctors.find((ptd: any) => ptd.doctorId === element.id);
-            if (doctor) {
-                doctorsHavePracticeTime.push(element);
+        const { userId } = req.query;
+        const getRecentDoctor = await getRecentDoctorList(userId);
+        const uniqByKeepLast = async (data: any, key: any) =>
+            [...new Map(data?.map((x: any) => [key(x), x])).values()]
+
+        const data: any = await uniqByKeepLast(getRecentDoctor, (it: any) => it?.doctorId)
+        /* eslint no-param-reassign: "off" */
+        data.map((i: any) => {
+            i.userDetail = {
+                profilePicture: i.profilePicture,
+                addressLine1: i.addressLine1,
+                addressLine2: i.addressLine2,
+                city: i.city
             }
+            i.staff = {
+                specialization: i.specialization,
+                yearsOfExperience: i.yearsOfExperience,
+                qualification: i.qualification
+            }
+            return i
         });
-        data.rows = doctorsHavePracticeTime;
-        data.count = doctorsHavePracticeTime.length;
-        res.status(200).json({ data });
+        res.status(200).json({ data: { rows: data || [] } });
     } catch (ex) {
         next(ex);
     }
