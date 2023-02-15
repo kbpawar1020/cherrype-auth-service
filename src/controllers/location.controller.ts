@@ -22,8 +22,8 @@ export const handleGetNearDoctorsBasedOnPatientsGeoLocation = async (
     next: NextFunction
 ) => {
     try {
-        const { latitude, longitude } = req.query;
-        const data = await getNearDoctors(latitude, longitude);
+        const { latitude, longitude, kilometers } = req.query;
+        const data = await getNearDoctors(latitude, longitude, kilometers || 25);
         const response = await getAllTimeSlots(req.headers.authorization!)
         const practiceTimeSavedDoctorsResponse = response?.data?.data;
 
