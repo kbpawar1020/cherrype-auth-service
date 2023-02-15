@@ -22,7 +22,7 @@ export const getDoctorBasedOnFilters = (searchKey: any) =>
     ' ',ud."city",' ',ud.state,' ',ud.country,' ') ilike '%${searchKey}%'`;
 
 
-export const getRecentDoctorsList = (userId: any) => `select a."doctorId",a."scheduledDate",u."firstName",u."lastName",u."createdAt",ud."profilePicture" ,ud."addressLine1" 
+export const getRecentDoctorsList = (userId: any) => `select a."doctorId",a."scheduledDate",u.id,u."firstName",u."lastName",u."createdAt",ud."profilePicture" ,ud."addressLine1" 
     ,ud."addressLine2" ,ud.city,s."yearsOfExperience" ,s.specialization ,s.qualification 
     from appointments a 
     left outer join "practiceTimes" pt on a."doctorId" = pt."doctorId"
