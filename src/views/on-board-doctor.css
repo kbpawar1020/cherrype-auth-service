@@ -231,7 +231,11 @@ input[type=checkbox] {
 .register-title>h1 {
     font-weight: 900;
 }
-
+@media (max-width: 500px){
+    .flex{
+        display: block !important;
+    }
+}
 .flex {
     display: flex;
     flex-direction: row;
@@ -259,8 +263,7 @@ input[type=checkbox] {
     }
 
     .info-section {
-        flex: 1;
-    }
+        padding: 6vh 0px 0vh 70px    }
 }
 
 .login-btn-group {

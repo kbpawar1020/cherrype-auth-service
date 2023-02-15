@@ -188,6 +188,11 @@ color: #fff;
     color: #046465;
 }
 
+@media (max-width: 500px){
+.flex{
+    display: block !important;
+}
+}
 .flex {
     display: flex;
     flex-direction: row;
@@ -215,7 +220,7 @@ color: #fff;
     }
 
     .info-section {
-        flex: 1;
+        padding: 6vh 0px 0vh 60px
     }
 }
 
