@@ -110,7 +110,6 @@ export const handleGetRecentDoctorList = async (
     try {
 
         const { userId } = req.query;
-        console.log("userId--->", req.query);
         const getRecentDoctor = await getRecentDoctorList(userId);
         const uniqByKeepLast = async (data: any, key: any) =>
             [...new Map(data?.map((x: any) => [key(x), x])).values()]
