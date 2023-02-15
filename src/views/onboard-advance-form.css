@@ -73,6 +73,13 @@ html * {
     margin-bottom: 50px;
     margin-top: 50px;
 }
+.logobasicform {
+    font-size: 36px;
+    font-weight: 900;
+    margin-bottom: 50px;
+    margin-top: 200px;
+    margin-left: -20px;
+}
 
 .welcome {
     font-size: 20px;
@@ -197,7 +204,7 @@ color: #fff;
     margin-bottom: 30px;
 }
 
-@media only screen and (max-width: 78px) {
+@media only screen and (max-width: 768px) {
     .container {
         flex-direction: column;
         flex: 1;
