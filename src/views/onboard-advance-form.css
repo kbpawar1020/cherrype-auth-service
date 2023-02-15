@@ -73,6 +73,13 @@ html * {
     margin-bottom: 50px;
     margin-top: 50px;
 }
+.logobasicform {
+    font-size: 36px;
+    font-weight: 900;
+    margin-bottom: 50px;
+    margin-top: 200px;
+    margin-left: -20px;
+}
 
 .welcome {
     font-size: 20px;
@@ -181,6 +188,11 @@ color: #fff;
     color: #046465;
 }
 
+@media (max-width: 500px){
+.flex{
+    display: block !important;
+}
+}
 .flex {
     display: flex;
     flex-direction: row;
@@ -197,7 +209,7 @@ color: #fff;
     margin-bottom: 30px;
 }
 
-@media only screen and (max-width: 78px) {
+@media only screen and (max-width: 768px) {
     .container {
         flex-direction: column;
         flex: 1;
@@ -208,7 +220,7 @@ color: #fff;
     }
 
     .info-section {
-        flex: 1;
+        padding: 6vh 0px 0vh 60px
     }
 }
 
