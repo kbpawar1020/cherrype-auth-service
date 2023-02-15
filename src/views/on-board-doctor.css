@@ -108,8 +108,16 @@ html * {
 .or{
     display: flex;
     color:gray;
-    margin-top: 5%;
+    margin-top: 4%;
     padding: 5px 6px 0px 0px;
+}
+
+@media (max-width: 500px){
+    .or{
+        display: flex;
+        justify-content: center;
+        color:gray;
+    }
 }
 .errorMsg {
     color: #d11124;
