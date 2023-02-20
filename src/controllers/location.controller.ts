@@ -1,5 +1,4 @@
 import { NextFunction, Request, Response } from 'express';
-import { getAllTimeSlots } from '../services/booking-service.service';
 import { getGeoLocationByLatitudeAndLongitude, getNearDoctors } from '../services/location.service';
 
 export const handleGetLocation = async (
@@ -25,7 +24,7 @@ export const handleGetNearDoctorsBasedOnPatientsGeoLocation = async (
         let data: any = [];
         const { latitude, longitude, kilometers } = req.query;
         data = await getNearDoctors(latitude, longitude, kilometers || 25);
-        if (data.length == 0) {
+        if (data.length === 0) {
             data = await getNearDoctors(latitude, longitude, false);
         }
         res.status(200).json({ data });
