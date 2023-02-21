@@ -38,7 +38,7 @@
         </div>
         <div class="login-section login-register-section">
             <div class="register-title">
-                <h1>Doctor Portal</h1>
+                <h1>Document Details</h1>
                 ${
                 linkErrorMessage ? `<div class="error-message">${linkErrorMessage}</div>` :
                 successMessage ?
@@ -81,8 +81,6 @@
                     </div>
 
                 </div>
-
-
                 <div class="flex">
                     <div class="form-group">
                         <label>Registration<span class="mandetory-field">*</span></label>
@@ -132,10 +130,10 @@
                 <div>
                     <button type="submit" id="submit_button" class="btn btn-red"
                         style="font-size: 15px; background-color: #046465; color:#F8F7FC" disabled
-                        onclick="return onFormSubmit()">Registert</button>
+                        onclick="return onFormSubmit()">Register</button>
                 </div><br><br>
                 <div class="lable-name">
-                    <p>Already have an account ? <a href="${loginURL}" style="font-weight: bold;">login here</a> </p>
+                    <p>Already have an account ? <a href="${loginURL}" style="font-weight: bold;">Login here</a> </p>
                 </div>
             </form>
             `}
