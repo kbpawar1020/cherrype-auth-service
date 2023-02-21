@@ -7,6 +7,14 @@ html * {
 }
 
 .body {
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f1f5f9;
+    padding-top: 20px;
+}
+
+.body-password {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -36,7 +44,7 @@ html * {
 }
 
 .info-register-section {
-    flex: 0.3 !important;
+    flex: 0.2 !important;
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
     border-top-left-radius: 14px;
@@ -108,8 +116,15 @@ html * {
 .or{
     display: flex;
     color:gray;
-    margin-top: 4%;
+    margin-top: 2%;
     padding: 5px 6px 0px 0px;
+}
+
+.longitude-text{
+    display: flex;
+    color:gray;
+    margin-top: 2%;
+    padding: 5px 24px 0px 0px;
 }
 
 @media (max-width: 500px){
@@ -179,8 +194,7 @@ option:first-of-type {
 
 .form-group>input {
     border: 1px solid #c9d2e3;
-    border-radius: 10px;
-    font-size: 14px;
+    font-size: 13px;
 }
 
 .login-title {
@@ -239,6 +253,13 @@ input[type=checkbox] {
 .register-title>h1 {
     font-weight: 900;
 }
+.register-title>h2 {
+    line-height: 2rem;
+}
+
+.register-title>h2 {
+    font-weight: 505;
+}
 @media (max-width: 500px){
     .flex{
         display: block !important;
@@ -251,7 +272,7 @@ input[type=checkbox] {
 
 .flex>.form-group {
     flex: 0.5;
-    margin-right: 15px;
+    margin-right: 24px;
 }
 
 .password-reset-success-message {
