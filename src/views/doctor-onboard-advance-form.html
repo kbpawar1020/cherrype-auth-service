@@ -38,7 +38,7 @@
         </div>
         <div class="login-section login-register-section">
             <div class="register-title">
-                <h1>Doctor Portal</h1>
+                <h1>Document Details</h1>
                 ${
                 linkErrorMessage ? `<div class="error-message">${linkErrorMessage}</div>` :
                 successMessage ?
@@ -60,8 +60,8 @@
                 <div class="flex">
                     <div class="form-group">
                         <label>Account Number<span class="mandetory-field">*</span></label>
-                        <input type="text" id="accountNumber" class="form-control input-lg"
-                            placeholder="Enter Account Number" name="accountNumber" value="${accountNumber}" required />
+                        <input type="text" id="accountNumber" class="form-control" placeholder="Enter Account Number"
+                            name="accountNumber" value="${accountNumber}" required />
                         <div class="upload-button">
                             <div class="input-group">
                                 <input type="file" id="accountFile" name="accountFile">
@@ -71,7 +71,7 @@
 
                     <div class="form-group">
                         <label>IFSC Code<span class="mandetory-field">*</span></label>
-                        <input type="text" id="ifscCode" class="form-control input-lg" placeholder="Enter IFSC Code"
+                        <input type="text" id="ifscCode" class="form-control" placeholder="Enter IFSC Code"
                             name="ifscCode" value="${ifscCode}" required />
                         <div class="upload-button">
                             <div class="input-group">
@@ -81,12 +81,10 @@
                     </div>
 
                 </div>
-
-
                 <div class="flex">
                     <div class="form-group">
                         <label>Registration<span class="mandetory-field">*</span></label>
-                        <input type="text" id="registrationNumber" class="form-control input-lg"
+                        <input type="text" id="registrationNumber" class="form-control"
                             placeholder="Enter Registration Number" name="registrationNumber"
                             value="${registrationNumber}" required />
                         <div class="upload-button">
@@ -97,8 +95,8 @@
                     </div>
                     <div class="form-group">
                         <label>Pan Card<span class="mandetory-field">*</span></label>
-                        <input type="text" id="panCard" class="form-control input-lg" placeholder="Enter Pan Card"
-                            name="panCard" value="${panCard}" required />
+                        <input type="text" id="panCard" class="form-control" placeholder="Enter Pan Card" name="panCard"
+                            value="${panCard}" required />
                         <div class="upload-button">
                             <div class="input-group">
                                 <input type="file" id="panCardFile" name="panCardFile">
@@ -109,8 +107,8 @@
                 <div class="flex">
                     <div class="form-group">
                         <label>Shop Act<span class="mandetory-field">*</span></label>
-                        <input type="text" id="shopAct" class="form-control input-lg" placeholder="Enter Shop Act"
-                            name="shopAct" value="${shopAct}" required />
+                        <input type="text" id="shopAct" class="form-control" placeholder="Enter Shop Act" name="shopAct"
+                            value="${shopAct}" required />
                         <div class="upload-button">
                             <div class="input-group">
                                 <input type="file" id="shopActFile" name="shopActFile">
@@ -119,8 +117,8 @@
                     </div>
                     <div class="form-group">
                         <label>UPI Id<span class="mandetory-field">*</span></label>
-                        <input type="text" id="upiId" class="form-control input-lg" placeholder="Enter UPI ID"
-                            name="upiId" value="${upiId}" required />
+                        <input type="text" id="upiId" class="form-control" placeholder="Enter UPI ID" name="upiId"
+                            value="${upiId}" required />
                     </div>
                 </div>
                 <div class="toc">
@@ -132,10 +130,10 @@
                 <div>
                     <button type="submit" id="submit_button" class="btn btn-red"
                         style="font-size: 15px; background-color: #046465; color:#F8F7FC" disabled
-                        onclick="return onFormSubmit()">Registert</button>
+                        onclick="return onFormSubmit()">Register</button>
                 </div><br><br>
                 <div class="lable-name">
-                    <p>Already have an account ? <a href="${loginURL}" style="font-weight: bold;">login here</a> </p>
+                    <p>Already have an account ? <a href="${loginURL}" style="font-weight: bold;">Login here</a> </p>
                 </div>
             </form>
             `}

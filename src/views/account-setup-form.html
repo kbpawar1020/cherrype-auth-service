@@ -24,7 +24,7 @@
         href='https://intl-tel-input.com/node_modules/intl-tel-input/build/css/intlTelInput.css?1549804213570'>
 </head>
 
-<body class="body">
+<body class="body-password">
     <div class="container">
         <div class="info-section info-register-section">
             <div class="logo">
@@ -38,9 +38,6 @@
             </div>
         </div>
         <div class="login-section login-register-section">
-            <div class="register-title">
-                <h1>CherryPe</h1>
-            </div>
             ${
             linkErrorMessage ? `<div class="error-message">${linkErrorMessage}</div>` :
             successMessage ?
@@ -56,7 +53,9 @@
                 ${errorMessage}
             </div>
             <div>
-                <h4 class="login-title">Password Setup</h4>
+                <div class="register-title">
+                    <h2>Password Setup</h2>
+                </div>
             </div>
             <form id="loginForm" class="formFields" method="POST" enctype="application/x-www-form-urlencoded">
                 <input type="hidden" name="response_type" value="code" />
@@ -83,7 +82,7 @@
                     <button type="submit" id="submit_button" class="btn btn-color" disabled>Confirm</button>
                 </div><br><br>
                 <div class="login-link">
-                    <p>Already have an account ? <a href="${loginURL}" style="font-weight: bold; ">login here</a>
+                    <p>Already have an account ? <a href="${loginURL}" style="font-weight: bold; ">Login here</a>
                     </p>
                 </div>
             </form>
