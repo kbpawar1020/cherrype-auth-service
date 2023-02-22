@@ -49,12 +49,12 @@ html * {
     border-bottom-right-radius: 0;
     border-top-left-radius: 14px;
     border-bottom-left-radius: 14px;
+    background: linear-gradient(#CDEEEE,#9fcbcb,#7fb3b3) !important;
 }
 
 .info-section {
     flex: 0.6;
     padding: 15vh 30px 12vh 30px;
-    background-color: #69adad;
     color: #fff;
     background-image: url("./img/bg-login.png");
     background-size: cover;
