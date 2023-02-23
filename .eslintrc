@@ -25,7 +25,7 @@
         "max-len": [
             "error",
             {
-                "code": 250
+                "code": 360
             }
         ],
         "@typescript-eslint/return-await": "off",
