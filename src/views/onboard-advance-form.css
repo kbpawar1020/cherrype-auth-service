@@ -40,12 +40,12 @@ html * {
     border-bottom-right-radius: 0;
     border-top-left-radius: 14px;
     border-bottom-left-radius: 14px;
+    background: linear-gradient(#CDEEEE,#9fcbcb,#7fb3b3) !important;
 }
 
 .info-section {
     flex: 0.6;
     padding: 15vh 30px 12vh 30px;
-    background-color: #69adad;
     color: #fff;
     background-image: url("./img/bg-login.png");
     background-size: cover;
@@ -113,8 +113,7 @@ html * {
 
 .form-group>input {
     border: 1px solid #c9d2e3;
-    border-radius: 10px;
-    font-size: 14px;
+    font-size: 13px;
 }
 
 .login-title {
@@ -236,7 +235,7 @@ color: #fff;
 
 .input-group {
     width: 200px !important;
-    height: 10px !important;
+    height: 8px !important;
 }
 
 .upload-button {
@@ -248,6 +247,6 @@ color: #fff;
     color: #046465;
     padding: 0.5em;
     border: thin solid grey;
-    border-radius: 8px;
+    border-radius: 3px;
     width: 40%;
 }
