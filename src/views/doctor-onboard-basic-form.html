@@ -166,7 +166,7 @@
                     <div class="form-group">
                         <label>Hospital Name</label>
                         <select type="text" id="selectHospital" class="form-control" placeholder="Select hospitalList"
-                            name="hospitalList" value="${hospitalList}">
+                            name="hospitalList" value="${hospitalList}" required>
                             <option class="hospital-placeholder" value="">--Select hospital--</option>
                             ${hospitalList.map(hospital => `
                             <option value="${hospital.id}">${hospital.name}</option>
@@ -178,7 +178,7 @@
                         <label>Hospital Name</label>
                         <input type="text" id="hospitalName" class="form-control" placeholder="Enter Hospital Name"
                             name="hospitalName" value="${hospitalName}"
-                            onkeypress="return /[a-z A-Z 0-9]/i.test(event.key)" />
+                            onkeypress="return /[a-z A-Z 0-9]/i.test(event.key)" required />
                     </div>
                     <div class="form-group">
                         <label>Map URL<span class="mandetory-field">*</span></label>
@@ -311,6 +311,14 @@
             if (e.which == 32 && e.target.value.length <= 1) {
                 return false;
             }
+        });
+        var selectedHospitalListDisabled = document.getElementById("selectHospital");
+        selectedHospitalListDisabled.addEventListener("input", function () {
+            document.getElementById("hospitalName").disabled = this.value != "";
+        });
+        var clinicDisabled = document.getElementById("hospitalName");
+        clinicDisabled.addEventListener("input", function () {
+            document.getElementById("selectHospital").disabled = this.value != "";
         });
     </script>
 </body>
