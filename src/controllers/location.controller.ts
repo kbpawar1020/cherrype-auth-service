@@ -29,8 +29,8 @@ export const handleGetNearDoctorsBasedOnPatientsGeoLocation = async (
             data = await getNearDoctors(latitude, longitude, false);
         }
         for (let i = 0; i < data.length; i++) {
-            let doctorLatitude = data[i]?.h_latitude;
-            let doctorLongitude = data[i]?.h_longitude;
+            const doctorLatitude = data[i]?.h_latitude;
+            const doctorLongitude = data[i]?.h_longitude;
             const distance = getDistance(
                 { latitude: String(latitude), longitude: String(longitude) },
                 { latitude: doctorLatitude, longitude: doctorLongitude }
