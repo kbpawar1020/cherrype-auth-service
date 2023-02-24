@@ -7,7 +7,7 @@ export const bannerDetails = [
         button: "Pay Later",
         image: 'https://s3.ap-south-1.amazonaws.com/cdn.cherrype.com/assets/banner-1.png',
         mainWidth: 60,
-        navigation: "BookDoctorAppointmentScreen",
+        navigation: "MakePayment",
     },
     {
         key: 2,
@@ -27,7 +27,7 @@ export const bannerDetails = [
         button: "Pay Now",
         image: 'https://s3.ap-south-1.amazonaws.com/cdn.cherrype.com/assets/banner-3.png',
         mainWidth: 55,
-        navigation: "BookDoctorAppointmentScreen"
+        navigation: "MakePayment"
     }
 
 ];
