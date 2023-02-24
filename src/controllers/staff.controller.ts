@@ -59,7 +59,7 @@ export const getDoctorDetailsById = async (
                     { latitude: String(latitude), longitude: String(longitude) },
                     { latitude: primaryHospital.latitude, longitude: primaryHospital.longitude }
                 )
-                data.doctorHospital.dataValues.hospital.kilometers = distance;
+                data.doctorHospital.dataValues.hospital.kilometers = distance * 0.001;
             }
         }
         res.status(200).json({ data });
