@@ -60,7 +60,7 @@ export const handleAuthOTPInit = async (
             await createUser({ phoneNumber, roleId: role.id, typeOfUser: PATIENT, pinCode: 0 });
         }
 
-        const { otp, expiry } = generateOTP();
+        const { otp, expiry } = generateOTP(phoneNumber);
         const userOTPRecord = await createUserOTP(otp, expiry);
 
         const details = {

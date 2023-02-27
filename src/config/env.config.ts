@@ -30,5 +30,6 @@ export const {
     CAMPAIGN,
     ROUTE_ID,
     MSG_TYPE,
-    SENDER_ID
+    SENDER_ID,
+    MAHADEV_NUMBER
 } = process.env;
