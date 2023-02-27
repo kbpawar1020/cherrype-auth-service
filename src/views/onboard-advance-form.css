@@ -23,6 +23,7 @@ html * {
     background-color: #fff;
     box-shadow: 0 0 4px 0 #07063921;
     padding: 0;
+    padding-left: block calc(var(--bs-gutter-x) * .5) !important ;
 }
 
 .login-section {
