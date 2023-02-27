@@ -28,14 +28,16 @@ export const handleGetNearDoctorsBasedOnPatientsGeoLocation = async (
         if (data.length === 0) {
             data = await getNearDoctors(latitude, longitude, false);
         }
-        for (let i = 0; i < data.length; i++) {
-            const doctorLatitude = data[i]?.h_latitude;
-            const doctorLongitude = data[i]?.h_longitude;
-            const distance = getDistance(
-                { latitude: String(latitude), longitude: String(longitude) },
-                { latitude: doctorLatitude, longitude: doctorLongitude }
-            )
-            data[i].kilometers = distance * 0.001;
+        if (latitude && longitude) {
+            for (let i = 0; i < data.length; i++) {
+                const doctorLatitude = data[i]?.h_latitude;
+                const doctorLongitude = data[i]?.h_longitude;
+                const distance = getDistance(
+                    { latitude: String(latitude), longitude: String(longitude) },
+                    { latitude: doctorLatitude, longitude: doctorLongitude }
+                )
+                data[i].kilometers = distance * 0.001;
+            }
         }
         res.status(200).json({ data });
     } catch (ex) {
