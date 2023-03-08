@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import { getDistance } from 'geolib';
-import { getAllTimeSlots, getHospitalById } from '../services/booking-service.service';
+import { getHospitalById } from '../services/booking-service.service';
 import {
     getStaff,
     getDoctorBasedOnFilter,
