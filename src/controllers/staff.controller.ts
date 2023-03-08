@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from 'express';
 import { getDistance } from 'geolib';
-import { getAllTimeSlots, getHospitalById } from '../services/booking-service.service';
+import { getHospitalById } from '../services/booking-service.service';
 import {
     getStaff,
     getDoctorBasedOnFilter,
@@ -22,17 +22,17 @@ export const getStaffDetails = async (
         const topFiveRatedFlag = req.query.topFiveRatedFlag || false
         const roleType = String(req.query.roleType);
         const data = await getStaff(roleType, pageSize, pageNumber, Boolean(topFiveRatedFlag));
-        const practiceTimeSavedDoctorsResponse = await getAllTimeSlots(req.headers.authorization!)
-        const practiceTimeSavedDoctors = practiceTimeSavedDoctorsResponse.data.data;
-        const doctorsHavePracticeTime: any = [];
-        data.rows.forEach((element: any) => {
-            const doctor = practiceTimeSavedDoctors.find((ptd: any) => ptd.doctorId === element.id);
-            if (doctor) {
-                doctorsHavePracticeTime.push(element);
-            }
-        });
-        data.rows = doctorsHavePracticeTime;
-        data.count = doctorsHavePracticeTime.length;
+        // const practiceTimeSavedDoctorsResponse = await getAllTimeSlots(req.headers.authorization!)
+        // const practiceTimeSavedDoctors = practiceTimeSavedDoctorsResponse.data.data;
+        // const doctorsHavePracticeTime: any = [];
+        // data.rows.forEach((element: any) => {
+        //     const doctor = practiceTimeSavedDoctors.find((ptd: any) => ptd.doctorId === element.id);
+        //     if (doctor) {
+        //         doctorsHavePracticeTime.push(element);
+        //     }
+        // });
+        // data.rows = doctorsHavePracticeTime;
+        // data.count = doctorsHavePracticeTime.length;
         res.status(200).json({ data });
     } catch (ex) {
         next(ex);
