@@ -32,13 +32,11 @@ export const getDoctorBasedOnFilters = (searchKey: any) =>
 
 
 export const getRecentDoctorsList = (userId: any) => `select a."doctorId",a."scheduledDate",u.id,u."firstName",u."lastName",u."createdAt",ud."profilePicture" ,ud."addressLine1" 
-    ,ud."addressLine2" ,ud.city,s."yearsOfExperience" ,s.specialization ,s.qualification, dhh.
+    ,ud."addressLine2" ,ud.city,s."yearsOfExperience" ,s.specialization ,s.qualification,
     from appointments a 
     left outer join users u on a."doctorId" = u.id
     LEFT OUTER join "userDetails" ud on u.id  = ud."userId" 
     LEFT OUTER join staffs s on u.id = s."userId"
-    left outer join (select h.longitude as h_longitude ,h.latitude as h_latitude,dh."isPrimary",dh."doctorId", h."mapUrl" from "doctorHospitals" dh left outer join "hospitals" h on dh."hospitalId"=h.id
-    where dh."isPrimary"=true) as dhh on u.id=dhh."doctorId"
-    where a."userId" = '${userId}' and u."roleId" = 2  and u.deleted = false and u.active = true and  u.active = 'true' and u.deleted='false'
+    where a."userId" = '${userId}' and u."roleId" = 2  and u.deleted = false and u.active = true 
     group by a."doctorId",u.id,ud.id,s.id,a."scheduledDate"
     order by a."scheduledDate" DESC`
