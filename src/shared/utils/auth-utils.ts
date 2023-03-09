@@ -21,7 +21,6 @@ import {
     JWT_SECRET_FOR_REFRESH_TOKEN,
     MAHADEV_NUMBER,
 } from '../../config/env.config';
-import { isDevelopment } from './env-utils';
 import { DEFAULT_OTP } from '../constants/common-constants';
 
 const scryptAsync = promisify(scrypt);
