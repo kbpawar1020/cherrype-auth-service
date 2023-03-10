@@ -10,7 +10,7 @@ export const AUTH_ENC_ALGO = String(process.env.AUTH_ENC_ALGO);
 export const AUTH_OTP_EXPIRY_SECONDS = Number(
     process.env.AUTH_OTP_EXPIRY_SECONDS
 );
-export const NODE_ENV = String(process.env.NODE_ENV);
+export const IS_NODE_ENV = String(process.env.IS_NODE_ENV);
 export const {
     JWT_ISSUER,
     JWT_SECRET_FOR_ACCESS_TOKEN,
