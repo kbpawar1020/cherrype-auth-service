@@ -31,12 +31,15 @@ export const getDoctorBasedOnFilters = (searchKey: any) =>
     ' ',ud."city",' ',ud.state,' ',ud.country,' ') ilike '%${searchKey}%'`;
 
 
-export const getRecentDoctorsList = (userId: any) => `select a."doctorId",a."scheduledDate",u.id,u."firstName",u."lastName",u."createdAt",ud."profilePicture" ,ud."addressLine1" 
-    ,ud."addressLine2" ,ud.city,s."yearsOfExperience" ,s.specialization ,s.qualification 
-    from appointments a 
-    left outer join users u on a."doctorId" = u.id
-    LEFT OUTER join "userDetails" ud on u.id  = ud."userId" 
-    LEFT OUTER join staffs s on u.id = s."userId" 
-    where a."userId" = '${userId}' and u."roleId" = 2  and u.deleted = false and u.active = true
-    group by a."doctorId",u.id,ud.id,s.id,a."scheduledDate"
-    order by a."scheduledDate" DESC`
+export const getRecentDoctorsList = (userId: any) => `select a."doctorId",a."scheduledDate",u.id,u."firstName",u."lastName",u."createdAt",ud."profilePicture" ,h."addressLine1"
+,h."addressLine2" ,h.city,s."yearsOfExperience" ,s.specialization ,s.qualification
+from appointments a
+left outer join users u on a."doctorId" = u.id
+LEFT OUTER join "userDetails" ud on u.id  = ud."userId"
+LEFT OUTER join staffs s on u.id = s."userId"
+LEFT outer join "doctorHospitals" dh on dh."doctorId"=u.id
+LEFT outer join "hospitals" h on dh."hospitalId" = h.id
+where a."userId" = '${userId}' and u."roleId" = 2  and u.deleted = false and u.active = true and dh."isPrimary"=true
+group by a."doctorId",u.id,ud.id,s.id,a."scheduledDate",h."addressLine1"
+,h."addressLine2" ,h.city
+order by a."scheduledDate" DESC`
