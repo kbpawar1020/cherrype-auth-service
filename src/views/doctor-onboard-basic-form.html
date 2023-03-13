@@ -106,7 +106,6 @@
 
                         </select>
                     </div>
-
                 </div>
                 <div class="flex">
                     <div class="form-group">
@@ -114,41 +113,6 @@
                         <input type="text" id="imaNo" value="${imaNo}" class="form-control"
                             placeholder="Enter IMA Number" name="imaNo"
                             onkeypress="return /[0-9A-Za-z]/i.test(event.key)">
-                    </div>
-                    <div class="form-group">
-                        <label>Address Line 1<span class="mandetory-field">*</span></label>
-                        <input type="text" id="address1" class="form-control" placeholder="Enter Address Line 1"
-                            name="address1" value="${address1}" required />
-                    </div>
-                    <div class="form-group">
-                        <label>Address Line 2<span class="mandetory-field">*</span></label>
-                        <input type="text" id="address2" class="form-control" placeholder="Enter Address Line 2"
-                            name="address2" value="${address2}" required />
-                    </div>
-                </div>
-                <div class="flex">
-                    <div class="form-group">
-                        <label>City<span class="mandetory-field">*</span></label>
-                        <input type="text" id="city" class="form-control" placeholder="Enter City Name"
-                            onkeypress="return /[a-z A-Z]/i.test(event.key)" name="city" value="${city}" required />
-                    </div>
-                    <div class="form-group">
-                        <label>State<span class="mandetory-field">*</span></label>
-                        <input type="text" id="state" class="form-control" placeholder="Enter State Name" name="state"
-                            value="${state}" onkeypress="return /[a-z A-Z]/i.test(event.key)" required />
-                    </div>
-                    <div class="form-group">
-                        <label>Country<span class="mandetory-field">*</span></label>
-                        <input type="text" id="nation" class="form-control" placeholder="Enter Country"
-                            onkeypress="return /[a-z A-Z]/i.test(event.key)" name="nation" value="${nation}" required />
-                    </div>
-                </div>
-                <div class="flex">
-                    <div class="form-group">
-                        <label>Pin Code<span class="mandetory-field">*</span></label>
-                        <input type="text" id="pincode" class="form-control" placeholder="Enter Pin Code" name="pincode"
-                            value="${pincode}" oninput="this.value = this.value.replace(/[^0-9,.;'&/.() ]|^ /g,'')"
-                            minlength="6" required />
                     </div>
                     <div class="form-group">
                         <label>Avg Ticket size<span class="mandetory-field">*</span></label>
@@ -175,10 +139,47 @@
                     </div>
                     <div class="or">OR</div>
                     <div class="form-group">
-                        <label>Hospital Name</label>
+                        <label>Clinic Name</label>
                         <input type="text" id="hospitalName" class="form-control" placeholder="Enter Hospital Name"
                             name="hospitalName" value="${hospitalName}"
                             onkeypress="return /[a-z A-Z 0-9]/i.test(event.key)" required />
+                    </div>
+                    <div class="form-group">
+                        <label>Address Line 1<span class="mandetory-field">*</span></label>
+                        <input type="text" id="address1" class="form-control" placeholder="Enter Address Line 1"
+                            name="address1" value="${address1}" required />
+                    </div>
+                </div>
+                <div class="flex">
+                    <div class="form-group">
+                        <label>Address Line 2<span class="mandetory-field">*</span></label>
+                        <input type="text" id="address2" class="form-control" placeholder="Enter Address Line 2"
+                            name="address2" value="${address2}" required />
+                    </div>
+                    <div class="longitude-text"></div>
+                    <div class="form-group">
+                        <label>City<span class="mandetory-field">*</span></label>
+                        <input type="text" id="city" class="form-control" placeholder="Enter City Name"
+                            onkeypress="return /[a-z A-Z]/i.test(event.key)" name="city" value="${city}" required />
+                    </div>
+                    <div class="form-group">
+                        <label>State<span class="mandetory-field">*</span></label>
+                        <input type="text" id="state" class="form-control" placeholder="Enter State Name" name="state"
+                            value="${state}" onkeypress="return /[a-z A-Z]/i.test(event.key)" required />
+                    </div>
+                </div>
+                <div class="flex">
+                    <div class="form-group">
+                        <label>Country<span class="mandetory-field">*</span></label>
+                        <input type="text" id="nation" class="form-control" placeholder="Enter Country"
+                            onkeypress="return /[a-z A-Z]/i.test(event.key)" name="nation" value="${nation}" required />
+                    </div>
+                    <div class="longitude-text"></div>
+                    <div class="form-group">
+                        <label>Pin Code<span class="mandetory-field">*</span></label>
+                        <input type="text" id="pincode" class="form-control" placeholder="Enter Pin Code" name="pincode"
+                            value="${pincode}" oninput="this.value = this.value.replace(/[^0-9,.;'&/.() ]|^ /g,'')"
+                            minlength="6" required />
                     </div>
                     <div class="form-group">
                         <label>Map URL<span class="mandetory-field">*</span></label>
@@ -313,13 +314,22 @@
             }
         });
         $('#hospitalName').on('keypress', function (e) {
-            if (e.which == 32 && e.target.value.length <= 1) {
+            if (e.which == 32 && e.target.value.length <= 0) {
                 return false;
             }
         });
         var selectedHospitalListDisabled = document.getElementById("selectHospital");
         selectedHospitalListDisabled.addEventListener("input", function () {
             document.getElementById("hospitalName").disabled = this.value != "";
+            document.getElementById("address1").disabled = this.value != "";
+            document.getElementById("address2").disabled = this.value != "";
+            document.getElementById("city").disabled = this.value != "";
+            document.getElementById("state").disabled = this.value != "";
+            document.getElementById("nation").disabled = this.value != "";
+            document.getElementById("pincode").disabled = this.value != "";
+            document.getElementById("mapUrl").disabled = this.value != "";
+            document.getElementById("latitude").disabled = this.value != "";
+            document.getElementById("longitude").disabled = this.value != "";
         });
         var clinicDisabled = document.getElementById("hospitalName");
         clinicDisabled.addEventListener("input", function () {
