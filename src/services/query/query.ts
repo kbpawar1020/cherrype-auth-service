@@ -20,16 +20,17 @@ order by kilometers asc) as nearest ${condition}`
 }
 
 export const getDoctorBasedOnFilters = (searchKey: any) =>
-    `select u.id, u."firstName" , u."lastName", s."specialization", s."yearsOfExperience", 
-    ud."addressLine1" , ud."addressLine2" ,ud."city" , ud."state" , ud."country", ud."profilePicture", d."consultationFee"  
+    `select u.id, u."firstName" , u."lastName", s."specialization", s."yearsOfExperience",
+    h."addressLine1" , h."addressLine2" ,h."city" , h."state" , h."country", ud."profilePicture", d."consultationFee"
     from users u
-    left outer join staffs s on u."id" = s."userId" 
-    left outer join "userDetails" ud on u."id" = ud."userId" 
-    left outer join doctors d on u."id" = d."userId" 
-    where "typeOfUser" = 'STAFF' and u."roleId" = 2 and u.deleted = false and u.active = true 
+    left outer join staffs s on u."id" = s."userId"
+    left outer join "userDetails" ud on u."id" = ud."userId"
+    left outer join doctors d on u."id" = d."userId"
+	left outer join "doctorHospitals" dh on u.id = dh."doctorId"
+	left outer join "hospitals" h on dh."hospitalId" = h.id
+    where "typeOfUser" = 'STAFF' and u."roleId" = 2 and u.deleted = false and u.active = true and dh."isPrimary"=true
     and concat(u."firstName",' ',u."lastName",' ',s.specialization,' ',ud."addressLine1",' ',ud."addressLine2",
     ' ',ud."city",' ',ud.state,' ',ud.country,' ') ilike '%${searchKey}%'`;
-
 
 export const getRecentDoctorsList = (userId: any) => `select a."doctorId",a."scheduledDate",u.id,u."firstName",u."lastName",u."createdAt",ud."profilePicture" ,h."addressLine1"
 ,h."addressLine2" ,h.city,s."yearsOfExperience" ,s.specialization ,s.qualification
