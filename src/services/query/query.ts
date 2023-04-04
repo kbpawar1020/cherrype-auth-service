@@ -15,7 +15,7 @@ export const getNearByDoctors = (longitude: any, latitude: any, kilometers: any)
 left outer JOIN "userDetails" ud ON u.id = ud."userId" and u.active = 'true' and u."typeOfUser" = 'STAFF'
 left outer join doctors d on u.id = d."userId" left outer join staffs s on u.id= s."userId" 
 left outer join (select h.longitude as h_longitude ,h.latitude as h_latitude,dh."isPrimary",dh."doctorId", h."mapUrl", h."addressLine1", h."addressLine2", h.city, h."pinCode", h.state, h.country, h.name from "doctorHospitals" dh left outer join "hospitals" h on dh."hospitalId"=h.id
-where dh."isPrimary"=true) as dhh on u.id=dhh."doctorId" where u.active = 'true' and u.deleted='false'			   
+where dh."isPrimary"=true) as dhh on u.id=dhh."doctorId" where u.active = 'true' and u.deleted='false' and u."roleId" = 2			   
 order by kilometers asc) as nearest ${condition}`
 }
 
