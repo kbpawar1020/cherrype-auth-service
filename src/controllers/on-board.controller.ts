@@ -10,6 +10,7 @@ import {
 } from '../config/env.config';
 import { onboardUploadFile } from './uploadImage.controller';
 import { getPasswordHash } from '../shared/utils/auth-utils';
+import { checkEmailAndPhoneNumberExits } from '../services/user.service';
 
 const OnboardDoctor: any = db.onboardDoctor;
 const User: any = db.user;
@@ -88,8 +89,11 @@ export const handleDoctorOnboardBasicFormSubmit = async (
     try {
         const status = RECEIVED;
         const isEmailOrPhoneExist = await checkEmailExistInOnboarding(email);
+        const typeOfUser = "DOCTOR"
+        const isEmailOrPhoneExistInUser = await checkEmailAndPhoneNumberExits(typeOfUser, email, phoneNumber);
         let onboardData;
-        if (!isEmailOrPhoneExist) {
+
+        if (!(isEmailOrPhoneExist) && !(isEmailOrPhoneExistInUser.status)) {
             if (hospitalList) {
                 onboardData = await OnboardDoctor.create({
                     firstName,
