@@ -3,7 +3,7 @@ import { JWT_ISSUER, ONBOARD_DOCTOR_ACCESS_TOKEN, ONBOARD_DOCTOR_EXPIRY_SECONDS 
 import db from '../models';
 import { sendMail } from '../shared/utils/email';
 import { getAccountSetupEmailBody } from '../shared/email-templates/email-template';
-import { createUser } from './user.service';
+import { checkEmailAndPhoneNumberExits, createUser } from './user.service';
 import { DOCTOR, ONBOARDED, PENDING, QR_TYPES, STAFF } from '../shared/constants/common-constants';
 import { getRoleByName } from './role.service';
 import { addQuickResponseCode, generateQR } from './quick-response-code.service';
@@ -114,37 +114,42 @@ export const OnboardConfirmDoctor = async (pgKeyId: string, pgKeySecrete: string
         middle: '', password: '', bloodGroup: '', height: '', weight: '', yearsOfExperience: '',
         consultationFee: 0.0, followUpFee: 0.0, pinCode: onboard?.pincode, panNumber: onboard?.panCard, aadharNumber: '', about: '',
     }
-    const doctorData = await createUser(onboardPayload);
-    const doctorId = doctorData?.data?.dataValues?.id;
-    const doctorUpiId = doctorData.doctor?.dataValues?.upiId
-    const doctorfirstName = doctorData?.data?.dataValues?.firstName
-    const doctorLastName = doctorData?.data?.dataValues?.lastName
-    const doctorName = `${doctorfirstName} ${doctorLastName}`
-    const currency = 'INR';
+    const isEmailOrPhoneExistInUser = await checkEmailAndPhoneNumberExits(onboardPayload?.typeOfUser, onboardPayload?.email, onboardPayload?.phoneNumber);
+    if (!isEmailOrPhoneExistInUser?.status) {
+        const doctorData = await createUser(onboardPayload);
+        const doctorId = doctorData?.data?.dataValues?.id;
+        const doctorUpiId = doctorData.doctor?.dataValues?.upiId
+        const doctorfirstName = doctorData?.data?.dataValues?.firstName
+        const doctorLastName = doctorData?.data?.dataValues?.lastName
+        const doctorName = `${doctorfirstName} ${doctorLastName}`
+        const currency = 'INR';
 
-    const qrCodeBuffer = await generateQR(doctorUpiId, doctorName, currency, doctorId);
-    if (qrCodeBuffer) {
-        const s3UploadResponse = await uploadQuickResponseCodeToS3(
-            `QR-${doctorId}`,
-            qrCodeBuffer
-        );
-        if (s3UploadResponse?.Location) {
-            await addQuickResponseCode(
-                s3UploadResponse.key,
-                doctorId,
-                QR_TYPES.DOCTOR
+        const qrCodeBuffer = await generateQR(doctorUpiId, doctorName, currency, doctorId);
+        if (qrCodeBuffer) {
+            const s3UploadResponse = await uploadQuickResponseCodeToS3(
+                `QR-${doctorId}`,
+                qrCodeBuffer
             );
+            if (s3UploadResponse?.Location) {
+                await addQuickResponseCode(
+                    s3UploadResponse.key,
+                    doctorId,
+                    QR_TYPES.DOCTOR
+                );
+            }
         }
-    }
 
-    await OnboardDoctor.update(
-        {
-            status: ONBOARDED
-        },
-        {
-            where: { id }
-        }
-    )
+        await OnboardDoctor.update(
+            {
+                status: ONBOARDED
+            },
+            {
+                where: { id }
+            }
+        )
+        return true;
+    }
+    return false;
 }
 
 export const checkEmailExistInOnboarding = async (email: string) => {
