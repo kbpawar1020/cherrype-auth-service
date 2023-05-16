@@ -413,7 +413,12 @@ export const handleConfirmDoctor = async (req: Request, res: Response, next: Nex
     try {
         const { pgKeyId, pgKeySecrete, pgAccountId, id, hospitalId } = req.body;
         const message = await OnboardConfirmDoctor(pgKeyId, pgKeySecrete, pgAccountId, id, hospitalId);
-        res.status(200).json({ message });
+        if (message) {
+            res.status(200).json({ message: "Password setup link mailed to user" });
+        }
+        else {
+            res.status(500).json({ message: "User available with same Email or Phone number" });
+        }
     }
     catch (ex) {
         next(ex);
