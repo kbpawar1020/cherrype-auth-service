@@ -61,7 +61,7 @@ export const ROUTES = {
     CURRENT_USER: '/currentuser',
     CURRENT_USER_PERMISSION: '/currentuser/permission',
     FORGOT_PASSWORD: '/account/password/reset',
-    TOKEN_APPLICATION: '/token/application'
+    TOKEN_MOBILE: '/token/mobile'
 };
 
 export const cpUpload = onboardUploadStorage.fields([{ name: 'accountFile', maxCount: 1 }, { name: 'ifscFile', maxCount: 1 }

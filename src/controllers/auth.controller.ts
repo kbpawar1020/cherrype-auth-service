@@ -178,13 +178,13 @@ export const handleSignInViaEmailIdPassword = async (
     }
 };
 
-export const handleSignInViaEmailIdPasswordforApplication = async (
+export const handleSignInViaEmailIdPasswordforMobile = async (
     req: Request,
     res: Response<HTTPResponse>,
     next: NextFunction
 ) => {
     try {
-        const { email } = req.body;
+        const { email, password } = req.body;
         const role = await getRoleByName(DOCTOR);
         const user = await getUserByEmailId({ email, roleId: role?.id, deleted: false, active: true });
         if (!user) {
@@ -193,7 +193,7 @@ export const handleSignInViaEmailIdPasswordforApplication = async (
 
         const verifiedPassword = await comparePassword(
             user.password,
-            req.body.password
+            password
         );
 
         if (!verifiedPassword) {
