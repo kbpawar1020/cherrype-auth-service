@@ -6,6 +6,7 @@ import {
     handleGetCurrentUserPermission,
     handleRenderForgotPassword,
     handleSignInViaEmailIdPassword,
+    handleSignInViaEmailIdPasswordforApplication,
     handleSubmitForgotPassword,
     refreshAccessToken,
 } from '../controllers/auth.controller';
@@ -22,5 +23,6 @@ authRouter.post(ROUTES.OTP_INIT, handleAuthOTPInit);
 authRouter.post(ROUTES.OTP_VERIFY, handleAuthOTPVerify);
 authRouter.get(ROUTES.CURRENT_USER, handleGetCurrentUser);
 authRouter.get(ROUTES.CURRENT_USER_PERMISSION, handleGetCurrentUserPermission);
+authRouter.post(ROUTES.TOKEN_APPLICATION, handleSignInViaEmailIdPasswordforApplication)
 
 export default authRouter;
