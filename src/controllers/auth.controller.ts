@@ -178,6 +178,43 @@ export const handleSignInViaEmailIdPassword = async (
     }
 };
 
+export const handleSignInViaEmailIdPasswordforMobile = async (
+    req: Request,
+    res: Response<HTTPResponse>,
+    next: NextFunction
+) => {
+    try {
+        const { email, password } = req.body;
+        const role = await getRoleByName(DOCTOR);
+        const user = await getUserByEmailId({ email, roleId: role?.id, deleted: false, active: true });
+        if (!user) {
+            throw new InvalidCredentialsError('Invalid email or password');
+        }
+
+        const verifiedPassword = await comparePassword(
+            user.password,
+            password
+        );
+
+        if (!verifiedPassword) {
+            throw new InvalidCredentialsError('Invalid email or password');
+        }
+
+        const accessToken = generateAccessToken(user);
+        const refreshToken = generateRefreshToken(user);
+
+        res.status(200).json({
+            data: {
+                accessToken,
+                refreshToken,
+            },
+        });
+    } catch (ex) {
+        next(ex);
+    }
+};
+
+
 export const refreshAccessToken = (
     req: Request,
     res: Response<HTTPResponse>,
