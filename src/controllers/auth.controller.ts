@@ -178,6 +178,7 @@ export const handleSignInViaEmailIdPassword = async (
     }
 };
 
+/* eslint-disable consistent-return */
 export const handleSignInViaEmailIdPasswordforMobile = async (
     req: Request,
     res: Response<HTTPResponse>,
@@ -204,15 +205,14 @@ export const handleSignInViaEmailIdPasswordforMobile = async (
             const accessToken = generateAccessToken(user);
             const refreshToken = generateRefreshToken(user);
 
-            res.status(200).json({
+            return res.status(200).json({
                 data: {
                     accessToken,
                     refreshToken,
                 },
             });
-        } else {
-            return res.send({ message: 'Invalid email or password' })
         }
+        throw new InvalidCredentialsError('Invalid email or password');
     } catch (ex) {
         next(ex);
     }
