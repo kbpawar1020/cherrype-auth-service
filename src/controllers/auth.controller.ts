@@ -4,7 +4,7 @@ import passport from 'passport';
 import JWT from 'jsonwebtoken';
 import HTTPResponse from '../interfaces/http-response.success';
 import { getDoctorTotalRating } from '../services/review.service';
-import { getRoleByName } from '../services/role.service';
+import { getRoleById, getRoleByName } from '../services/role.service';
 import { sendAuthInitOTPSMS } from '../services/sms.service';
 import {
     createUserOTP,
@@ -17,7 +17,7 @@ import {
     getUser,
     getUserByEmailId,
 } from '../services/user.service';
-import { DOCTOR, PATIENT } from '../shared/constants/common-constants';
+import { ADMIN, DOCTOR, PATIENT } from '../shared/constants/common-constants';
 
 import {
     comparePassword,
@@ -178,6 +178,7 @@ export const handleSignInViaEmailIdPassword = async (
     }
 };
 
+/* eslint-disable consistent-return */
 export const handleSignInViaEmailIdPasswordforMobile = async (
     req: Request,
     res: Response<HTTPResponse>,
@@ -185,30 +186,33 @@ export const handleSignInViaEmailIdPasswordforMobile = async (
 ) => {
     try {
         const { email, password } = req.body;
-        const role = await getRoleByName(DOCTOR);
-        const user = await getUserByEmailId({ email, roleId: role?.id, deleted: false, active: true });
+        const user = await getUserByEmailId({ email, deleted: false, active: true });
         if (!user) {
             throw new InvalidCredentialsError('Invalid email or password');
         }
+        const role = await getRoleById(user?.dataValues?.roleId)
 
-        const verifiedPassword = await comparePassword(
-            user.password,
-            password
-        );
+        if (role.name !== ADMIN && role.name !== PATIENT) {
+            const verifiedPassword = await comparePassword(
+                user.password,
+                password
+            );
 
-        if (!verifiedPassword) {
-            throw new InvalidCredentialsError('Invalid email or password');
+            if (!verifiedPassword) {
+                throw new InvalidCredentialsError('Invalid email or password');
+            }
+
+            const accessToken = generateAccessToken(user);
+            const refreshToken = generateRefreshToken(user);
+
+            return res.status(200).json({
+                data: {
+                    accessToken,
+                    refreshToken,
+                },
+            });
         }
-
-        const accessToken = generateAccessToken(user);
-        const refreshToken = generateRefreshToken(user);
-
-        res.status(200).json({
-            data: {
-                accessToken,
-                refreshToken,
-            },
-        });
+        throw new InvalidCredentialsError('Invalid email or password');
     } catch (ex) {
         next(ex);
     }
