@@ -22,7 +22,8 @@ const storage = multer.diskStorage({
 });
 export const uploadStorage = multer({ storage });
 
-export const deleteFile = async (file: any) => {
+export const 
+deleteFile = async (file: any) => {
     try {
         await unlink(`./uploads/${file.originalname}`);
     } catch (error: any) {
@@ -101,4 +102,31 @@ export const uploadOnboardDoctorsFilesToS3 = async (file: any) => {
         Body: data,
     };
     return await s3.upload(params).promise();
+};
+
+export const uploadBlogsImages = async (files: any) => {
+    const uploadPromises: Promise<any>[] = [];  
+    for (const [fileKey, fileArray] of Object.entries(files)) {
+      const file = (fileArray as any[])[0];
+      const data = await fs.promises.readFile(file.path);
+      const params = {
+        Bucket: process.env.AWS_PUBLIC_LINK_BUCKET,
+        Key: `healthOk-${new Date().getTime()}.${file.originalname.split('.').pop()}`,
+        ContentType: file.mimetype,
+        Body: data,
+      };  
+      const uploadPromise = s3.upload(params).promise();
+      uploadPromises.push(uploadPromise);
+    }
+    return Promise.all(uploadPromises);
+  };
+
+export const deleteFiles = async (files: any) => {
+    try {
+        for (const file of files) {
+            await unlink(`./uploads/${file.originalname}`);
+        }
+    } catch (error: any) {
+        console.error('there was an error:', error.message);
+    }
 };
