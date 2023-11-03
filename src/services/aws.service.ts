@@ -105,11 +105,13 @@ export const uploadOnboardDoctorsFilesToS3 = async (file: any) => {
 };
 
 export const uploadBlogsImages = async (files: any) => {
-    const uploadPromises: Promise<any>[] = [];
-    /* eslint-disable no-restricted-syntax */  
-    for (const [, fileArray] of Object.entries(files)) {
+    const uploadPromises: Promise<any>[] = [];  
+     /* eslint-disable no-restricted-syntax */ 
+     // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    for (const [fileKey, fileArray] of Object.entries(files)) {
       const file = (fileArray as any[])[0];
-      const data = fs.promises.readFile(file.path);
+      /* eslint-disable no-await-in-loop */
+      const data = await fs.promises.readFile(file.path);
       const params = {
         Bucket: process.env.AWS_PUBLIC_LINK_BUCKET,
         Key: `healthOk-${new Date().getTime()}.${file.originalname.split('.').pop()}`,
@@ -126,11 +128,12 @@ export const uploadBlogsImages = async (files: any) => {
     console.log(files);
 
     try {
-        /* eslint-disable no-restricted-syntax */
+         /* eslint-disable no-restricted-syntax */
         for (const key in files) {
             if (Object.prototype.hasOwnProperty.call(files, key)) {
                 const fileArray = files[key];
-                unlink(`./uploads/${fileArray[0].originalname}`);
+                /* eslint-disable no-await-in-loop */
+                await unlink(`./uploads/${fileArray[0].originalname}`);
             }
         }
     } catch (error: any) {
