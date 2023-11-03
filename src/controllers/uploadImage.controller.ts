@@ -32,11 +32,9 @@ export const uploadBlogFiles = async (
     next: NextFunction
 ) => {
     try {
-        const files = req.files;
+        const { files } = req;
         const result = await uploadBlogsImages(files);
-        const response = result.map((item) => {
-            return { fileName: item.Key || item.key };
-        });
+        const response = result.map(item => ({ fileName: item.Key || item.key }));
         await deleteFiles(files);
         res.send(response);
     } catch (ex) {
