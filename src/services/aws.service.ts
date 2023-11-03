@@ -125,8 +125,6 @@ export const uploadBlogsImages = async (files: any) => {
   };
 
   export const deleteFiles = async (files: any) => {
-    console.log(files);
-
     try {
          /* eslint-disable no-restricted-syntax */
         for (const key in files) {
