@@ -1,7 +1,9 @@
 import { NextFunction, Request, Response } from 'express';
 import {
     deleteFile,
+    deleteFiles,
     deleteOnboardFile,
+    uploadBlogsImages,
     uploadDocument,
     uploadImage,
     uploadOnboardDoctorsFilesToS3,
@@ -19,6 +21,22 @@ export const uploadFile = async (
         await deleteFile(file);
         await uploadImage(data.Location, userId);
         res.send({ fileName: data?.Key || data?.key });
+    } catch (ex) {
+        next(ex);
+    }
+};
+
+export const uploadBlogFiles = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) => {
+    try {
+        const { files } = req;
+        const result = await uploadBlogsImages(files);
+        const response = result.map(item => ({ fileName: item.Key || item.key }));
+        await deleteFiles(files);
+        res.send(response);
     } catch (ex) {
         next(ex);
     }
