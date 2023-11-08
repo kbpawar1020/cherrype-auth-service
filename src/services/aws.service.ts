@@ -22,14 +22,14 @@ const storage = multer.diskStorage({
 });
 export const uploadStorage = multer({ storage });
 
-export const 
-deleteFile = async (file: any) => {
-    try {
-        await unlink(`./uploads/${file.originalname}`);
-    } catch (error: any) {
-        console.error('there was an error:', error.message);
-    }
-};
+export const
+    deleteFile = async (file: any) => {
+        try {
+            await unlink(`./uploads/${file.originalname}`);
+        } catch (error: any) {
+            console.error('there was an error:', error.message);
+        }
+    };
 
 export const uploadDocument = async (file: any) => {
     const data = await fs.readFileSync(`./uploads/${file.originalname}`);
@@ -105,28 +105,34 @@ export const uploadOnboardDoctorsFilesToS3 = async (file: any) => {
 };
 
 export const uploadBlogsImages = async (files: any) => {
-    const uploadPromises: Promise<any>[] = [];  
-     /* eslint-disable no-restricted-syntax */ 
-     // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const allowedExtensions = ['.png', '.jpg', '.jpeg'];
+
+    const uploadPromises: Promise<any>[] = [];
+    /* eslint-disable no-restricted-syntax */
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     for (const [fileKey, fileArray] of Object.entries(files)) {
-      const file = (fileArray as any[])[0];
-      /* eslint-disable no-await-in-loop */
-      const data = await fs.promises.readFile(file.path);
-      const params = {
-        Bucket: process.env.AWS_PUBLIC_LINK_BUCKET,
-        Key: `healthOk-${new Date().getTime()}.${file.originalname.split('.').pop()}`,
-        ContentType: file.mimetype,
-        Body: data,
-      };  
-      const uploadPromise = s3.upload(params).promise();
-      uploadPromises.push(uploadPromise);
+        const file = (fileArray as any[])[0];
+        /* eslint-disable no-await-in-loop */
+        const fileExtension = file.originalname.split('.').pop()?.toLowerCase();
+        if (!allowedExtensions.includes(`.${fileExtension}`)) {
+            throw new Error('Invalid file type. Only .png, .jpg, or .jpeg files are allowed.');
+        }
+        const data = await fs.promises.readFile(file.path);
+        const params = {
+            Bucket: process.env.AWS_PUBLIC_LINK_BUCKET,
+            Key: `healthOk-${new Date().getTime()}.${file.originalname.split('.').pop()}`,
+            ContentType: file.mimetype,
+            Body: data,
+        };
+        const uploadPromise = s3.upload(params).promise();
+        uploadPromises.push(uploadPromise);
     }
     return Promise.all(uploadPromises);
-  };
+};
 
-  export const deleteFiles = async (files: any) => {
+export const deleteFiles = async (files: any) => {
     try {
-         /* eslint-disable no-restricted-syntax */
+        /* eslint-disable no-restricted-syntax */
         for (const key in files) {
             if (Object.prototype.hasOwnProperty.call(files, key)) {
                 const fileArray = files[key];
