@@ -110,6 +110,7 @@ export const createUser = async (body: any) => {
         pgKeySecrete,
         pgAccountId,
         upiId,
+        subMerchantId,
         panNumber,
         aadharNumber,
         about,
@@ -211,6 +212,7 @@ export const createUser = async (body: any) => {
                 pgKeySecrete,
                 pgAccountId,
                 upiId,
+                subMerchantId,
                 deleted: false,
             });
             doctorHospital = await DoctorHospital.create({
@@ -313,7 +315,8 @@ export const createUser = async (body: any) => {
                     pgKeyId,
                     pgKeySecrete,
                     pgAccountId,
-                    upiId
+                    upiId,
+                    subMerchantId
                 },
                 {
                     where: {
