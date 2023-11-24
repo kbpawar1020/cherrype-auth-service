@@ -199,7 +199,7 @@ export const getDoctorBySymptoms = async (specialization: any) => {
             },
             {
                 model: Doctor,
-                attributes: ['consultationFee', 'followUpFee', 'upiId'],
+                attributes: ['consultationFee', 'followUpFee', 'upiId', 'subMerchantId'],
             }
         ]
     });
