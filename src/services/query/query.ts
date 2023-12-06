@@ -9,7 +9,7 @@ export const getNearByDoctors = (longitude: any, latitude: any, kilometers: any)
     }
     return `select * from (select  dhh.name as hospital_name, dhh."h_latitude", dhh."h_longitude", dhh."mapUrl", dhh."addressLine1", dhh."addressLine2", dhh.city, dhh."pinCode", dhh.state, dhh.country,u.id,
     u."firstName",u."lastName",u."phoneNumber", u.email, u."roleId", u.active, d."consultationFee", d."followUpFee", d."pgKeyId", d."pgKeySecrete",
-    d."pgAccountId", d."upiId", d.subMerchantId, ud.gender, ud."profilePicture", ud.dob,
+    d."pgAccountId", d."upiId", ud.gender, ud."profilePicture", ud.dob,
     ud."emergencyContact", ud.latitude, ud.longitude, s."imaNo", s.specialization, s."yearsOfExperience", s."avgRating", s.about, 
     ${roundCondition} as kilometers, dhh."isPrimary" from users u
 left outer JOIN "userDetails" ud ON u.id = ud."userId" and u.active = 'true' and u."typeOfUser" = 'STAFF'
