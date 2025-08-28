@@ -304,7 +304,7 @@ export const handleRenderForgotPassword = async (
                 errorMessage: '',
                 successMessage: '',
             },
-        });
+        }); 
     } catch (ex) {
         next(ex);
     }
